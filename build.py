@@ -14,7 +14,9 @@ Idempotent: every run rebuilds docs/ from scratch.
 """
 
 import html
+import re
 import shutil
+import sys
 from itertools import zip_longest
 from pathlib import Path
 
@@ -235,11 +237,7 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
       <div class="ed-details">
         <h3 class="ed-sub-title">{DETAILS_HEADING}</h3>
         <ol class="ed-detail-list">
-          <li><span class="ed-detail-num">{D1_NUM}</span><span class="ed-detail-text">{D1}</span></li>
-          <li><span class="ed-detail-num">{D2_NUM}</span><span class="ed-detail-text">{D2}</span></li>
-          <li><span class="ed-detail-num">{D3_NUM}</span><span class="ed-detail-text">{D3}</span></li>
-          <li><span class="ed-detail-num">{D4_NUM}</span><span class="ed-detail-text">{D4}</span></li>
-          <li><span class="ed-detail-num">{D5_NUM}</span><span class="ed-detail-text">{D5}</span></li>
+{DETAILS_ITEMS}
         </ol>
         <div class="ed-howto">
           <h4 class="ed-howto-title">{HOWTO_HEAD}</h4>
@@ -248,9 +246,7 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
       </div>
       <aside class="ed-keydates">
         <h3 class="ed-kd-title">{KD_TITLE}</h3>
-        <div class="ed-kd-row"><span class="ed-kd-label">{KD1_LABEL}</span><span class="ed-kd-value">{KD1_VALUE}</span></div>
-        <div class="ed-kd-row"><span class="ed-kd-label">{KD2_LABEL}</span><span class="ed-kd-value">{KD2_VALUE}</span></div>
-        <div class="ed-kd-row"><span class="ed-kd-label">{KD3_LABEL}</span><span class="ed-kd-value">{KD3_VALUE}</span></div>
+{KD_ROWS}
         <a class="ed-submit" href="{TALLY}" target="_blank" rel="noopener">{SUBMIT_LABEL}</a>
       </aside>
     </div>
@@ -258,54 +254,7 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
 
   <section class="ed-section">
     <p class="ed-label">{GUIDES_LABEL}</p>
-    <div class="ed-guide-row ed-guide-row-3">
-      <article class="ed-guide">
-        <h3>{G1_TITLE}</h3>
-        <ul>
-          <li>{G1_B1}</li>
-          <li>{G1_B2}</li>
-          <li>{G1_B3}</li>
-          <li>{G1_B4}</li>
-        </ul>
-      </article>
-      <article class="ed-guide">
-        <h3>{G2_TITLE}</h3>
-        <ul>
-          <li>{G2_B1}</li>
-          <li>{G2_B2}</li>
-          <li>{G2_B3}</li>
-          <li>{G2_B4}</li>
-          <li>{G2_B5}</li>
-        </ul>
-      </article>
-      <article class="ed-guide">
-        <h3>{G3_TITLE}</h3>
-        <ul>
-          <li>{G3_B1}</li>
-          <li>{G3_B2}</li>
-          <li>{G3_B3}</li>
-        </ul>
-      </article>
-    </div>
-    <div class="ed-guide-row ed-guide-row-2">
-      <article class="ed-guide">
-        <h3>{G4_TITLE}</h3>
-        <ul>
-          <li>{G4_B1}</li>
-          <li>{G4_B2}</li>
-          <li>{G4_B3}</li>
-          <li>{G4_B4}</li>
-        </ul>
-      </article>
-      <article class="ed-guide">
-        <h3>{G5_TITLE}</h3>
-        <ul>
-          <li>{G5_B1}</li>
-          <li>{G5_B2}</li>
-          <li>{G5_B3}</li>
-        </ul>
-      </article>
-    </div>
+{GUIDES_ROWS}
   </section>
 
   <section class="ed-cta">
@@ -348,6 +297,7 @@ def parse_md(path: Path):
         print("warning: content/%s is missing; publishing without it" % path.name)
         return [], []
     text = path.read_text(encoding="utf-8-sig")
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     en, ar = [], []
     blocks = {"en": en, "ar": ar}
     mode, seen_heading, pre = None, False, []
@@ -366,7 +316,8 @@ def parse_md(path: Path):
         if mode:
             blocks[mode].append(line)
         elif not seen_heading:
-            pre.append(line)
+            if line.strip():
+                pre.append(line)
     if pre and not en:
         print("warning: content/%s has text before the first heading — "
               "treating it as English" % path.name)
@@ -417,8 +368,40 @@ def sub(template, **values):
     return template
 
 
-def popup_markup():
-    """Shared Baraa Salih popup modal, included in both journal pages."""
+def popup_markup(popup_en, popup_ar):
+    """Shared Baraa Salih popup modal, included in both journal pages.
+
+    popup_* are the parsed "popup" sections from content/edition-01.md:
+    kicker, name, lead, bio paragraphs, Instagram button label, gallery
+    caption. Missing strings become empty.
+    """
+    p_en = popup_en.get("paras", [])
+    p_ar = popup_ar.get("paras", [])
+
+    def at(lst, i):
+        if i < 0:
+            i += len(lst)
+        if 0 <= i < len(lst):
+            return lst[i]
+        return ""
+
+    kicker_en, kicker_ar = at(p_en, 0), at(p_ar, 0)
+    name_en, name_ar = at(p_en, 1), at(p_ar, 1)
+    lead_en, lead_ar = at(p_en, 2), at(p_ar, 2)
+    ig_en, ig_ar = at(p_en, -2), at(p_ar, -2)
+    caption_en, caption_ar = at(p_en, -1), at(p_ar, -1)
+    bio_en = p_en[3:-2] if len(p_en) > 3 else []
+    bio_ar = p_ar[3:-2] if len(p_ar) > 3 else []
+
+    popup_text = [
+        '        <p class="popup-kicker">%s</p>\n' % pair(kicker_en, kicker_ar),
+        '        <h2 class="popup-name" id="popupName">%s</h2>\n' % pair(name_en, name_ar),
+        '        <p class="popup-lead">%s</p>\n' % pair(lead_en, lead_ar),
+    ]
+    for en, ar in zip_longest(bio_en, bio_ar, fillvalue=""):
+        popup_text.append('        <p class="popup-bio">%s</p>\n' % pair(en, ar))
+    popup_text.append('        <a class="popup-ig" href="https://www.instagram.com/braa_salih1/" target="_blank" rel="noopener">%s</a>\n' % pair(ig_en, ig_ar))
+
     return (
         '  <div class="popup-overlay" id="curatorPopup" role="dialog" aria-modal="true" '
         'aria-labelledby="popupName" hidden>\n'
@@ -426,12 +409,7 @@ def popup_markup():
         '    <div class="popup-panel">\n'
         '      <figure class="popup-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>\n'
         '      <div class="popup-text">\n'
-        '        <p class="popup-kicker">%s</p>\n'
-        '        <h2 class="popup-name" id="popupName">%s</h2>\n'
-        '        <p class="popup-lead">%s</p>\n'
-        '        <p class="popup-bio">%s</p>\n'
-        '        <p class="popup-bio">%s</p>\n'
-        '        <a class="popup-ig" href="https://www.instagram.com/braa_salih1/" target="_blank" rel="noopener">%s</a>\n'
+        + "".join(popup_text) +
         '      </div>\n'
         '      <div class="popup-gallery">\n'
         '        <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>\n'
@@ -439,20 +417,9 @@ def popup_markup():
         '        <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>\n'
         '        <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>\n'
         '      </div>\n'
-        '      <p class="popup-caption">%s</p>\n'
+        '      <p class="popup-caption">%s</p>\n' % pair(caption_en, caption_ar) +
         '    </div>\n'
         '  </div>\n'
-    ) % (
-        pair("Guest curator · Edition 01", "القيّم الفني للصور · العدد الأول"),
-        pair("Baraa Salih", "براء صالح"),
-        pair("An independent photographer working across documentary photography and personal visual storytelling.",
-             "مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي."),
-        pair("Moving between Syria, Turkey and France, my practice has ranged from following the news to observing everyday life. Street photography has opened up a new space for my work — not simply as a means of expression, but as a way to rediscover places, people's relationships with them, and the relationship between the individual and the collective.",
-             "بين سوريا وتركيا وفرنسا، تنوّعت تجربتي بين متابعة الخبر ومراقبة الحياة اليومية. ومنحني تصوير الشارع مساحة جديدة للممارسة، ليس كوسيلة للتعبير فقط، بل كطريقة لإعادة اكتشاف المكان وعلاقة الناس به، وعلاقة الفرد بالجماعة."),
-        pair("To me, the street is an open stage without a director, a place from which to observe the world and see it in different ways.",
-             "فالشارع، في نظري، مسرح مفتوح بلا مخرج، يمكن من خلاله ملاحظة العالم ورؤيته بطرق مختلفة."),
-        pair("Instagram · @braa_salih1 ↗", "إنستغرام · braa_salih1 ↗"),
-        pair("Photographs: Baraa Salih", "الصور: براء صالح"),
     )
 
 
@@ -461,94 +428,259 @@ def ar_num(n):
     return "".join("٠١٢٣٤٥٦٧٨٩"[int(d)] for d in str(n))
 
 
-def edition_values():
-    """Hardcoded bilingual values for the Edition 01 page (spec section B)."""
+EDITION_SECTIONS = ["nav", "hero", "theme", "curator", "open-call",
+                     "key-dates", "guidelines", "cta", "popup"]
+
+# Sections whose paragraph count is fixed; extra paragraphs are ignored
+# (with a warning) so a stray paragraph never silently reshuffles the page.
+EXPECTED_PARAS = {"nav": 1, "hero": 3, "theme": 4, "open-call": 4,
+                  "cta": 3, "popup": 7, "guidelines": 1}
+
+
+def edition_split(lines):
+    """Parse one language block of content/edition-01.md into named sections.
+
+    Lenient (like journal_split): unknown ### headings warn, text outside any
+    section is ignored, missing sections stay empty. Never crashes.
+
+    Returns dict: section name -> {"paras": [...], "bullets": [...],
+    "subblocks": [{"title": str, "bullets": [...]}]}.
+    """
+    sections = {}
+    cur = None
+    cur_sub = None
+    pending = []
+    pre = []
+
+    def flush():
+        nonlocal pending, cur, cur_sub
+        if not pending:
+            return
+        text_lines = [l.strip() for l in pending]
+        pending = []
+        if cur is None:
+            pre.extend(text_lines)
+            return
+        bullets = [l[2:].strip() for l in text_lines if l.startswith("- ")]
+        others = [l for l in text_lines if not l.startswith("- ")]
+        if cur_sub is not None:
+            cur_sub["bullets"].extend(bullets)
+            if others:
+                cur_sub["bullets"].extend(others)
+            return
+        if bullets and not others:
+            sections[cur]["bullets"].extend(bullets)
+        elif bullets and others:
+            sections[cur]["paras"].append(" ".join(others))
+            sections[cur]["bullets"].extend(bullets)
+        else:
+            sections[cur]["paras"].append(" ".join(others))
+
+    for line in lines:
+        s = line.strip()
+        if s.startswith("### "):
+            flush()
+            cur_sub = None
+            name = s[4:].strip().lower()
+            if name in EDITION_SECTIONS:
+                cur = name
+                sections.setdefault(name, {"paras": [], "bullets": [], "subblocks": []})
+            else:
+                print("warning: content/edition-01.md has unknown section %r — text under it is ignored (use %s)"
+                      % (s[4:].strip(), ", ".join(EDITION_SECTIONS)), file=sys.stderr)
+                cur = None
+            continue
+        if s.startswith("#### "):
+            flush()
+            if cur is not None:
+                cur_sub = {"title": s[5:].strip(), "bullets": []}
+                sections[cur]["subblocks"].append(cur_sub)
+            else:
+                print("warning: content/edition-01.md has a #### block outside a known section — ignored",
+                      file=sys.stderr)
+                cur_sub = None
+            continue
+        if s == "":
+            flush()
+            continue
+        pending.append(line)
+    flush()
+    if pre:
+        print("warning: content/edition-01.md has text outside known sections — ignoring it",
+              file=sys.stderr)
+    return sections
+
+
+def _section_content(sec):
+    return (sec or {}).get("paras") or (sec or {}).get("bullets") or (sec or {}).get("subblocks")
+
+
+def _para(sec, i):
+    paras = (sec or {}).get("paras", [])
+    if i < 0:
+        i += len(paras)
+    if 0 <= i < len(paras):
+        return paras[i]
+    return ""
+
+
+def _kv_rows(sec_en, sec_ar):
+    """Key-dates rows: each paragraph with a colon is a "Label: Value" line."""
+    def split(lines):
+        out = []
+        for line in lines:
+            if ":" in line:
+                label, value = line.split(":", 1)
+                out.append((label.strip(), value.strip()))
+        return out
+    p_en = (sec_en or {}).get("paras", [])
+    p_ar = (sec_ar or {}).get("paras", [])
+    rows = []
+    for en, ar in zip_longest(split(p_en[1:]), split(p_ar[1:]), fillvalue=None):
+        le = en[0] if en else ""
+        ve = en[1] if en else ""
+        la = ar[0] if ar else ""
+        va = ar[1] if ar else ""
+        rows.append('        <div class="ed-kd-row"><span class="ed-kd-label">%s</span><span class="ed-kd-value">%s</span></div>'
+                    % (pair(le, la), pair(ve, va)))
+    submit_en = next((p for p in reversed(p_en[1:]) if ":" not in p), "")
+    submit_ar = next((p for p in reversed(p_ar[1:]) if ":" not in p), "")
+    return "\n".join(rows), submit_en, submit_ar
+
+
+def _details_items(sec_en, sec_ar):
+    bullets_en = (sec_en or {}).get("bullets", [])
+    bullets_ar = (sec_ar or {}).get("bullets", [])
+    items = []
+    for i, (en, ar) in enumerate(zip_longest(bullets_en, bullets_ar, fillvalue="")):
+        items.append('          <li><span class="ed-detail-num">%s</span><span class="ed-detail-text">%s</span></li>'
+                     % (pair("%02d" % (i + 1), ar_num("%02d" % (i + 1))), pair(en, ar)))
+    return "\n".join(items)
+
+
+def _guidelines_rows(sec_en, sec_ar):
+    """Guidelines sub-blocks, chunked into rows of up to 3."""
+    sub_en = (sec_en or {}).get("subblocks", [])
+    sub_ar = (sec_ar or {}).get("subblocks", [])
+    if len(sub_en) != len(sub_ar):
+        print("warning: content/edition-01.md guidelines has %d en blocks but %d ar blocks — pairing what matches"
+              % (len(sub_en), len(sub_ar)), file=sys.stderr)
+    pairs = list(zip_longest(sub_en, sub_ar, fillvalue=None))
+    parts = []
+    for i in range(0, len(pairs), 3):
+        blocks = []
+        for en_b, ar_b in pairs[i:i + 3]:
+            en_t = en_b["title"] if en_b else ""
+            ar_t = ar_b["title"] if ar_b else ""
+            en_bullets = en_b["bullets"] if en_b else []
+            ar_bullets = ar_b["bullets"] if ar_b else []
+            if len(en_bullets) != len(ar_bullets):
+                print("warning: content/edition-01.md guidelines block %r has %d en bullets but %d ar bullets"
+                      % (en_t or ar_t, len(en_bullets), len(ar_bullets)), file=sys.stderr)
+            items = "".join('          <li>%s</li>\n' % pair(e, a)
+                            for e, a in zip_longest(en_bullets, ar_bullets, fillvalue=""))
+            blocks.append(
+                '      <article class="ed-guide">\n'
+                '        <h3>%s</h3>\n'
+                '        <ul>\n'
+                '%s'
+                '        </ul>\n'
+                '      </article>' % (pair(en_t, ar_t), items))
+        parts.append(
+            '    <div class="ed-guide-row ed-guide-row-%d">\n' % len(blocks) +
+            "\n".join(blocks) + "\n    </div>")
+    return "\n".join(parts)
+
+
+def edition_values(ed_en, ed_ar, popup_html):
+    """Build the EDITION_MAIN values dict from parsed edition-01.md sections."""
     TALLY = "https://tally.so/r/4ar4Ao"
+
+    for label, sec in (("en", ed_en), ("ar", ed_ar)):
+        missing = [name for name in EDITION_SECTIONS
+                   if not _section_content(sec.get(name))]
+        if missing:
+            print("warning: content/edition-01.md (%s) missing sections: %s — publishing with empty strings"
+                  % (label, ", ".join(missing)), file=sys.stderr)
+        for name, expected in EXPECTED_PARAS.items():
+            sec_paras = (sec.get(name) or {}).get("paras", [])
+            if len(sec_paras) > expected:
+                print("warning: content/edition-01.md (%s) section %r has %d paragraphs; expected %d — extras ignored"
+                      % (label, name, len(sec_paras), expected), file=sys.stderr)
+
+    # nav
+    nav_en, nav_ar = ed_en.get("nav") or {}, ed_ar.get("nav") or {}
+    bc_current = (_para(nav_en, 0), _para(nav_ar, 0))
+    anchors_en = nav_en.get("bullets", [])
+    anchors_ar = nav_ar.get("bullets", [])
+    def anchor(i):
+        return (anchors_en[i] if i < len(anchors_en) else "",
+                anchors_ar[i] if i < len(anchors_ar) else "")
+
+    # hero / theme / curator / open-call / key-dates / cta
+    hero_en, hero_ar = ed_en.get("hero") or {}, ed_ar.get("hero") or {}
+    theme_en, theme_ar = ed_en.get("theme") or {}, ed_ar.get("theme") or {}
+    curator_en, curator_ar = ed_en.get("curator") or {}, ed_ar.get("curator") or {}
+    open_en, open_ar = ed_en.get("open-call") or {}, ed_ar.get("open-call") or {}
+    kd_en, kd_ar = ed_en.get("key-dates") or {}, ed_ar.get("key-dates") or {}
+    cta_en, cta_ar = ed_en.get("cta") or {}, ed_ar.get("cta") or {}
+    guides_en, guides_ar = ed_en.get("guidelines") or {}, ed_ar.get("guidelines") or {}
+
+    def para(sec, i):
+        paras = sec.get("paras", [])
+        if i < 0:
+            i += len(paras)
+        if 0 <= i < len(paras):
+            return paras[i]
+        return ""
+
+    def bio_paras(sec):
+        paras = sec.get("paras", [])
+        return paras[3:-2] if len(paras) > 3 else []
+
+    kd_rows, submit_en, submit_ar = _kv_rows(kd_en, kd_ar)
+
+    curator_bio_en = bio_paras(curator_en)
+    curator_bio_ar = bio_paras(curator_ar)
+
     return {
         "TALLY": TALLY,
-        "POPUP": popup_markup(),
+        "POPUP": popup_html,
         "BC_HOME": pair("Diaries", "يوميات"),
-        "BC_CURRENT": pair("Edition 01 · From the Streets", "العدد الأول · من الشارع"),
-        "A_THEME": pair("The theme", "الموضوع"),
-        "A_CURATOR": pair("Guest curator", "القيّم الفني للصور"),
-        "A_OPEN": pair("Open call", "الدعوة المفتوحة"),
-        "A_SUBMIT": pair("Submit your work ↗", "قدّم مشاركتك ↗"),
-        "HERO_KICKER": pair("First Edition · Open Call", "العدد الأول · دعوة مفتوحة للمشاركة"),
-        "HERO_TITLE": pair("From the Streets", "من الشارع"),
-        "HERO_CAPTION": pair("Photographs: Luma Darwish", "الصور: لُمى درويش"),
+        "BC_CURRENT": pair(*bc_current),
+        "A_THEME": pair(*anchor(0)),
+        "A_CURATOR": pair(*anchor(1)),
+        "A_OPEN": pair(*anchor(2)),
+        "A_SUBMIT": pair(*anchor(3)),
+        "HERO_KICKER": pair(para(hero_en, 0), para(hero_ar, 0)),
+        "HERO_TITLE": pair(para(hero_en, 1), para(hero_ar, 1)),
+        "HERO_CAPTION": pair(para(hero_en, 2), para(hero_ar, 2)),
         "ABOUT_NUM": pair("01", "٠١"),
-        "ABOUT_LABEL": pair("About the theme", "عن الموضوع"),
-        "ABOUT_P1": pair("The street is an open space where everyday life unfolds. It is where faces, stories and fleeting encounters intersect, and where our relationships with places and one another take shape.",
-                         "الشارع مساحة مفتوحة للحياة اليومية، مكان تتقاطع فيه الوجوه والقصص واللقطات العابرة، وتشكّل فيه علاقتنا بالمكان وبالآخرين."),
-        "ABOUT_P2": pair("For the first edition of Diaries, we invite photographers to explore the street through their lenses and share photographs that capture what draws their attention: faces, movement, light, shadows, details, unexpected moments and everyday scenes.",
-                         "في العدد الأول من يوميات، ندعو المصوّرين إلى استكشاف الشارع من خلال عدساتهم، ومشاركة صور تلتقط ما يلتفتون إليه: الوجوه، الحركة، الضوء، الظلال، التفاصيل، اللقطات غير المتوقعة والمشاهد اليومية."),
-        "ABOUT_P3": pair("We are not looking for a fixed definition of street photography. We welcome different experiences and perspectives, and photographs that reflect how each photographer sees the world around them.",
-                         "لا نبحث عن تعريف محدد للتصوير الشارع، بل نرحّب بتجارب ورؤى مختلفة، وكل صورة تعكس طريقة صاحبها في رؤية العالم من حوله."),
+        "ABOUT_LABEL": pair(para(theme_en, 0), para(theme_ar, 0)),
+        "ABOUT_P1": pair(para(theme_en, 1), para(theme_ar, 1)),
+        "ABOUT_P2": pair(para(theme_en, 2), para(theme_ar, 2)),
+        "ABOUT_P3": pair(para(theme_en, 3), para(theme_ar, 3)),
         "CURATOR_NUM": pair("02", "٠٢"),
-        "CURATOR_SECTION_LABEL": pair("Guest curator", "القيّم الفني للصور"),
-        "CURATOR_NAME": pair("Baraa Salih", "براء صالح"),
-        "CURATOR_ROLE": pair("Independent photographer", "مصوّر مستقل"),
-        "CURATOR_BIO": pair("An independent photographer working across documentary photography and personal visual storytelling. His practice has taken him between Syria, Turkey and France, and he approaches street photography as a way to rediscover places and people's relationships with them.",
-                            "مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي. تنوّعت تجربته بين سوريا وتركيا وفرنسا، ويمنحه تصوير الشارع بوصفه مساحة لإعادة اكتشاف المكان وعلاقة الناس به."),
-        "GALLERY_CAPTION": pair("Photographs: Baraa Salih", "الصور: براء صالح"),
-        "MORE_BTN": pair("More about Baraa →", "تعرّف أكثر على براء ←"),
+        "CURATOR_SECTION_LABEL": pair(para(curator_en, 0), para(curator_ar, 0)),
+        "CURATOR_NAME": pair(para(curator_en, 1), para(curator_ar, 1)),
+        "CURATOR_ROLE": pair(para(curator_en, 2), para(curator_ar, 2)),
+        "CURATOR_BIO": pair(" ".join(curator_bio_en), " ".join(curator_bio_ar)),
+        "GALLERY_CAPTION": pair(para(curator_en, -2), para(curator_ar, -2)),
+        "MORE_BTN": pair(para(curator_en, -1), para(curator_ar, -1)),
         "OPEN_NUM": pair("03", "٠٣"),
-        "OPEN_LABEL": pair("Open call", "الدعوة المفتوحة"),
-        "DETAILS_HEADING": pair("Submission details", "تفاصيل المشاركة"),
-        "D1_NUM": pair("01", "٠١"),
-        "D1": pair("Open to photographers of all experience levels.",
-                   "الدعوة مفتوحة للمصوّرين من جميع مستويات الخبرة."),
-        "D2_NUM": pair("02", "٠٢"),
-        "D2": pair("Digital and analogue photography are welcome.",
-                   "التصوير الرقمي والأنالوغ مرحّب بهما."),
-        "D3_NUM": pair("03", "٠٣"),
-        "D3": pair("Submit between one and three photographs.",
-                   "يمكن تقديم صورة واحدة إلى ثلاث صور."),
-        "D4_NUM": pair("04", "٠٤"),
-        "D4": pair("Submission deadline: December 10, 2026.",
-                   "آخر موعد للتقديم: 10 ديسمبر 2026."),
-        "D5_NUM": pair("05", "٠٥"),
-        "D5": pair("Approximately 10 photographers will be selected for this edition.",
-                   "سيتم اختيار نحو 10 مصوّرين للمشاركة في هذا العدد."),
-        "HOWTO_HEAD": pair("How to participate", "كيف تشارك؟"),
-        "HOWTO_BODY": pair("Please read the submission guidelines below, then submit your information and photographs through the application form.",
-                           "اقرأ إرشادات المشاركة أدناه، ثم أرسل معلوماتك وصورك من خلال استمارة التقديم."),
-        "KD_TITLE": pair("Key dates", "مواعيد هامة"),
-        "KD1_LABEL": pair("Submission deadline", "آخر موعد للتقديم"),
-        "KD1_VALUE": pair("December 10, 2026", "10 ديسمبر 2026"),
-        "KD2_LABEL": pair("Photographers selected", "عدد المصوّرين المختارين"),
-        "KD2_VALUE": pair("≈ 10", "نحو 10"),
-        "KD3_LABEL": pair("Selected photographers contacted", "التواصل مع المختارين"),
-        "KD3_VALUE": pair("After the call closes", "بعد انتهاء فترة التقديم"),
-        "SUBMIT_LABEL": pair("Submit your work ↗", "قدّم مشاركتك ↗"),
-        "GUIDES_LABEL": pair("Submission guidelines", "إرشادات المشاركة"),
-        "G1_TITLE": pair("Photographs", "الصور"),
-        "G1_B1": pair("Submit between one and three photographs.", "يمكن تقديم صورة واحدة إلى ثلاث صور."),
-        "G1_B2": pair("All photographs must be your own work, and you must hold the rights to them.", "يجب أن تكون الصور من تصويرك وأن تملك حقوق استخدامها."),
-        "G1_B3": pair("Both digital and analogue photography are welcome.", "نرحّب بالتصوير الرقمي والأنالوغ والمعالجة الفوتوغرافية التي تقدّم رؤيتك."),
-        "G1_B4": pair("No watermarks or added logos.", "لا تُقبَل الصور التي تتضمن علامات مائية أو شعارات مضافة."),
-        "G2_TITLE": pair("Image specifications", "مواصفات الصور"),
-        "G2_B1": pair("Format: JPEG.", "الصيغة: JPEG."),
-        "G2_B2": pair("Colour profile: sRGB.", "مساحة الألوان: sRGB."),
-        "G2_B3": pair("Maximum file size: 2 MB per photograph.", "ألا يتجاوز حجم الصورة 2 ميغابايت."),
-        "G2_B4": pair("Maximum dimensions: 2,000 pixels on the longest edge.", "ألا يتجاوز الضلع الأطول 2000 بكسل."),
-        "G2_B5": pair("Name files using your name and image number (e.g. Name_01.jpg).", "تسمية الملفات باسم المصوّر ورقم الصورة (مثال: Name_01.jpg)."),
-        "G3_TITLE": pair("Text and information", "النصوص والمعلومات"),
-        "G3_B1": pair("Include a title for each photograph, if applicable.", "أرفق عنواناً لكل صورة إن وجد."),
-        "G3_B2": pair("You may include a short description or reflection about the image or the idea behind it. This is optional.", "يمكنك إضافة وصف قصير أو نص يشرح سياق الصورة أو الفكرة ورائها، هذا اختياري."),
-        "G3_B3": pair("Include a short biography introducing yourself and your photographic practice.", "أضف نبذة قصيرة عنك وعن تجربتك الفوتوغرافية."),
-        "G4_TITLE": pair("Image rights and publication", "حقوق الصور والنشر"),
-        "G4_B1": pair("Photographers retain full ownership and copyright of their work.", "يحتفظ المصوّر بكامل حقوق ملكية صوره."),
-        "G4_B2": pair("By submitting, you grant The Image Club permission to review your photographs for selection purposes only.", "يمنح تقديم الصور نادي يوميات الإذن بنشرها لأغراض الاختيار فقط."),
-        "G4_B3": pair("If selected, you will be asked to confirm permission for publication in this edition of Diaries, with photographer credit.", "في حال اختيار الصور، سيُطلب تأكيد موافقة المصوّر على نشرها ضمن هذا العدد من يوميات، مع ذكر اسمه."),
-        "G4_B4": pair("Any additional use beyond this edition requires separate permission.", "أي استخدام إضافي لصور خارج نطاق هذا العدد يتطلب موافقة منفصلة من المصوّر."),
-        "G5_TITLE": pair("Please note", "ملاحظات"),
-        "G5_B1": pair("Submission does not guarantee selection.", "تقديم الصور لا يضمن اختيارها."),
-        "G5_B2": pair("Selected photographers will be contacted after the submission period closes.", "سيتم التواصل مع المصوّرين المختارين بعد انتهاء فترة التقديم."),
-        "G5_B3": pair("Unselected photographs will not be published or used for other purposes.", "لن تُنشر الصور غير المختارة أو تُستخدم لأغراض أخرى."),
-        "CTA_TITLE": pair("Ready to take part?", "جاهز للمشاركة؟"),
-        "CTA_SUB": pair("Submission deadline: December 10, 2026", "آخر موعد للتقديم: 10 ديسمبر 2026"),
-        "CTA_BTN": pair("Submit your work ↗", "قدّم مشاركتك ↗"),
+        "OPEN_LABEL": pair(para(open_en, 0), para(open_ar, 0)),
+        "DETAILS_HEADING": pair(para(open_en, 1), para(open_ar, 1)),
+        "DETAILS_ITEMS": _details_items(open_en, open_ar),
+        "HOWTO_HEAD": pair(para(open_en, 2), para(open_ar, 2)),
+        "HOWTO_BODY": pair(para(open_en, 3), para(open_ar, 3)),
+        "KD_TITLE": pair(para(kd_en, 0), para(kd_ar, 0)),
+        "KD_ROWS": kd_rows,
+        "SUBMIT_LABEL": pair(submit_en, submit_ar),
+        "GUIDES_LABEL": pair(para(guides_en, 0), para(guides_ar, 0)),
+        "GUIDES_ROWS": _guidelines_rows(guides_en, guides_ar),
+        "CTA_TITLE": pair(para(cta_en, 0), para(cta_ar, 0)),
+        "CTA_SUB": pair(para(cta_en, 1), para(cta_ar, 1)),
+        "CTA_BTN": pair(para(cta_en, 2), para(cta_ar, 2)),
     }
 
 
@@ -558,9 +690,16 @@ def main():
     about = parse_md(CONTENT / "about.md")
     workshops = parse_md(CONTENT / "workshops.md")
     journal = parse_md(CONTENT / "journal.md")
+    edition_en_lines, edition_ar_lines = parse_md(CONTENT / "edition-01.md")
     membership = parse_md(CONTENT / "membership.md")
     contact = parse_md(CONTENT / "contact.md")
     footer = parse_md(CONTENT / "footer.md")
+
+    # Edition 01 page text (and the shared Baraa Salih popup) from
+    # content/edition-01.md.
+    ed_en = edition_split(edition_en_lines)
+    ed_ar = edition_split(edition_ar_lines)
+    popup_html = popup_markup(ed_en.get("popup", {}), ed_ar.get("popup", {}))
 
     # Nav: one label per line, fixed page hrefs in order. Blank lines ignored.
     nav = [[l for l in block if l.strip()] for block in nav]
@@ -807,12 +946,12 @@ def main():
              "INTRO": intro_paras,
              "CARDS": journal_sections,
              "BAND": pair(band_text_en, band_text_ar),
-             "POPUP": popup_markup()},
+             "POPUP": popup_html},
         ),
         "edition-01.html": (
             "From the Streets — Diaries Edition 01 — The Image Club",
             EDITION_MAIN,
-            edition_values(),
+            edition_values(ed_en, ed_ar, popup_html),
         ),
         "membership.html": (
             "Membership — The Image Club",
