@@ -56,7 +56,7 @@ Open call
 
 Submission details
 
-- The open call is open to Syrian photographers, wherever they are based, as well as photographers with a connection to Syria of all experience levels.
+- This open call is focused on Syrian photographers, wherever they are based, as well as photographers with a connection to Syria of all experience levels.
 - Digital and analogue photography are welcome.
 - Submit between one and three photographs.
 - Submission deadline: December 10, 2026.
