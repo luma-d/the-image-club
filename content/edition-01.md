@@ -56,7 +56,7 @@ Open call
 
 Submission details
 
-- Open to photographers of all experience levels.
+- The open call is open to Syrian photographers, wherever they are based, as well as photographers with a connection to Syria of all experience levels.
 - Digital and analogue photography are welcome.
 - Submit between one and three photographs.
 - Submission deadline: December 10, 2026.
@@ -176,7 +176,7 @@ Photographs: Baraa Salih
 
 تفاصيل المشاركة
 
-- الدعوة مفتوحة للمصوّرين من جميع مستويات الخبرة.
+- الدعوة مفتوحة للمصوّرين السوريين أينما كانوا، وللمصوّرين الذين تربطهم صلة بسوريا من جميع مستويات الخبرة.
 - التصوير الرقمي والأنالوغ مرحّب بهما.
 - يمكن تقديم صورة واحدة إلى ثلاث صور.
 - آخر موعد للتقديم: 10 ديسمبر 2026.
