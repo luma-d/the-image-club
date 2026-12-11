@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The Image Club — a new home for photography coming to Damascus. Film developing, cyanotype and hands-on workshops; founded by Luma Darwish." />
+<title>From the Streets — Diaries Edition 01 — The Image Club</title>
+<meta name="theme-color" content="#141413" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ar" lang="ar" dir="rtl">تخطَّ إلى المحتوى</span></a>
+<div id="grain" aria-hidden="true"></div>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="The Image Club — نادي الصورة">
+      <svg class="logo-mark" viewBox="0 0 240 160" role="img" aria-label="The Image Club logo mark">
+        <path d="M8 36 C 60 46, 180 46, 232 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="50" y="46" width="62" height="106" fill="none" stroke="currentColor" stroke-width="4"/>
+        <rect x="124" y="46" width="64" height="102" fill="currentColor"/>
+        <rect x="73" y="16" width="16" height="44" rx="2" class="pin"/>
+        <rect x="148" y="16" width="16" height="44" rx="2" class="pin"/>
+      </svg>
+      <span class="brand-text">
+        <span class="wordmark">The Image Club</span>
+        <span class="wordmark-ar arabic" lang="ar" dir="rtl">نادي الصورة</span>
+      </span>
+    </a>
+    <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="about.html"><span class="en">About</span><span class="ar" lang="ar" dir="rtl">عن النادي</span></a>
+      <a href="workshops.html"><span class="en">Workshops</span><span class="ar" lang="ar" dir="rtl">الورش</span></a>
+      <a href="journal.html"><span class="en">Community Journal</span><span class="ar" lang="ar" dir="rtl">مدوّنة من مجتمعنا</span></a>
+      <a href="membership.html"><span class="en">Membership</span><span class="ar" lang="ar" dir="rtl">العضوية</span></a>
+      <a href="contact.html"><span class="en">Contact us</span><span class="ar" lang="ar" dir="rtl">تواصل معنا</span></a>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language — تبديل اللغة"><span class="en">العربية</span><span class="ar" lang="ar" dir="rtl">English</span></button>
+      <a class="ig-link" href="https://www.instagram.com/the.image.club" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="subnav-wrap">
+    <nav class="subnav" aria-label="Breadcrumb and sections">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="journal.html"><span class="en">Diaries</span><span class="ar" lang="ar" dir="rtl">يوميات</span></a><span class="bc-sep" aria-hidden="true">/</span><span class="bc-current"><span class="en">Edition 01 · From the Streets</span><span class="ar" lang="ar" dir="rtl">العدد الأول · من الشارع</span></span>
+      </nav>
+      <nav class="anchor-links" aria-label="Page sections">
+        <a href="#about"><span class="en">The theme</span><span class="ar" lang="ar" dir="rtl">الموضوع</span></a>
+        <a href="#curator"><span class="en">Guest curator</span><span class="ar" lang="ar" dir="rtl">القيّم الفني للصور</span></a>
+      </nav>
+    </nav>
+  </div>
+
+  <section class="ed-hero">
+    <p class="ed-kicker"><span class="en">First Edition · Submissions are now closed</span><span class="ar" lang="ar" dir="rtl">العدد الأول · أُغلق باب المشاركة</span></p>
+    <h1 class="ed-title"><span class="en">From the Streets</span><span class="ar" lang="ar" dir="rtl">من الشارع</span></h1>
+    <div class="ed-mosaic">
+      <figure class="ed-m-protest"><img src="assets/journal/protest.jpg" alt="Protest" loading="lazy" /></figure>
+    </div>
+    <p class="ed-caption"><span class="en">Photographs: Luma Darwish</span><span class="ar" lang="ar" dir="rtl">الصور: لُمى درويش</span></p>
+  </section>
+
+  <section class="ed-section" id="about">
+    <p class="ed-label"><span class="ed-label-num"><span class="en">01</span><span class="ar" lang="ar" dir="rtl">٠١</span></span><span class="en">About the theme</span><span class="ar" lang="ar" dir="rtl">عن الموضوع</span></p>
+    <p class="ed-para"><span class="en">The street is an open space where everyday life unfolds. It is where faces, stories and fleeting encounters intersect, and where our relationships with places and one another take shape.</span><span class="ar" lang="ar" dir="rtl">الشارع مساحة مفتوحة للحياة اليومية، مكان تتقاطع فيه الوجوه والقصص واللقطات العابرة، وتشكّل فيه علاقتنا بالمكان وبالآخرين.</span></p>
+    <p class="ed-para"><span class="en">For the first edition of Diaries, we invite photographers to explore the street through their lenses and share photographs that capture what draws their attention: faces, movement, light, shadows, details, unexpected moments and everyday scenes.</span><span class="ar" lang="ar" dir="rtl">في العدد الأول من يوميات، ندعو المصوّرين إلى استكشاف الشارع من خلال عدساتهم، ومشاركة صور تلتقط ما يلتفتون إليه: الوجوه، الحركة، الضوء، الظلال، التفاصيل، اللقطات غير المتوقعة والمشاهد اليومية.</span></p>
+    <p class="ed-para"><span class="en">We are not looking for a fixed definition of street photography. We welcome different experiences and perspectives, and photographs that reflect how each photographer sees the world around them.</span><span class="ar" lang="ar" dir="rtl">لا نبحث عن تعريف محدد للتصوير الشارع، بل نرحّب بتجارب ورؤى مختلفة، وكل صورة تعكس طريقة صاحبها في رؤية العالم من حوله.</span></p>
+    <div class="ed-photo-row">
+      <figure><img src="assets/journal/taxi.jpg" alt="A taxi seen from the street" loading="lazy" /></figure>
+      <figure><img src="assets/journal/mosaic.jpg" alt="A dark street mosaic" loading="lazy" /></figure>
+      <figure><img src="assets/journal/hate.jpg" alt="Protest poster" loading="lazy" /></figure>
+      <figure><img src="assets/journal/crosswalk.jpg" alt="Crosswalk" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="ed-section" id="curator">
+    <p class="ed-label"><span class="ed-label-num"><span class="en">02</span><span class="ar" lang="ar" dir="rtl">٠٢</span></span><span class="en">Guest curator</span><span class="ar" lang="ar" dir="rtl">القيّم الفني للصور</span></p>
+    <div class="ed-curator-card">
+      <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
+      <div class="ed-curator-text">
+        <h2 class="ed-curator-name"><span class="en">Baraa Salih</span><span class="ar" lang="ar" dir="rtl">براء صالح</span></h2>
+        <p class="ed-curator-role"><span class="en">Independent photographer</span><span class="ar" lang="ar" dir="rtl">مصوّر مستقل</span></p>
+        <p class="ed-curator-bio"><span class="en">An independent photographer working across documentary photography and personal visual storytelling. His practice has taken him between Syria, Turkey and France, and he approaches street photography as a way to rediscover places and people&#x27;s relationships with them.</span><span class="ar" lang="ar" dir="rtl">مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي. تنوّعت تجربته بين سوريا وتركيا وفرنسا، ويمنحه تصوير الشارع بوصفه مساحة لإعادة اكتشاف المكان وعلاقة الناس به.</span></p>
+        <div class="ed-gallery">
+          <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
+          <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
+          <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
+          <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
+        </div>
+        <p class="ed-caption"><span class="en">Photographs: Baraa Salih</span><span class="ar" lang="ar" dir="rtl">الصور: براء صالح</span></p>
+        <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog"><span class="en">More about Baraa →</span><span class="ar" lang="ar" dir="rtl">تعرّف أكثر على براء ←</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ed-thanks">
+    <h2 class="ed-thanks-title"><span class="en">Thank you! Submissions are now closed.</span><span class="ar" lang="ar" dir="rtl">شكراً — أُغلق باب المشاركة!</span></h2>
+    <p class="ed-thanks-line"><span class="en">Thank you to everyone who contributed to the first edition · From the Streets</span><span class="ar" lang="ar" dir="rtl">شكراً لكل من شاركنا صوره وساهم في العدد الأول · من الشارع</span></p>
+    <p class="ed-thanks-line"><span class="en">We are now reviewing submissions; selected photographers will be contacted via email and will be announced next week.</span><span class="ar" lang="ar" dir="rtl">نعمل الآن على مراجعة المشاركات، وسنتواصل مع المصوّرين المختارين عبر البريد الإلكتروني</span></p>
+    <p class="ed-thanks-line"><span class="en"></span><span class="ar" lang="ar" dir="rtl">ترقّبوا الإعلان عن المصوّرين والصور المختارة الأسبوع القادم!</span></p>
+  </section>
+  <div class="popup-overlay" id="curatorPopup" role="dialog" aria-modal="true" aria-labelledby="popupName" hidden>
+    <button class="popup-close" type="button" aria-label="Close">×</button>
+    <div class="popup-panel">
+      <figure class="popup-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
+      <div class="popup-text">
+        <p class="popup-kicker"><span class="en">Guest curator · Edition 01</span><span class="ar" lang="ar" dir="rtl">القيّم الفني للصور · العدد الأول</span></p>
+        <h2 class="popup-name" id="popupName"><span class="en">Baraa Salih</span><span class="ar" lang="ar" dir="rtl">براء صالح</span></h2>
+        <p class="popup-lead"><span class="en">An independent photographer working across documentary photography and personal visual storytelling.</span><span class="ar" lang="ar" dir="rtl">مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي.</span></p>
+        <p class="popup-bio"><span class="en">Moving between Syria, Turkey and France, my practice has ranged from following the news to observing everyday life. Street photography has opened up a new space for my work — not simply as a means of expression, but as a way to rediscover places, people&#x27;s relationships with them, and the relationship between the individual and the collective.</span><span class="ar" lang="ar" dir="rtl">بين سوريا وتركيا وفرنسا، تنوّعت تجربتي بين متابعة الخبر ومراقبة الحياة اليومية. ومنحني تصوير الشارع مساحة جديدة للممارسة، ليس كوسيلة للتعبير فقط، بل كطريقة لإعادة اكتشاف المكان وعلاقة الناس به، وعلاقة الفرد بالجماعة.</span></p>
+        <p class="popup-bio"><span class="en">To me, the street is an open stage without a director, a place from which to observe the world and see it in different ways.</span><span class="ar" lang="ar" dir="rtl">فالشارع، في نظري، مسرح مفتوح بلا مخرج، يمكن من خلاله ملاحظة العالم ورؤيته بطرق مختلفة.</span></p>
+        <a class="popup-ig" href="https://www.instagram.com/braa_salih1/" target="_blank" rel="noopener"><span class="en">Instagram · @braa_salih1 ↗</span><span class="ar" lang="ar" dir="rtl">إنستغرام · braa_salih1 ↗</span></a>
+      </div>
+      <div class="popup-gallery">
+        <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
+        <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
+        <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
+        <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
+      </div>
+      <p class="popup-caption"><span class="en">Photographs: Baraa Salih</span><span class="ar" lang="ar" dir="rtl">الصور: براء صالح</span></p>
+    </div>
+  </div>
+
+</main>
+
+
+<footer class="site-footer invert">
+  <svg class="logo-badge" viewBox="-30 -66 300 300" role="img" aria-label="The Image Club logo badge">
+    <circle cx="120" cy="84" r="145" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M8 36 C 60 46, 180 46, 232 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="50" y="46" width="62" height="106" fill="none" stroke="currentColor" stroke-width="4"/>
+    <rect x="124" y="46" width="64" height="102" fill="currentColor"/>
+    <rect x="73" y="16" width="16" height="44" rx="2" class="pin"/>
+    <rect x="148" y="16" width="16" height="44" rx="2" class="pin"/>
+  </svg>
+  <div class="footer-copy">
+    <span class="en">The Image Club — نادي الصورة<br />© 2026 The Image Club<br />Coming soon</span>
+    <span class="ar" lang="ar" dir="rtl">نادي الصورة — The Image Club<br />© ٢٠٢٦ نادي الصورة<br />قريبًا</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
