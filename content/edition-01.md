@@ -5,10 +5,8 @@ and the shared Baraa Salih popup (also used on the journal page).
 Luma — how to edit:
 - Keep the "## en" and "## ar" blocks, and the "### section" names inside them.
 - One paragraph per blank-line-separated block.
-- Lines starting with "- " are list bullets (in nav and open-call and each
-  guidelines block).
-- In key-dates, write each row as "Label: Value" on its own blank-line-separated block.
-- The tally link, Instagram link and the 01 / 02 numbering are built by the
+- Lines starting with "- " are list bullets (in nav).
+- The Instagram link and the 01 / 02 numbering are built by the
   site — do not add or remove them.
 - If you delete text, the site publishes with empty strings — it will not break.
 -->
@@ -19,11 +17,9 @@ Edition 01 · From the Streets
 
 - The theme
 - Guest curator
-- Open call
-- Submit your work ↗
 
 ### hero
-First Edition · Open Call
+First Edition · Submissions are now closed
 
 From the Streets
 
@@ -51,71 +47,12 @@ Photographs: Baraa Salih
 
 More about Baraa →
 
-### open-call
-Open call
+### thanks
+Thank you! Submissions are now closed.
 
-Submission details
+Thank you to everyone who contributed to the first edition · From the Streets
 
-- This open call is focused on Syrian photographers, wherever they are based, as well as photographers with a connection to Syria of all experience levels.
-- Digital and analogue photography are welcome.
-- Submit between one and three photographs.
-- Submission deadline: December 10, 2026.
-- Approximately 10 photographers will be selected for this edition.
-
-How to participate
-
-Please read the submission guidelines below, then submit your information and photographs through the application form.
-
-### key-dates
-Key dates
-
-Submission deadline: December 10, 2026
-
-Photographers selected: ≈ 10
-
-Selected photographers contacted: After the call closes
-
-
-Submit your work ↗
-
-### guidelines
-Submission guidelines
-
-#### Photographs
-- Submit between one and three photographs.
-- All photographs must be your own work, and you must hold the rights to them.
-- Both digital and analogue photography are welcome.
-- No watermarks or added logos.
-
-#### Image specifications
-- Format: JPEG.
-- Colour profile: sRGB.
-- Maximum file size: 2 MB per photograph.
-- Maximum dimensions: 2,000 pixels on the longest edge.
-- Name files using your name and image number (e.g. Name_01.jpg).
-
-#### Text and information
-- Include a title for each photograph, if applicable.
-- You may include a short description or reflection about the image or the idea behind it. This is optional.
-- Include a short biography introducing yourself and your photographic practice.
-
-#### Image rights and publication
-- Photographers retain full ownership and copyright of their work.
-- By submitting, you grant The Image Club permission to review your photographs for selection purposes only.
-- If selected, you will be asked to confirm permission for publication in this edition of Diaries, with photographer credit.
-- Any additional use beyond this edition requires separate permission.
-
-#### Please note
-- Submission does not guarantee selection.
-- Selected photographers will be contacted after the submission period closes.
-- Unselected photographs will not be published or used for other purposes.
-
-### cta
-Ready to take part?
-
-Submission deadline: December 10, 2026
-
-Submit your work ↗
+We are now reviewing submissions; selected photographers will be contacted via email and will be announced next week.
 
 ### popup
 Guest curator · Edition 01
@@ -139,11 +76,9 @@ Photographs: Baraa Salih
 
 - الموضوع
 - القيّم الفني للصور
-- الدعوة المفتوحة
-- قدّم مشاركتك ↗
 
 ### hero
-العدد الأول · دعوة مفتوحة للمشاركة
+العدد الأول · أُغلق باب المشاركة
 
 من الشارع
 
@@ -171,71 +106,14 @@ Photographs: Baraa Salih
 
 تعرّف أكثر على براء ←
 
-### open-call
-الدعوة المفتوحة
+### thanks
+شكراً — أُغلق باب المشاركة!
 
-تفاصيل المشاركة
+شكراً لكل من شاركنا صوره وساهم في العدد الأول · من الشارع
 
-- الدعوة مفتوحة للمصوّرين السوريين أينما كانوا، وللمصوّرين الذين تربطهم صلة بسوريا من جميع مستويات الخبرة.
-- التصوير الرقمي والأنالوغ مرحّب بهما.
-- يمكن تقديم صورة واحدة إلى ثلاث صور.
-- آخر موعد للتقديم: 10 ديسمبر 2026.
-- سيتم اختيار نحو 10 مصوّرين للمشاركة في هذا العدد.
+نعمل الآن على مراجعة المشاركات، وسنتواصل مع المصوّرين المختارين عبر البريد الإلكتروني
 
-كيف تشارك؟
-
-اقرأ إرشادات المشاركة أدناه، ثم أرسل معلوماتك وصورك من خلال استمارة التقديم.
-
-### key-dates
-مواعيد هامة
-
-آخر موعد للتقديم: 10 ديسمبر 2026
-
-عدد المصوّرين المختارين: نحو 10
-
-التواصل مع المختارين: بعد انتهاء فترة التقديم
-
-
-قدّم مشاركتك ↗
-
-### guidelines
-إرشادات المشاركة
-
-#### الصور
-- يمكن تقديم صورة واحدة إلى ثلاث صور.
-- يجب أن تكون الصور من تصويرك وأن تملك حقوق استخدامها.
-- نرحّب بالتصوير الرقمي والأنالوغ والمعالجة الفوتوغرافية التي تقدّم رؤيتك.
-- لا تُقبَل الصور التي تتضمن علامات مائية أو شعارات مضافة.
-
-#### مواصفات الصور
-- الصيغة: JPEG.
-- مساحة الألوان: sRGB.
-- ألا يتجاوز حجم الصورة 2 ميغابايت.
-- ألا يتجاوز الضلع الأطول 2000 بكسل.
-- تسمية الملفات باسم المصوّر ورقم الصورة (مثال: Name_01.jpg).
-
-#### النصوص والمعلومات
-- أرفق عنواناً لكل صورة إن وجد.
-- يمكنك إضافة وصف قصير أو نص يشرح سياق الصورة أو الفكرة ورائها، هذا اختياري.
-- أضف نبذة قصيرة عنك وعن تجربتك الفوتوغرافية.
-
-#### حقوق الصور والنشر
-- يحتفظ المصوّر بكامل حقوق ملكية صوره.
-- يمنح تقديم الصور نادي يوميات الإذن بنشرها لأغراض الاختيار فقط.
-- في حال اختيار الصور، سيُطلب تأكيد موافقة المصوّر على نشرها ضمن هذا العدد من يوميات، مع ذكر اسمه.
-- أي استخدام إضافي لصور خارج نطاق هذا العدد يتطلب موافقة منفصلة من المصوّر.
-
-#### ملاحظات
-- تقديم الصور لا يضمن اختيارها.
-- سيتم التواصل مع المصوّرين المختارين بعد انتهاء فترة التقديم.
-- لن تُنشر الصور غير المختارة أو تُستخدم لأغراض أخرى.
-
-### cta
-جاهز للمشاركة؟
-
-آخر موعد للتقديم: 10 ديسمبر 2026
-
-قدّم مشاركتك ↗
+ترقّبوا الإعلان عن المصوّرين والصور المختارة الأسبوع القادم!
 
 ### popup
 القيّم الفني للصور · العدد الأول

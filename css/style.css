@@ -514,16 +514,11 @@ html.lang-ar .band { direction: rtl; }
   color: var(--ink); text-decoration: none; white-space: nowrap;
 }
 .anchor-links a:hover { color: var(--red); }
-.submit-link {
-  border: 1px solid var(--red); color: var(--red);
-  padding: .4rem .85rem; border-radius: 0;
-}
-.submit-link:hover { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
 html.lang-ar .subnav { direction: rtl; }
 html.lang-ar .anchor-links a { letter-spacing: 0; text-transform: none; }
 html.lang-ar .breadcrumb { flex-direction: row-reverse; }
 
-.ed-hero, .ed-section, .ed-cta {
+.ed-hero, .ed-section {
   max-width: 1100px; margin: 0 auto;
   padding-left: 1.5rem; padding-right: 1.5rem;
 }
@@ -628,159 +623,30 @@ html.lang-ar .ed-gallery { direction: rtl; }
 .ed-outline-btn:hover { border-color: var(--red); color: var(--red); }
 html.lang-ar .ed-outline-btn { letter-spacing: 0; text-transform: none; }
 
-.ed-opencall-grid {
-  display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.6rem; align-items: start;
+/* Thank-you section (submissions closed) */
+.ed-thanks {
+  max-width: 1100px; margin: 0 auto;
+  padding: 4rem 1.5rem 3.5rem;
+  text-align: center;
 }
-html.lang-ar .ed-opencall-grid { direction: rtl; }
-.ed-sub-title {
+.ed-thanks-title {
   font-family: "Cormorant Garamond", serif;
-  font-weight: 600;
-  font-size: 2.2rem;
-  margin: 0 0 .9rem;
-  letter-spacing: .04em;
+  font-weight: 600; font-size: 2.2rem;
+  margin: 0 0 1.8rem;
 }
-html.lang-ar .ed-sub-title { letter-spacing: 0; }
-.ed-detail-list {
-  list-style: none; margin: 0; padding: 0;
-}
-.ed-detail-list li {
-  display: flex; gap: 1rem; align-items: baseline;
-  padding: .85rem 0;
-  border-bottom: 1px solid var(--hairline);
-}
-.ed-detail-list li:first-child { border-top: 1px solid var(--hairline); }
-.ed-detail-num {
+.ed-thanks-line {
   font-family: "Cormorant Garamond", serif;
-  color: var(--red); font-weight: 700;
-  font-size: .95rem; letter-spacing: .06em;
-  min-width: 2rem;
+  font-size: 1.35rem; line-height: 1.7; color: #cfccc5;
+  margin: 0 auto 1.2rem;
+  max-width: 62ch;
 }
-html.lang-ar .ed-detail-num { min-width: 1.4rem; }
-.ed-detail-text {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.15rem; line-height: 1.6; color: #d8d5cd;
-}
-html.lang-ar .ed-detail-text { line-height: 1.9; }
-.ed-howto {
-  margin-top: 1.4rem;
-  background: #1d1c1a; border: 1px solid var(--hairline);
-  padding: 1.2rem 1.3rem;
-}
-.ed-howto-title {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 600; font-size: 1.15rem;
-  margin: 0 0 .45rem;
-}
-.ed-howto-body {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.25rem; line-height: 1.6; color: #a3a09a;
-  margin: 0;
-}
-html.lang-ar .ed-howto-body { line-height: 1.9; }
-
-.ed-keydates {
-  background: #1d1c1a;
-  border: 1px solid var(--hairline);
-  border-top: 3px solid var(--red);
-  padding: 1.4rem 1.4rem 1.5rem;
-  display: flex; flex-direction: column; gap: .9rem;
-}
-.ed-kd-title {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 700; font-size: 1.25rem;
-  letter-spacing: .24em; text-transform: uppercase;
-  color: var(--red); margin: 0;
-}
-html.lang-ar .ed-kd-title { letter-spacing: 0; text-transform: none; }
-.ed-kd-row { display: flex; flex-direction: column; gap: .15rem; border-top: 1px solid var(--hairline); padding-top: .7rem; }
-.ed-kd-label {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1rem; letter-spacing: .14em; text-transform: uppercase;
-  color: #a3a09a;
-}
-html.lang-ar .ed-kd-label { letter-spacing: 0; text-transform: none; }
-.ed-kd-value {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.2rem; font-weight: 600; color: #f4f2ed;
-}
-.ed-submit {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  background: var(--red); color: #f4f2ed;
-  font-family: "Cormorant Garamond", serif;
-  font-size: .78rem; font-weight: 700;
-  letter-spacing: .2em; text-transform: uppercase;
-  padding: .85rem 1.3rem; text-decoration: none;
-  border: 1px solid var(--red);
-  margin-top: .3rem;
-}
-.ed-submit:hover { background: color-mix(in srgb, var(--red) 82%, #141413); }
-html.lang-ar .ed-submit { letter-spacing: 0; text-transform: none; }
-
-.ed-guide-row { display: grid; gap: 1.5rem; margin-top: 1.4rem; }
-.ed-guide-row-3 { grid-template-columns: repeat(3, 1fr); }
-.ed-guide-row-2 { grid-template-columns: repeat(2, 1fr); }
-html.lang-ar .ed-guide-row { direction: rtl; }
-.ed-guide {
-  border-top: 2px solid var(--red);
-  padding-top: 1rem;
-}
-.ed-guide h3 {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 600; font-size: 1.9rem;
-  margin: 0 0 .6rem;
-}
-html.lang-ar .ed-guide h3 { font-size: 2.1rem; }
-.ed-guide ul { list-style: none; margin: 0; padding: 0; }
-.ed-guide li {
-  position: relative;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.25rem; line-height: 1.55; color: #cfccc5;
-  padding-left: 1rem; margin-bottom: .5rem;
-}
-.ed-guide li::before {
-  content: "—";
-  position: absolute; left: 0; top: 0;
-  color: var(--red);
-}
-html.lang-ar .ed-guide li { padding-left: 0; padding-right: 1rem; }
-html.lang-ar .ed-guide li::before { left: auto; right: 0; }
-
-.ed-cta {
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  border-top: 3px solid var(--red);
-  margin-top: 3rem;
-  padding: 1.8rem 1.6rem;
-  background: #1d1c1a;
-  border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
-}
-html.lang-ar .ed-cta { direction: rtl; }
-.ed-cta-title {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin: 0 0 .3rem;
-}
-.ed-cta-sub {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.25rem; color: #a3a09a;
-  margin: 0;
-}
-
+html.lang-ar .ed-thanks { direction: rtl; }
+html.lang-ar .ed-thanks-line { line-height: 2.1; }
 
 /* Edition page Arabic alignment (html.lang-ar) */
 html.lang-ar .ed-kicker { text-align: right; direction: rtl; }
 html.lang-ar .ed-caption { text-align: right; direction: rtl; }
 html.lang-ar .ed-label { text-align: right; direction: rtl; }
-html.lang-ar .ed-sub-title { text-align: right; direction: rtl; }
-html.lang-ar .ed-detail-list li { text-align: right; }
-html.lang-ar .ed-detail-text { text-align: right; direction: rtl; }
-html.lang-ar .ed-howto-title { text-align: right; direction: rtl; }
-html.lang-ar .ed-howto-body { text-align: right; direction: rtl; }
-html.lang-ar .ed-guide h3 { text-align: right; direction: rtl; }
-html.lang-ar .ed-guide li { text-align: right; direction: rtl; }
-html.lang-ar .ed-cta-text { text-align: right; direction: rtl; }
-html.lang-ar .ed-kd-title { text-align: right; direction: rtl; }
-html.lang-ar .ed-kd-label { text-align: right; direction: rtl; }
-html.lang-ar .ed-kd-value { text-align: right; direction: rtl; }
 
 /* ---- Popup modal (shared) ---- */
 .popup-overlay {
@@ -875,14 +741,10 @@ html.lang-ar .popup-close { right: auto; left: 1.1rem; }
   .subnav { justify-content: center; }
   .ed-mosaic { display: block; }
   .ed-m-protest img { height: auto; }
-  .ed-opencall-grid { grid-template-columns: 1fr; }
-  .ed-guide-row-3 { grid-template-columns: 1fr; }
-  .ed-guide-row-2 { grid-template-columns: 1fr; }
   .ed-curator-card { flex-direction: column; align-items: flex-start; }
   .ed-portrait { flex: 0 0 auto; width: 150px; }
   .ed-photo-row { flex-wrap: wrap; }
   .ed-photo-row figure { flex: 1 1 45%; }
-  .ed-cta { flex-direction: column; align-items: flex-start; }
   .popup-panel { grid-template-columns: 1fr; }
   .popup-portrait { max-width: 240px; }
   .popup-gallery img { height: 100px; }

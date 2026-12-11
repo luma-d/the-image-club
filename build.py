@@ -183,8 +183,6 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
       <nav class="anchor-links" aria-label="Page sections">
         <a href="#about">{A_THEME}</a>
         <a href="#curator">{A_CURATOR}</a>
-        <a href="#open-call">{A_OPEN}</a>
-        <a class="submit-link" href="{TALLY}" target="_blank" rel="noopener">{A_SUBMIT}</a>
       </nav>
     </nav>
   </div>
@@ -231,38 +229,11 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
     </div>
   </section>
 
-  <section class="ed-section" id="open-call">
-    <p class="ed-label"><span class="ed-label-num">{OPEN_NUM}</span>{OPEN_LABEL}</p>
-    <div class="ed-opencall-grid">
-      <div class="ed-details">
-        <h3 class="ed-sub-title">{DETAILS_HEADING}</h3>
-        <ol class="ed-detail-list">
-{DETAILS_ITEMS}
-        </ol>
-        <div class="ed-howto">
-          <h4 class="ed-howto-title">{HOWTO_HEAD}</h4>
-          <p class="ed-howto-body">{HOWTO_BODY}</p>
-        </div>
-      </div>
-      <aside class="ed-keydates">
-        <h3 class="ed-kd-title">{KD_TITLE}</h3>
-{KD_ROWS}
-        <a class="ed-submit" href="{TALLY}" target="_blank" rel="noopener">{SUBMIT_LABEL}</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="ed-section">
-    <p class="ed-label">{GUIDES_LABEL}</p>
-{GUIDES_ROWS}
-  </section>
-
-  <section class="ed-cta">
-    <div class="ed-cta-text">
-      <h2 class="ed-cta-title">{CTA_TITLE}</h2>
-      <p class="ed-cta-sub">{CTA_SUB}</p>
-    </div>
-    <a class="ed-submit" href="{TALLY}" target="_blank" rel="noopener">{CTA_BTN}</a>
+  <section class="ed-thanks">
+    <h2 class="ed-thanks-title">{THANKS_TITLE}</h2>
+    <p class="ed-thanks-line">{THANKS_L1}</p>
+    <p class="ed-thanks-line">{THANKS_L2}</p>
+    <p class="ed-thanks-line">{THANKS_L3}</p>
   </section>
 {POPUP}'''
 
@@ -428,13 +399,11 @@ def ar_num(n):
     return "".join("٠١٢٣٤٥٦٧٨٩"[int(d)] for d in str(n))
 
 
-EDITION_SECTIONS = ["nav", "hero", "theme", "curator", "open-call",
-                     "key-dates", "guidelines", "cta", "popup"]
+EDITION_SECTIONS = ["nav", "hero", "theme", "curator", "thanks", "popup"]
 
 # Sections whose paragraph count is fixed; extra paragraphs are ignored
 # (with a warning) so a stray paragraph never silently reshuffles the page.
-EXPECTED_PARAS = {"nav": 1, "hero": 3, "theme": 4, "open-call": 4,
-                  "cta": 3, "popup": 7, "guidelines": 1}
+EXPECTED_PARAS = {"nav": 1, "hero": 3, "theme": 4, "popup": 7}
 
 
 def edition_split(lines):
@@ -524,78 +493,8 @@ def _para(sec, i):
     return ""
 
 
-def _kv_rows(sec_en, sec_ar):
-    """Key-dates rows: each paragraph with a colon is a "Label: Value" line."""
-    def split(lines):
-        out = []
-        for line in lines:
-            if ":" in line:
-                label, value = line.split(":", 1)
-                out.append((label.strip(), value.strip()))
-        return out
-    p_en = (sec_en or {}).get("paras", [])
-    p_ar = (sec_ar or {}).get("paras", [])
-    rows = []
-    for en, ar in zip_longest(split(p_en[1:]), split(p_ar[1:]), fillvalue=None):
-        le = en[0] if en else ""
-        ve = en[1] if en else ""
-        la = ar[0] if ar else ""
-        va = ar[1] if ar else ""
-        rows.append('        <div class="ed-kd-row"><span class="ed-kd-label">%s</span><span class="ed-kd-value">%s</span></div>'
-                    % (pair(le, la), pair(ve, va)))
-    submit_en = next((p for p in reversed(p_en[1:]) if ":" not in p), "")
-    submit_ar = next((p for p in reversed(p_ar[1:]) if ":" not in p), "")
-    return "\n".join(rows), submit_en, submit_ar
-
-
-def _details_items(sec_en, sec_ar):
-    bullets_en = (sec_en or {}).get("bullets", [])
-    bullets_ar = (sec_ar or {}).get("bullets", [])
-    items = []
-    for i, (en, ar) in enumerate(zip_longest(bullets_en, bullets_ar, fillvalue="")):
-        items.append('          <li><span class="ed-detail-num">%s</span><span class="ed-detail-text">%s</span></li>'
-                     % (pair("%02d" % (i + 1), ar_num("%02d" % (i + 1))), pair(en, ar)))
-    return "\n".join(items)
-
-
-def _guidelines_rows(sec_en, sec_ar):
-    """Guidelines sub-blocks, chunked into rows of up to 3."""
-    sub_en = (sec_en or {}).get("subblocks", [])
-    sub_ar = (sec_ar or {}).get("subblocks", [])
-    if len(sub_en) != len(sub_ar):
-        print("warning: content/edition-01.md guidelines has %d en blocks but %d ar blocks — pairing what matches"
-              % (len(sub_en), len(sub_ar)), file=sys.stderr)
-    pairs = list(zip_longest(sub_en, sub_ar, fillvalue=None))
-    parts = []
-    for i in range(0, len(pairs), 3):
-        blocks = []
-        for en_b, ar_b in pairs[i:i + 3]:
-            en_t = en_b["title"] if en_b else ""
-            ar_t = ar_b["title"] if ar_b else ""
-            en_bullets = en_b["bullets"] if en_b else []
-            ar_bullets = ar_b["bullets"] if ar_b else []
-            if len(en_bullets) != len(ar_bullets):
-                print("warning: content/edition-01.md guidelines block %r has %d en bullets but %d ar bullets"
-                      % (en_t or ar_t, len(en_bullets), len(ar_bullets)), file=sys.stderr)
-            items = "".join('          <li>%s</li>\n' % pair(e, a)
-                            for e, a in zip_longest(en_bullets, ar_bullets, fillvalue=""))
-            blocks.append(
-                '      <article class="ed-guide">\n'
-                '        <h3>%s</h3>\n'
-                '        <ul>\n'
-                '%s'
-                '        </ul>\n'
-                '      </article>' % (pair(en_t, ar_t), items))
-        parts.append(
-            '    <div class="ed-guide-row ed-guide-row-%d">\n' % len(blocks) +
-            "\n".join(blocks) + "\n    </div>")
-    return "\n".join(parts)
-
-
 def edition_values(ed_en, ed_ar, popup_html):
     """Build the EDITION_MAIN values dict from parsed edition-01.md sections."""
-    TALLY = "https://tally.so/r/4ar4Ao"
-
     for label, sec in (("en", ed_en), ("ar", ed_ar)):
         missing = [name for name in EDITION_SECTIONS
                    if not _section_content(sec.get(name))]
@@ -617,14 +516,11 @@ def edition_values(ed_en, ed_ar, popup_html):
         return (anchors_en[i] if i < len(anchors_en) else "",
                 anchors_ar[i] if i < len(anchors_ar) else "")
 
-    # hero / theme / curator / open-call / key-dates / cta
+    # hero / theme / curator / thanks
     hero_en, hero_ar = ed_en.get("hero") or {}, ed_ar.get("hero") or {}
     theme_en, theme_ar = ed_en.get("theme") or {}, ed_ar.get("theme") or {}
     curator_en, curator_ar = ed_en.get("curator") or {}, ed_ar.get("curator") or {}
-    open_en, open_ar = ed_en.get("open-call") or {}, ed_ar.get("open-call") or {}
-    kd_en, kd_ar = ed_en.get("key-dates") or {}, ed_ar.get("key-dates") or {}
-    cta_en, cta_ar = ed_en.get("cta") or {}, ed_ar.get("cta") or {}
-    guides_en, guides_ar = ed_en.get("guidelines") or {}, ed_ar.get("guidelines") or {}
+    thanks_en, thanks_ar = ed_en.get("thanks") or {}, ed_ar.get("thanks") or {}
 
     def para(sec, i):
         paras = sec.get("paras", [])
@@ -638,20 +534,15 @@ def edition_values(ed_en, ed_ar, popup_html):
         paras = sec.get("paras", [])
         return paras[3:-2] if len(paras) > 3 else []
 
-    kd_rows, submit_en, submit_ar = _kv_rows(kd_en, kd_ar)
-
     curator_bio_en = bio_paras(curator_en)
     curator_bio_ar = bio_paras(curator_ar)
 
     return {
-        "TALLY": TALLY,
         "POPUP": popup_html,
         "BC_HOME": pair("Diaries", "يوميات"),
         "BC_CURRENT": pair(*bc_current),
         "A_THEME": pair(*anchor(0)),
         "A_CURATOR": pair(*anchor(1)),
-        "A_OPEN": pair(*anchor(2)),
-        "A_SUBMIT": pair(*anchor(3)),
         "HERO_KICKER": pair(para(hero_en, 0), para(hero_ar, 0)),
         "HERO_TITLE": pair(para(hero_en, 1), para(hero_ar, 1)),
         "HERO_CAPTION": pair(para(hero_en, 2), para(hero_ar, 2)),
@@ -667,20 +558,10 @@ def edition_values(ed_en, ed_ar, popup_html):
         "CURATOR_BIO": pair(" ".join(curator_bio_en), " ".join(curator_bio_ar)),
         "GALLERY_CAPTION": pair(para(curator_en, -2), para(curator_ar, -2)),
         "MORE_BTN": pair(para(curator_en, -1), para(curator_ar, -1)),
-        "OPEN_NUM": pair("03", "٠٣"),
-        "OPEN_LABEL": pair(para(open_en, 0), para(open_ar, 0)),
-        "DETAILS_HEADING": pair(para(open_en, 1), para(open_ar, 1)),
-        "DETAILS_ITEMS": _details_items(open_en, open_ar),
-        "HOWTO_HEAD": pair(para(open_en, 2), para(open_ar, 2)),
-        "HOWTO_BODY": pair(para(open_en, 3), para(open_ar, 3)),
-        "KD_TITLE": pair(para(kd_en, 0), para(kd_ar, 0)),
-        "KD_ROWS": kd_rows,
-        "SUBMIT_LABEL": pair(submit_en, submit_ar),
-        "GUIDES_LABEL": pair(para(guides_en, 0), para(guides_ar, 0)),
-        "GUIDES_ROWS": _guidelines_rows(guides_en, guides_ar),
-        "CTA_TITLE": pair(para(cta_en, 0), para(cta_ar, 0)),
-        "CTA_SUB": pair(para(cta_en, 1), para(cta_ar, 1)),
-        "CTA_BTN": pair(para(cta_en, 2), para(cta_ar, 2)),
+        "THANKS_TITLE": pair(para(thanks_en, 0), para(thanks_ar, 0)),
+        "THANKS_L1": pair(para(thanks_en, 1), para(thanks_ar, 1)),
+        "THANKS_L2": pair(para(thanks_en, 2), para(thanks_ar, 2)),
+        "THANKS_L3": pair(para(thanks_en, 3), para(thanks_ar, 3)),
     }
 
 
@@ -937,8 +818,8 @@ def main():
              "EDITIONS": pair(j_label_en, j_label_ar),
              "EDITION_LABEL": pair("Edition 01", "العدد الأول"),
              "THEME_TITLE": pair(j_card_en[0], j_card_ar[0]),
-             "DEADLINE": pair("Open call — Deadline December 10, 2026",
-                              "دعوة مفتوحة — آخر موعد ١٠ ديسمبر ٢٠٢٦"),
+             "DEADLINE": pair("Submissions are now closed",
+                              "أُغلق باب المشاركة"),
              "DESC": pair(j_card_en[1], j_card_ar[1]),
              "CURATOR_LABEL": pair(j_card_en[2], j_card_ar[2]),
              "CURATOR_NAME": pair(j_card_en[3], j_card_ar[3]),
