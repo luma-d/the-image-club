@@ -22,16 +22,36 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 
 /* Scroll reveal is handled by CSS scroll-driven animations (see style.css). */
 
-/* Language toggle: English default, persisted in localStorage */
+/* Language toggle: English default, persisted in localStorage.
+   Pages whose body is single-language (Selected Works) pin the language
+   with data-lang and hand the toggle over to data-lang-alt. */
 const root = document.documentElement;
-try {
-  if (localStorage.getItem("tic-lang") === "ar") { root.classList.add("lang-ar"); root.lang = "ar"; }
-} catch (e) { /* storage unavailable */ }
-document.getElementById("langBtn")?.addEventListener("click", () => {
-  const ar = !root.classList.contains("lang-ar");
+
+function setLang(ar) {
   root.classList.toggle("lang-ar", ar);
   root.lang = ar ? "ar" : "en";
+  document.querySelectorAll("[data-href-ar]").forEach((a) => {
+    if (!a.dataset.hrefEn) a.dataset.hrefEn = a.getAttribute("href");
+    a.setAttribute("href", ar ? a.dataset.hrefAr : a.dataset.hrefEn);
+  });
+}
+
+const savedLang = (() => {
+  try { return localStorage.getItem("tic-lang"); } catch (e) { return null; }
+})();
+const pinnedLang = root.dataset.lang === "ar" || root.dataset.lang === "en"
+  ? root.dataset.lang
+  : null;
+setLang((pinnedLang || savedLang) === "ar");
+if (pinnedLang) {
+  try { localStorage.setItem("tic-lang", pinnedLang); } catch (e) { /* ignore */ }
+}
+
+document.getElementById("langBtn")?.addEventListener("click", () => {
+  const ar = !root.classList.contains("lang-ar");
   try { localStorage.setItem("tic-lang", ar ? "ar" : "en"); } catch (e) { /* ignore */ }
+  if (root.dataset.langAlt) { location.href = root.dataset.langAlt; return; }
+  setLang(ar);
 });
 
 /* Workshop photo carousel (scroll direction follows the language) */

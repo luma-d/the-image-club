@@ -1,0 +1,598 @@
+<!-- ===== IMAGE CLUB · SELECTED PHOTOGRAPHERS CAROUSEL · START ===== -->
+<!-- Fonts: skip this line if your page already loads Cormorant Garamond, Amiri, Caveat and Aref Ruqaa -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+.icb,.icg,.icx{--ink:#1C1B19;--cream:#F2F1EC;--paper:#FBFAF6;--red:#C94F3F;--graphite:#55524c;--muted:#7b776f;--rule:rgba(28,27,25,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--hand:'Caveat','Segoe Print',cursive}
+.icb[dir=rtl],.icg[dir=rtl],.icx[dir=rtl]{--serif:'Amiri','Cormorant Garamond',serif;--hand:'Aref Ruqaa','Amiri',serif}
+.icb *,.icg *,.icx *{box-sizing:border-box}
+.hw{font:500 1.4em/1.05 var(--hand);color:var(--red);display:block}
+.icb[dir=rtl] .hw,.icg[dir=rtl] .hw,.icx[dir=rtl] .hw{font-size:1.15em;line-height:1.4;font-weight:400}
+.hw.g{color:var(--graphite)}
+.scrib{overflow:visible;pointer-events:none;display:block}
+.scrib path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.is-missing{background:repeating-linear-gradient(135deg,#e7e5df 0 10px,#e0ded7 10px 20px)!important}
+.is-missing>img{opacity:0}
+
+/* ===== The Image Club · Diaries · selected photographers carousel ===== */
+.icg,.icx{--g-bg:#141413;--g-card:#1E1D1B;--g-ink:#F2F1EC;--g-mut:#A8A398;--g-red:#E0685A;--g-line:#3A3833;--g-ph1:#262521;--g-ph2:#211F1C}
+.icg[data-theme=light],.icx[data-theme=light]{--g-bg:#F2F1EC;--g-card:#FBFAF6;--g-ink:#1C1B19;--g-mut:#6B665D;--g-red:#C94F3F;--g-line:#D8D3C7;--g-ph1:#E4E0D6;--g-ph2:#DDD8CD}
+.icg .is-missing,.icx .is-missing{background:repeating-linear-gradient(135deg,var(--g-ph1) 0 12px,var(--g-ph2) 12px 24px)!important}
+.icg{background:var(--g-bg);color:var(--g-ink);font-family:var(--serif);padding:clamp(56px,8vw,110px) 0}
+.icg-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.icg-num{font:600 20px/1 var(--serif);color:var(--g-red);letter-spacing:.1em;margin-inline-end:16px}
+.icg[dir=rtl] .icg-num{letter-spacing:0;font-weight:700;font-size:24px}
+.icg-kick{display:flex;align-items:baseline;font:600 19px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
+.icg[dir=rtl] .icg-kick{letter-spacing:0;font:700 26px/1.4 var(--serif)}
+.icg-title{font:500 clamp(40px,5.4vw,72px)/1 var(--serif);margin:0}
+.icg[dir=rtl] .icg-title{font-weight:700;line-height:1.3}
+.icg-title em{color:var(--g-red)}
+.icg[dir=rtl] .icg-title em{font-style:normal}
+.icg-intro{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:46ch;margin:16px 0 0;color:var(--g-mut)}
+.icg[dir=rtl] .icg-intro{line-height:1.8}
+.icg-head .hw{margin-top:10px;font-size:26px;color:var(--g-red);transform:rotate(-3deg);transform-origin:left center}
+.icg[dir=rtl] .icg-head .hw{font-size:22px;transform:rotate(2deg);transform-origin:right center}
+.icg-views{display:flex;gap:4px;border:1px solid var(--g-line);padding:4px}
+.icg-views button{all:unset;cursor:pointer;padding:10px 16px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g-mut)}
+.icg[dir=rtl] .icg-views button{letter-spacing:0;font:700 17px/1 var(--serif)}
+.icg-views button[aria-pressed=true]{background:var(--g-ink);color:var(--g-bg)}
+.icg-views button:focus-visible{outline:2px solid var(--g-red);outline-offset:2px}
+.icg-track{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:44px clamp(20px,5vw,72px) 22px;scrollbar-width:none}
+.icg-track::-webkit-scrollbar{display:none}
+.icg-card{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 clamp(250px,25vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;background:var(--g-card);border:1px solid var(--g-line);padding:12px 12px 20px;transition:border-color .25s,transform .25s}
+.icg-card:hover,.icg-card:focus-visible{border-color:var(--g-red);transform:translateY(-3px)}
+.icg-card:focus-visible{outline:2px solid var(--g-red);outline-offset:3px}
+.icg-card .im{aspect-ratio:4/5;overflow:hidden;background:var(--g-ph1)}
+.icg-card .im{background:#0e0e0d}
+.icg-card .im img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
+.icg-card:hover .im img{transform:scale(1.03)}
+.icg-card .meta{display:flex;gap:12px;align-items:baseline;padding:0 4px}
+.icg-card .no{font:600 22px/1 var(--serif);color:var(--g-red);letter-spacing:.06em}
+.icg[dir=rtl] .icg-card .no{font-weight:700;letter-spacing:0}
+.icg-card .nm{font:600 24px/1.1 var(--serif);margin:0}
+.icg[dir=rtl] .icg-card .nm{font-weight:700;line-height:1.4}
+.icg-card .tt{font-style:italic;color:var(--g-mut);font-size:17px;margin:3px 0 0}
+.icg[dir=rtl] .icg-card .tt{font-style:normal}
+.icg-card .ex{font-size:17px;line-height:1.45;margin:0;padding:0 4px;color:var(--g-mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.icg[dir=rtl] .icg-card .ex{line-height:1.8}
+.icg-card .rd{margin:0 4px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--g-red);align-self:flex-start;padding-bottom:5px}
+.icg[dir=rtl] .icg-card .rd{letter-spacing:0;font:700 16px/1.2 var(--serif)}
+.icg-foot{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;gap:18px;align-items:center}
+.icg-bar{flex:1;height:2px;background:var(--g-line);position:relative}
+.icg-bar span{position:absolute;inset-block:0;inset-inline-start:0;background:var(--g-red);width:10%;transition:width .2s}
+.icg-ar{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--g-ink);display:grid;place-items:center;color:var(--g-ink);flex:0 0 auto}
+.icg-ar:hover{background:var(--g-ink);color:var(--g-bg)}
+.icg-ar:focus-visible{outline:2px solid var(--g-red);outline-offset:3px}
+.icg-ar[disabled]{opacity:.25;cursor:default;background:none;color:var(--g-ink)}
+.icg-ar svg{width:18px;height:18px}
+.icg[dir=rtl] .icg-ar svg,.icx[dir=rtl] .icg-ar svg{transform:scaleX(-1)}
+.icg-grid{max-width:1240px;margin:44px auto 0;padding:0 clamp(20px,5vw,72px);columns:3 280px;column-gap:clamp(16px,2vw,28px)}
+.icg-grid .post{all:unset;box-sizing:border-box;cursor:pointer;display:block;break-inside:avoid;margin:0 0 clamp(16px,2vw,28px);width:100%}
+.icg-grid .pi{overflow:hidden;background:var(--g-ph1)}
+.icg-grid .pi img{width:100%;display:block;transition:transform .5s}
+.icg-grid .post:hover .pi img{transform:scale(1.03)}
+.icg-grid .post:focus-visible{outline:2px solid var(--g-red);outline-offset:4px}
+.icg-grid .pi.is-missing{aspect-ratio:4/5}
+.icg-grid .pm{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:10px}
+.icg-grid .pm b{font:600 20px/1.2 var(--serif)}
+.icg[dir=rtl] .icg-grid .pm b{font-weight:700}
+.icg-grid .pm span{font:600 18px/1 var(--serif);color:var(--g-red)}
+.icg-grid .pt{font-style:italic;color:var(--g-mut);font-size:16px;margin:2px 0 0}
+.icg[dir=rtl] .icg-grid .pt{font-style:normal}
+.icg [hidden]{display:none!important}
+/* pop-up */
+.icx{border:0;padding:0;margin:auto;width:min(1180px,94vw);max-height:92vh;color:var(--g-ink);background:var(--g-card);overflow:hidden;font-family:var(--serif)}
+.icx::backdrop{background:rgba(10,10,9,.86);backdrop-filter:blur(3px)}
+.icx[open]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);animation:icxIn .3s ease}
+@keyframes icxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.icx[dir=rtl][open]{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.icx[dir=rtl] .icx-photo{order:2}
+.icx-photo{background:#0e0e0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;min-height:min(80vh,720px)}
+.icx-photo .im{max-width:100%}
+.icx-photo .im img{max-width:100%;max-height:66vh;display:block;margin:auto}
+.icx-photo .im.is-missing{width:min(440px,70vw);aspect-ratio:4/5}
+.icx-cap{font:italic 16px/1.4 var(--serif);color:#a8a398;text-align:center;margin:0}
+.icx[dir=rtl] .icx-cap{font-style:normal}
+.icx-about{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--g-line)}
+.icx-ptitle{margin:0 0 8px;font:italic 500 22px/1.25 var(--serif);color:var(--g-red)}
+.icx[dir=rtl] .icx-ptitle{font-style:normal;font-weight:700}
+.icx-pdesc{margin:0;font-size:18px;line-height:1.6;color:var(--g-mut)}
+.icx[dir=rtl] .icx-pdesc{line-height:1.9}
+.icx-thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.icx-thumbs button{all:unset;cursor:pointer;width:54px;height:54px;opacity:.55;overflow:hidden;background:#2a2926}
+.icx-thumbs button[aria-pressed=true]{opacity:1;outline:2px solid var(--g-red);outline-offset:2px}
+.icx-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.icx-text{display:flex;flex-direction:column;overflow-y:auto;max-height:92vh}
+.icx-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--g-line);font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g-mut)}
+.icx[dir=rtl] .icx-bar{letter-spacing:0;font:700 15px/1 var(--serif)}
+.icx-count{color:var(--g-red)}
+.icx-close{all:unset;cursor:pointer;font:30px/1 var(--serif);color:var(--g-ink);padding:0 0 0 14px}
+.icx[dir=rtl] .icx-close{padding:0 14px 0 0}
+.icx-body{padding:28px 28px 22px;flex:1}
+.icx-person{display:flex;gap:22px;align-items:flex-end;margin-bottom:22px}
+.icx-port img{object-position:50% 35%}
+.icx-port{width:112px;height:132px;flex:0 0 112px;border:5px solid #fff;transform:rotate(-2deg);overflow:hidden;background:var(--g-ph1)}
+.icx-port img{width:100%;height:100%;object-fit:cover;display:block}
+.icx-name{font:500 clamp(30px,3vw,40px)/1.02 var(--serif);margin:0}
+.icx[dir=rtl] .icx-name{font-weight:700;line-height:1.35}
+.icx-loc{font:600 12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--g-mut);margin:6px 0 0}
+.icx[dir=rtl] .icx-loc{letter-spacing:0;font:700 16px/1.5 var(--serif)}
+.icx-title{font:italic 21px/1.3 var(--serif);margin:0 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--g-red)}
+.icx[dir=rtl] .icx-title{font-style:normal;font-weight:700}
+.icx-bio{font-size:19px;line-height:1.6;margin:0;white-space:pre-line}
+.icx[dir=rtl] .icx-bio{line-height:1.9}
+.icx-quote{margin:16px 0 0;font:italic 500 22px/1.3 var(--serif);color:var(--g-red)}
+.icx[dir=rtl] .icx-quote{font-style:normal;font-weight:700;line-height:1.7}
+.icx-note{margin:18px 0 0;font-size:25px;color:var(--g-red);transform:rotate(-2deg);transform-origin:left center}
+.icx[dir=rtl] .icx-note{font-size:21px;transform:rotate(2deg);transform-origin:right center}
+.icx-soc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.icx-soc a{display:inline-flex;align-items:center;border:1px solid var(--g-ink);color:var(--g-ink);text-decoration:none;padding:9px 13px;font:600 12px/1 var(--sans);letter-spacing:.06em}
+.icx[dir=rtl] .icx-soc a{font:700 15px/1 var(--serif);letter-spacing:0}
+.icx-soc a:hover{background:var(--g-ink);color:var(--g-bg)}
+.icx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 26px;border-top:1px solid var(--g-line)}
+.icx-foot .icg-ar{width:42px;height:42px}
+.icx-next{font:italic 17px/1.2 var(--serif);color:var(--g-mut);text-align:center;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icx[dir=rtl] .icx-next{font-style:normal}
+@media (max-width:820px){
+  .icx{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
+  .icx[open]{display:block;overflow-y:auto}
+  .icx-photo{min-height:0;padding:56px 14px 20px}
+  .icx-photo .im img{max-height:56vh}
+  .icx-text{max-height:none;overflow:visible}
+  .icx-close,.icx[dir=rtl] .icx-close{position:fixed;top:10px;inset-inline-end:10px;width:42px;height:42px;border-radius:50%;background:var(--g-card);display:grid;place-items:center;padding:0;z-index:5}
+  .icg-foot .icg-ar{display:none}
+}
+</style>
+<section class="icg" id="icg" dir="ltr" data-theme="dark">
+  <a id="selected-work"></a>
+  <div class="icg-head">
+    <div><p class="icg-kick">Selected photographers</p><h2 class="icg-title">The <em>Selected</em> Fifteen</h2><p class="icg-intro">Fifteen photographers chosen from the open call for our first edition. Open any photograph to read about the person behind it.</p><span class="hw">curated by Baraa Salih</span></div>
+    <div class="icg-views" role="group"><button type="button" data-v="car">Carousel</button><button type="button" data-v="grid">All work</button></div>
+  </div>
+  <div class="icg-car"><div class="icg-track"></div>
+    <div class="icg-foot"><div class="icg-bar"><span></span></div><button class="icg-ar" type="button" data-c="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><button class="icg-ar" type="button" data-c="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <div class="icg-grid" hidden></div>
+</section>
+<dialog class="icx" id="icx" dir="ltr" data-theme="dark">
+  <div class="icx-photo"><div class="im"><img alt=""></div><p class="icx-cap"></p><div class="icx-thumbs"></div></div>
+  <div class="icx-text">
+    <div class="icx-bar"><span>Diaries · Edition 01</span><span><span class="icx-count"></span><button class="icx-close" type="button" aria-label="Close">&times;</button></span></div>
+    <div class="icx-body">
+      <div class="icx-person"><div class="icx-port"><img alt=""></div><div><h3 class="icx-name"></h3><p class="icx-loc"></p></div></div>
+      <p class="icx-bio"></p><div class="icx-about"><p class="icx-ptitle"></p><p class="icx-pdesc"></p></div><p class="icx-quote"></p><span class="hw icx-note"></span>
+      <ul class="icx-soc"></ul>
+    </div>
+    <div class="icx-foot"><button class="icg-ar" type="button" data-m="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><span class="icx-next"></span><button class="icg-ar" type="button" data-m="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+</dialog>
+<!-- ✏️ EDIT HERE — the one list both the carousel and the journal read from.
+     "curator" = Baraa's pages in the journal · "photographers" = the fifteen, in order.
+     Per photographer: "note" = Baraa's handwritten note (delete to hide), "quote" and "medium" are optional,
+     "gender" = "f" or "m" (sets the Arabic wording, e.g. تابعوها / تابعوه).
+     The journal's handwritten notes are under "labels" → "notes". -->
+<script type="application/json" id="ic-diaries-data">
+{
+  "anchor": "selected",
+  "curator": {
+    "name": "Baraa Salih",
+    "bio": [
+      "An independent photographer working across documentary photography and personal visual storytelling.",
+      "Moving between Syria, Turkey and France, my practice has ranged from following the news to observing everyday life. Street photography has opened up a new space for my work — not simply as a means of expression, but as a way to rediscover places, people’s relationships with them, and the relationship between the individual and the collective.",
+      "To me, the street is an open stage without a director, a place from which to observe the world and see it in different ways."
+    ],
+    "portrait": "/assets/journal/edition-01/baraa.jpg",
+    "works": [
+      {
+        "src": "/assets/journal/edition-01/baraa-work.jpg",
+        "alt": "Photograph by Baraa Salih: a young man leaps from a bridge over a crowded canal, arms spread wide"
+      },
+      {
+        "src": "/assets/journal/edition-01/baraa-work-2.jpg",
+        "alt": "Photograph by Baraa Salih: a smiling woman in a headscarf waves from a dark doorway",
+        "focus": "40% 45%"
+      },
+      {
+        "src": "/assets/journal/edition-01/baraa-work-3.jpg",
+        "alt": "Photograph by Baraa Salih: boys play football in a damaged street",
+        "focus": "62% 55%"
+      }
+    ],
+    "socials": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/braa_salih1",
+        "label": "@braa_salih1"
+      }
+    ]
+  },
+  "labels": {
+    "mast": "Diaries",
+    "club": "The Image Club",
+    "edition": "Edition 01",
+    "theme": "From the Streets",
+    "coverA": "From the",
+    "coverB": "Streets",
+    "coverSub": "Fifteen photographers · Selected work",
+    "introKick": "About this edition",
+    "intro": "The street is an open space for everyday life. For our first edition we asked Syrian photographers, wherever they live, to show us what catches their eye there: faces, movement, light and shadow. These are the fifteen photographers we selected.",
+    "curatorLabel": "Guest curator",
+    "seePage": "p.",
+    "meet": "Meet the curator",
+    "contents": "In this edition",
+    "findM": "Find them",
+    "findF": "Find them",
+    "find2": "Follow him",
+    "baraaPhotos": "Baraa's photographs",
+    "nextEdition": "Edition 02 — coming soon",
+    "cover": "Cover",
+    "backCover": "Back cover",
+    "pages": "Pages",
+    "page": "Page",
+    "social": {
+      "instagram": "Instagram",
+      "website": "Web",
+      "facebook": "Facebook",
+      "behance": "Behance",
+      "x": "X",
+      "linkedin": "LinkedIn",
+      "vsco": "VSCO"
+    },
+    "notes": {
+      "intro": "from Damascus… and everywhere else",
+      "contents": "start here",
+      "curatorPhoto": "through Baraa's lens",
+      "back": "see you in Edition 02 →"
+    },
+    "gallery": {
+      "kick": "Selected photographers",
+      "title": "The <em>Selected<\/em> Fifteen",
+      "intro": "Fifteen photographers chosen from the open call for our first edition. Open any photograph to read about the person behind it.",
+      "hand": "curated by Baraa Salih",
+      "car": "Carousel",
+      "grid": "All work",
+      "read": "Read more",
+      "next": "Next",
+      "close": "Close",
+      "prev": "Previous",
+      "nextB": "Next"
+    }
+  },
+  "photographers": [
+    {
+      "name": "Ahmad Hamdi",
+      "gender": "m",
+      "location": "Baniyas, Syria",
+      "title": "Serenity",
+      "place": "Old Jableh",
+      "blurb": "I love how the camera freezes a particular moment in time within a particular frame, and however much time passes, what it holds can never change. Ever since I was young I have tried hard to capture the moments I see that don't come around every day. This hobby began in the eighth grade, when I was 13 or 14, and my goal has always been to show the world how I see the world, through my own eyes.",
+      "desc": "Old Jableh holds a place in my heart, and I never miss passing through it whenever I get the chance. One winter day, by the Mansouri Bath in the heart of old Jableh, I came across this man, absorbed in reading the Holy Quran. I waited and tried to speak with him, but he gestured that he didn't want to — or rather, that he didn't want to break his spiritual connection and come back to our material world. I later learned that he is an ascetic sheikh who always reads his Quran here.",
+      "alt": "An older man in a white headscarf and striped jumper reads with his bare feet up on a small table, beside a weathered green door numbered 10",
+      "photo": "/assets/journal/edition-01/selected/01-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/01-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/journeywithahmad_/",
+          "label": "@journeywithahmad_"
+        }
+      ]
+    },
+    {
+      "name": "Alma Jundi",
+      "gender": "f",
+      "location": "Latakia, Syria",
+      "place": "Aramo, Latakia countryside",
+      "blurb": "As a human being, I still long for meaning amid my experiences in life and the making of memories. So what better way than to photograph them along the way?",
+      "desc": "I took this photograph while visiting an old village called Aramo in the Latakia countryside. I don't know that girl and I never spoke to her, but for some reason she reminded me of myself when I was younger, riding her bicycle through the hardship of life.",
+      "alt": "A girl rides her bicycle away down a quiet village lane, past stone walls and a rug hung out to air",
+      "photo": "/assets/journal/edition-01/selected/02-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/02-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/rajazz99/",
+          "label": "@rajazz99"
+        }
+      ]
+    },
+    {
+      "name": "Mohammad Obaid",
+      "gender": "m",
+      "location": "Riyadh, Saudi Arabia",
+      "title": "Candy Floss, Minus the Girls",
+      "place": "Souk al-Maskiyeh, Old Damascus",
+      "blurb": "Mohammad Obaid, a director and video editor based in Riyadh. I have worked on documentaries, cultural content and some commercials. I started taking photos on my phone in 2016, then with the camera my father gave me in 2019. I have photographed Riyadh, my favourite city, as well as Jordan, Syria, Turkey and many other places.",
+      "desc": "Night in Souk al-Maskiyeh in Old Damascus. The candy floss seller stands beside his bicycle, bags of floss hanging above the box: a man carrying all this floss on a night with no girls in sight.",
+      "alt": "A candy floss seller stands beside his bicycle at night in Souk al-Maskiyeh, Old Damascus",
+      "photo": "/assets/journal/edition-01/selected/03-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/03-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/moodiobaid/",
+          "label": "@moodiobaid"
+        }
+      ]
+    },
+    {
+      "name": "Aya AlNawa",
+      "gender": "f",
+      "location": "Latakia, Syria",
+      "blurb": "For me, photography is not just a passing practice; it is the details I live every day and through which I see the world. I believe every shot can tell a complete human story, and that the image is a powerful tool for changing perceptions and building awareness. That is why I treat the camera as a message the photographer carries with responsibility and integrity towards society and people.",
+      "desc": "With small hands and a grip that knows no retreat, they try to cross to whatever lies beyond the wall. A scene repeated often in our streets, it has become part of a childhood used to searching for a way out, even between the cracks in the stones.",
+      "alt": "Four children climb a breeze-block wall full of holes, seen from behind",
+      "photo": "/assets/journal/edition-01/selected/04-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/04-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "Natalie Bleyl",
+      "gender": "f",
+      "location": "Chemnitz, Germany",
+      "title": "Early Morning at Aleppo Citadel",
+      "place": "Aleppo, December 2025",
+      "blurb": "A self-taught photographer based in Chemnitz, Germany. Alongside her work in photography and videography, she develops independent documentary projects. Having grown up in a region where cultural diversity was long scarcely visible, she explores traces of migration and personal histories, combining portraiture and documentary photography to examine questions of identity and belonging.",
+      "desc": "Aleppo was foggy when I walked through the city in early December 2025. The area around the citadel was almost empty. While admiring its beauty, I noticed these three people standing in front of the three destroyed buildings in the background.",
+      "alt": "Three people around a street-food cart on a wet, foggy square in Aleppo, with destroyed buildings behind them",
+      "photo": "/assets/journal/edition-01/selected/05-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/05-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/nataliebleyl/",
+          "label": "@nataliebleyl"
+        }
+      ]
+    },
+    {
+      "name": "Ward Khalifa",
+      "gender": "m",
+      "location": "Homs, Syria",
+      "title": "In the Queue",
+      "place": "Homs, 2026",
+      "blurb": "A visual artist and photographer from Homs, Syria. I began photographing in 2011, and my practice has grown into a way of understanding Syrian reality and documenting how it changes day to day. I photograph the Syrian street, people in their daily lives and their bond with place, looking for small details that seem ordinary but hold stories of waiting, loss, change and memory. For me, photography is not just recording a moment; it is an attempt to understand it and keep something of it before it changes or disappears.",
+      "desc": "People standing in a queue on a street in Homs. Faces and bodies overlap in a long space of waiting, and the scene reflects everyday life and all it carries: fatigue, patience and anticipation.",
+      "alt": "People queue along a wall outside a bakery window in Homs; in the foreground a woman in a maroon jacket carries a stack of bread on her head",
+      "photo": "/assets/journal/edition-01/selected/06-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/06-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/ward_rain/",
+          "label": "@ward_rain"
+        }
+      ],
+      "focus": "72% 50%"
+    },
+    {
+      "name": "Daniel Ghazi",
+      "gender": "m",
+      "location": "Barcelona",
+      "title": "A Martyr's Two Eyes",
+      "place": "Muhammad Mahmoud Street, Cairo, February 2026",
+      "blurb": "I am an aspiring photographer and filmmaker, studying English Literature at the University of Edinburgh. Based in London but born to Syrian and Iraqi parents, I draw my inspiration from the contradictions of an upbringing in the diaspora. My visual style is oriented by details, values negative space, and is interested in how natural light behaves.",
+      "desc": "Near Tahrir Square, amid the din of car horns, I was struck by a young man's face, without a mouth, on a worn mural. I later realised it was a tribute to the protesters injured and killed during the Arab Spring, completed more than a decade before my first visit to Egypt. Here, in black and white, one pair of eyes speaks for countless sons, fathers and brothers. The martyrs are honoured (المجد للمجهولين, glory to those unknown), and the struggle continues. A phone call is taken by the side of the road.",
+      "alt": "A worn mural of a young man's face, his eyes staring out above a street packed with cars, in black and white",
+      "photo": "/assets/journal/edition-01/selected/07-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/07-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/danielghazi3/",
+          "label": "@danielghazi3"
+        }
+      ]
+    },
+    {
+      "name": "Ashraf Ahmad",
+      "gender": "m",
+      "location": "Jaramana, Damascus",
+      "blurb": "I lean towards video because of my interest in cinema and my fascination with the moving image and its power to sculpt time, as well as my work as a producer and camera operator for independent documentary journalism. My relationship with photography is that of a filmmaker with the first form from which the cinematic image was born, and a romantic one too, tied to my memories of family and childhood photo albums. Photographing mostly on my phone has always been a way to capture what I feel and think, and to develop my visual language and artistic identity. Recently, with a camera I borrow from friends, this bond has grown stronger: it has become what draws me out of the house to revive my relationship with the city, reconnecting with its streets and its people through the language of the image, past the barriers that long stood between us.",
+      "desc": "A dream, a memory or a poem stops me in my tracks; I take a photograph and move on.",
+      "alt": "The blurred silhouette of a driver against a hazy evening sky, seen from inside a moving car",
+      "photo": "/assets/journal/edition-01/selected/08-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/08-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/ashraf.a.ahmad.13/",
+          "label": "@ashraf.a.ahmad.13"
+        }
+      ],
+      "focus": "30% 50%"
+    },
+    {
+      "name": "Hasan AlHammoud",
+      "gender": "m",
+      "title": "Tenderness",
+      "place": "Qalaat al-Madiq, Hama countryside",
+      "desc": "A group of children with their mother and their pet, in the rain.",
+      "alt": "A smiling boy holding a kitten looks back over his shoulder in a wet village lane, other children and a woman behind him",
+      "photo": "/assets/journal/edition-01/selected/09-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/09-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "Almothanna Almaidy",
+      "gender": "m",
+      "location": "Germany",
+      "title": "Human",
+      "place": "Damascus",
+      "blurb": "A Syrian photographer from Raqqa, whose work revolves around people, place and time, and the memory, identity and belonging tied to them. Born and raised on the banks of the Euphrates, he now lives in Germany, where he studies interior architecture. His relationship with photography began at the start of the Syrian revolution, and his visual identity took shape during the experience of asylum, when he found in street photography a space to discover stories and tell them through the image. He turns to film as a way to slow down and observe, and seeks to build a personal visual archive that keeps something of life as he saw it and lived it.",
+      "desc": "A spontaneous moment in one of Damascus's cafés, away from the bustle of the street, where people appear in their simple details, as the element that gives a place its life and meaning.",
+      "alt": "An older man laughs and covers one eye as he smokes a water pipe in a Damascus café",
+      "photo": "/assets/journal/edition-01/selected/10-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/10-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/almothanna_almaidy/",
+          "label": "@almothanna_almaidy"
+        }
+      ],
+      "focus": "40% 50%"
+    },
+    {
+      "name": "Doua Yousef",
+      "gender": "f",
+      "location": "Damascus",
+      "title": "Near Home",
+      "place": "Damascus",
+      "blurb": "An architect and photographer. Her interests bring together architecture and photography, with a focus on documenting the details of cities, places and everyday scenes, and on exploring the relationship between light and place and how it shapes the image.",
+      "desc": "The street near home may seem like an ordinary place we pass by without noticing, yet the fog completely reshapes it into a scene suspended outside of time. Amid this silence saturated with golden light, the movement of the taxi, with its faint headlights, becomes the only thread connecting the place to the rhythm of everyday life.",
+      "alt": "A taxi with its headlights on drives through a golden dust haze past parked cars and a solar street lamp",
+      "photo": "/assets/journal/edition-01/selected/11-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/11-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/duayousef2/",
+          "label": "@duayousef2"
+        }
+      ],
+      "focus": "52% 50%"
+    },
+    {
+      "name": "Mohamed Radwan Toban",
+      "gender": "m",
+      "location": "Damascus",
+      "title": "Labour",
+      "place": "Damascus",
+      "blurb": "A graduate of the Faculty of Fine Arts in Damascus, Department of Oil Painting, aged 24. I started digital photography five years ago. I photograph nature in Damascus, the details of buildings and streets, and the way people interact with one another.",
+      "desc": "A child carries a large tray of knafeh on his head on a hot summer's day.",
+      "alt": "The silhouette of a boy carrying a stack of large metal trays on his head, in deep shade beside parked vehicles",
+      "photo": "/assets/journal/edition-01/selected/12-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/12-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/el_._photographer/",
+          "label": "@el_._photographer"
+        }
+      ],
+      "focus": "34% 50%"
+    },
+    {
+      "name": "Mohammad Nour Al-Narabiji",
+      "gender": "m",
+      "location": "Damascus / Homs",
+      "title": "The Last Window to Remain Open",
+      "blurb": "A Syrian filmmaker and human visual storyteller, studying Film Directing at the Arab International University. His practice is driven by an interest in human experiences and the details of everyday life, exploring memory, identity, love, loss and the impact of war. He works with Yura – Untold Sham on personal stories that document people's lives. In 2025 he received a Haven/ASF grant, and his photographs were shown in Khayal: On a Space That Cannot Be Confiscated at Galerie Nord, Berlin, in 2026.",
+      "desc": "A grandmother and her granddaughter may be living the same story, decades apart, yet they meet for a fleeting moment in the same frame. I find something beautiful in the possibility that this child might one day stand where her grandmother stands today, carrying memories she has yet to make. Two generations, two different lives, brought together by an ordinary moment at a window.",
+      "alt": "A smiling grandmother and her granddaughter, holding a doll, look out of a small window in a white wall",
+      "photo": "/assets/journal/edition-01/selected/13-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/13-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "Tama Shahoud",
+      "gender": "f",
+      "location": "Latakia, Syria",
+      "title": "When Fear Was Far Away",
+      "blurb": "I'm Tama, a media student. My relationship with art began with drawing as a child. Drawing was never just a way to copy what I saw, but a space where I created a world of my own that might not resemble reality. When drawing was no longer enough to hold all the beauty I was discovering around me, I found in the camera a way to capture those moments and keep their trace. I am currently filming and directing a short documentary, yet the photograph remains closest to my heart: for me it is a moment I felt something for, and decided to give the chance to stay forever.",
+      "desc": "“If I die, leave the balcony open. / The boy is eating oranges (from my balcony I see him) / The reaper is reaping the wheat (from my balcony I feel him) / If I die, leave the balcony open.” — Federico García Lorca",
+      "alt": "A woman in a long white prayer dress sits on a rooftop step beside a boy, with round metal trays laid out on the concrete",
+      "photo": "/assets/journal/edition-01/selected/14-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/14-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/tamashahoud/",
+          "label": "@tamashahoud"
+        }
+      ],
+      "focus": "35% 50%"
+    },
+    {
+      "name": "Reem Aizouk",
+      "gender": "f",
+      "location": "Damascus, Syria",
+      "title": "Lost Time",
+      "place": "Damascus",
+      "blurb": "I entered the world of photography in the summer of 2019, when I decided to leave my master's in geology for a diploma in cinema studies under the National Film Organization. I gradually began working in photography and editing, and took part in several photography exhibitions. I also took my photography under the sea: during three years in Egypt I worked in diving, as an underwater photographer and videographer. I now plan to bring photography together with geology, which I studied for five years, through a project I will begin soon.",
+      "desc": "A man crossing between “serafis” minibuses that seem to surround him from every side, as if trapping him. The idea is the time we lose from our lives on public transport as we move from one place to another.",
+      "alt": "Seen from above, an older man walks between white minibuses crowded around him on a Damascus street",
+      "photo": "/assets/journal/edition-01/selected/15-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/15-portrait.jpg",
+      "socials": [
+        {
+          "type": "behance",
+          "url": "https://www.behance.net/reemaizouq",
+          "label": "reemaizouq"
+        }
+      ],
+      "focus": "52% 50%"
+    }
+  ]
+}
+</script>
+<script>
+window.ICDiaries=window.ICDiaries||(function(){
+  var S={
+    oval:['0 0 100 60','M50,4 C78,3 97,15 96,31 C95,48 74,57 48,56 C22,55 4,45 5,29 C6,14 26,5 52,6 C62,6 70,8 76,11','none'],
+    wave:['0 0 200 12','M2,7 C22,1 40,11 62,6 S104,1 126,7 S170,11 198,4','none'],
+    under:['0 0 170 14','M4,8 C50,3 110,4 166,7','none'],
+    arrowd:['0 0 30 50','M18,3 C8,18 8,32 15,46 M8,39 L15,47 L22,39','xMidYMid meet'],
+    crop:['0 0 30 30','M2,26 L2,2 L26,2','xMidYMid meet']
+  };
+  function scrib(k,cls,style){var s=S[k];return '<svg class="scrib '+(cls||'')+'" style="'+(style||'')+'" viewBox="'+s[0]+'" preserveAspectRatio="'+s[2]+'" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="'+s[1]+'"/></svg>';}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function digits(s,rtl){return rtl?String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):String(s);}
+  function missing(scope){scope.querySelectorAll('img').forEach(function(im){var f=function(){im.parentNode.classList.add('is-missing')};im.addEventListener('error',f);if(im.complete&&!im.naturalWidth&&im.getAttribute('src'))f();});}
+  function ready(fn){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn();}
+  function data(){var el=document.getElementById('ic-diaries-data');return el?JSON.parse(el.textContent):null;}
+  return {scrib:scrib,esc:esc,digits:digits,missing:missing,ready:ready,data:data};
+})();
+
+window.ICDiaries.ready(function(){
+  var root=document.getElementById('icg'); if(!root) return;
+  var H=window.ICDiaries, D=H.data(), T=D.labels, G=T.gallery, P=D.photographers, rtl=root.dir==='rtl';
+  var esc=H.esc; function two(i){return H.digits(String(i).padStart(2,'0'),rtl);}
+  var track=root.querySelector('.icg-track'), grid=root.querySelector('.icg-grid'), car=root.querySelector('.icg-car');
+  var modal=document.getElementById('icx'), cur=0, img=0;
+  function shots(p){return [{src:p.photo,title:p.title,alt:p.alt}].concat(p.more||[]);}
+  track.innerHTML=P.map(function(p,i){return '<button type="button" class="icg-card" data-i="'+i+'"><div class="im"><img loading="lazy"'+(p.focus?' style="object-position:'+esc(p.focus)+'"':'')+' src="'+esc(p.photo)+'" alt="'+esc(p.alt)+'"></div>'+
+    '<div class="meta"><div><p class="nm">'+esc(p.name)+'</p><p class="tt">'+esc(p.title)+'</p></div></div>'+
+    '<p class="ex">'+esc(p.desc||p.blurb)+'</p><span class="rd">'+G.read+'</span></button>';}).join('');
+  var posts=[]; P.forEach(function(p,i){shots(p).forEach(function(s,k){posts.push({i:i,k:k,s:s,p:p});});});
+  grid.innerHTML=posts.map(function(o){return '<button type="button" class="post" data-i="'+o.i+'" data-k="'+o.k+'"><div class="pi"><img loading="lazy" src="'+esc(o.s.src)+'" alt="'+esc(o.s.alt||'')+'"></div>'+
+    '<div class="pm"><b>'+esc(o.p.name)+'</b></div><p class="pt">'+esc(o.s.title||'')+'</p></button>';}).join('');
+  H.missing(root);
+  root.querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.i,+(b.dataset.k||0));});});
+  var vb=root.querySelectorAll('.icg-views button');
+  function view(v){vb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)}); car.hidden=v!=='car'; grid.hidden=v!=='grid'; upd();}
+  vb.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v)});});
+  var pv=root.querySelector('[data-c=prev]'), nx=root.querySelector('[data-c=next]'), bar=root.querySelector('.icg-bar span');
+  function step(){var c=track.querySelector('.icg-card');return c?c.getBoundingClientRect().width+24:320;}
+  pv.addEventListener('click',function(){track.scrollBy({left:-(rtl?-1:1)*step()})}); nx.addEventListener('click',function(){track.scrollBy({left:(rtl?-1:1)*step()})});
+  function upd(){var max=track.scrollWidth-track.clientWidth, x=Math.abs(track.scrollLeft), fr=max>0?x/max:1; pv.disabled=x<4; nx.disabled=x>max-4; bar.style.width=Math.max(8,fr*100)+'%';}
+  track.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); view('car');
+  var $=function(s){return modal.querySelector(s)};
+  function showImg(){var p=P[cur], s=shots(p)[img]; var fig=$('.icx-photo .im'); fig.classList.remove('is-missing'); var im=fig.querySelector('img'); im.src=s.src; im.alt=s.alt||'';
+    $('.icx-cap').textContent=[s.title,img===0?p.place:''].filter(Boolean).join(rtl?'، ':', ')+(s.title||p.place?' — ':'')+'© '+p.name; $('.icx-ptitle').textContent=p.title||''; $('.icx-ptitle').hidden=!p.title; $('.icx-pdesc').textContent=p.desc||''; $('.icx-about').hidden=!(p.title||p.desc);
+    $('.icx-thumbs').querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===img)});}
+  function render(){
+    var p=P[cur], n=P[(cur+1)%P.length], sh=shots(p);
+    $('.icx-count').textContent=two(cur+1)+' / '+two(P.length);
+    var pt=$('.icx-port'); pt.classList.remove('is-missing'); pt.querySelector('img').src=p.portrait; pt.querySelector('img').alt=p.name;
+    $('.icx-name').textContent=p.name; $('.icx-loc').textContent=[p.location,p.medium].filter(Boolean).join(' · ');
+    $('.icx-bio').textContent=p.blurb||''; $('.icx-bio').hidden=!p.blurb;
+    var q=$('.icx-quote'); q.textContent=p.quote?(rtl?'«'+p.quote+'»':'“'+p.quote+'”'):''; q.hidden=!p.quote;
+    var nt=$('.icx-note'); nt.textContent=p.note||''; nt.hidden=!p.note;
+    $('.icx-soc').innerHTML=(p.socials||[]).map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(T.social[s.type]||s.type)+' · '+esc(s.label||s.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+' ↗</a></li>';}).join('');
+    var th=$('.icx-thumbs'); th.innerHTML= sh.length>1 ? sh.map(function(s,k){return '<button type="button" aria-label="'+esc(s.title||(k+1))+'"><img src="'+esc(s.src)+'" alt=""></button>';}).join('') : '';
+    th.querySelectorAll('button').forEach(function(b,k){b.addEventListener('click',function(){img=k;showImg();});});
+    $('.icx-next').textContent=G.next+': '+n.name; showImg(); H.missing(modal);
+  }
+  function open(i,k){cur=i; img=k||0; render(); if(!modal.open) modal.showModal(); modal.scrollTop=0; $('.icx-text').scrollTop=0; document.documentElement.style.overflow='hidden';}
+  function go(d){cur=(cur+d+P.length)%P.length; img=0; render(); modal.scrollTop=0; $('.icx-text').scrollTop=0;}
+  modal.addEventListener('close',function(){document.documentElement.style.overflow='';});
+  $('.icx-close').addEventListener('click',function(){modal.close()});
+  modal.addEventListener('click',function(e){if(e.target===modal) modal.close();});
+  $('[data-m=prev]').addEventListener('click',function(){go(-1)}); $('[data-m=next]').addEventListener('click',function(){go(1)});
+  modal.addEventListener('keydown',function(e){if(e.key==='ArrowRight') go(rtl?-1:1); else if(e.key==='ArrowLeft') go(rtl?1:-1);});
+  var sx=null; modal.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  modal.addEventListener('touchend',function(e){if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60) go((dx<0?1:-1)*(rtl?-1:1));},{passive:true});
+});
+</script>
+<!-- ===== IMAGE CLUB · SELECTED PHOTOGRAPHERS CAROUSEL · END ===== -->

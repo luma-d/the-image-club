@@ -3,3 +3,7 @@ node_modules/
 /tmp/image-club-*
 assets/gallery/originals/
 assets/about/originals/
+.dyad/
+Diaries-Edition01-handoff/
+nov-26-update/
+.env.local

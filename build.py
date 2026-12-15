@@ -23,11 +23,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 DOCS = ROOT / "docs"
+COMPONENTS = ROOT / "components"
+
+
+def component(name):
+    """A finished block from the design handoff, pasted verbatim.
+
+    The blocks carry their own scoped CSS, markup and JS, so they are
+    inserted after the template placeholders are filled (no escaping).
+    """
+    path = COMPONENTS / name
+    if not path.exists():
+        print("warning: %s is missing — the Selected Works page will be incomplete" % path)
+        return ""
+    return path.read_text(encoding="utf-8")
 
 NAV_LINKS = ["about.html", "workshops.html", "journal.html", "membership.html", "contact.html"]
 
 BASE = '''<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html {HTML_ATTRS}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -140,7 +154,7 @@ JOURNAL_MAIN = '''  <section class="block invert" id="journal">
           <p class="j-tag">{TAG}</p>
         </div>
         <figure class="j-art">
-          <img src="assets/journal/diaries-art.jpg" alt="Illustration of a man thinking in an armchair under a hanging lamp" loading="lazy" />
+          <img src="assets/journal/diaries-banner.jpg" alt="Illustration of a man thinking in an armchair under a hanging lamp" loading="lazy" />
         </figure>
       </div>
       <p class="j-editions-label">{EDITIONS}</p>
@@ -149,9 +163,8 @@ JOURNAL_MAIN = '''  <section class="block invert" id="journal">
           <img src="assets/journal/taxi.jpg" alt="A taxi seen from the street" loading="lazy" />
         </figure>
         <div class="edition-panel">
-          <p class="edition-label">{EDITION_LABEL}</p>
+          <p class="edition-label">{EDITION_LABEL} <span class="edition-num">{EDITION_NUM}</span></p>
           <h2 class="edition-title">{THEME_TITLE}</h2>
-          <p class="edition-pill"><span class="pill-dot" aria-hidden="true"></span>{DEADLINE}</p>
           <p class="edition-desc">{DESC}</p>
           <button class="curator-chip" data-curator type="button" aria-haspopup="dialog">
             <img class="curator-avatar" src="assets/journal/baraa.jpg" alt="" />
@@ -183,6 +196,7 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
       <nav class="anchor-links" aria-label="Page sections">
         <a href="#about">{A_THEME}</a>
         <a href="#curator">{A_CURATOR}</a>
+        <a href="#selected">{A_SELECTED}</a>
       </nav>
     </nav>
   </div>
@@ -200,13 +214,8 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
     <p class="ed-label"><span class="ed-label-num">{ABOUT_NUM}</span>{ABOUT_LABEL}</p>
     <p class="ed-para">{ABOUT_P1}</p>
     <p class="ed-para">{ABOUT_P2}</p>
+    <p class="ed-sublabel">{ABOUT_SUBLABEL}</p>
     <p class="ed-para">{ABOUT_P3}</p>
-    <div class="ed-photo-row">
-      <figure><img src="assets/journal/taxi.jpg" alt="A taxi seen from the street" loading="lazy" /></figure>
-      <figure><img src="assets/journal/mosaic.jpg" alt="A dark street mosaic" loading="lazy" /></figure>
-      <figure><img src="assets/journal/hate.jpg" alt="Protest poster" loading="lazy" /></figure>
-      <figure><img src="assets/journal/crosswalk.jpg" alt="Crosswalk" loading="lazy" /></figure>
-    </div>
   </section>
 
   <section class="ed-section" id="curator">
@@ -229,13 +238,25 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
     </div>
   </section>
 
-  <section class="ed-thanks">
-    <h2 class="ed-thanks-title">{THANKS_TITLE}</h2>
-    <p class="ed-thanks-line">{THANKS_L1}</p>
-    <p class="ed-thanks-line">{THANKS_L2}</p>
-    <p class="ed-thanks-line">{THANKS_L3}</p>
+  <section class="ed-selected" id="selected">
+    <h2 class="ed-selected-title">{SELECTED_TITLE}</h2>
+    <p class="ed-selected-sub">{SELECTED_SUB}</p>
+    <p class="ed-selected-body">{SELECTED_BODY}</p>
+    <a class="ed-selected-btn" href="selected-works.html" data-href-ar="selected-works-ar.html">{SELECTED_LINK}<span class="btn-arrow" aria-hidden="true">→</span></a>
   </section>
 {POPUP}'''
+
+SELECTED_MAIN = '''  <div class="subnav-wrap">
+    <nav class="subnav" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="journal.html">{BC_HOME}</a><span class="bc-sep" aria-hidden="true">/</span>
+        <a href="edition-01.html">{BC_CURRENT}</a><span class="bc-sep" aria-hidden="true">/</span>
+        <span class="bc-current" aria-current="page">{TITLE}</span>
+      </nav>
+    </nav>
+  </div>
+
+{COMPONENTS}'''
 
 MEMBERSHIP_MAIN = '''  <section class="block invert" id="membership">
     <p class="section-label">{SEC4}</p>
@@ -343,8 +364,8 @@ def popup_markup(popup_en, popup_ar):
     """Shared Baraa Salih popup modal, included in both journal pages.
 
     popup_* are the parsed "popup" sections from content/edition-01.md:
-    kicker, name, lead, bio paragraphs, Instagram button label, gallery
-    caption. Missing strings become empty.
+    kicker, name, lead, curator's note title, note paragraphs, Instagram
+    button label, gallery caption. Missing strings become empty.
     """
     p_en = popup_en.get("paras", [])
     p_ar = popup_ar.get("paras", [])
@@ -359,15 +380,17 @@ def popup_markup(popup_en, popup_ar):
     kicker_en, kicker_ar = at(p_en, 0), at(p_ar, 0)
     name_en, name_ar = at(p_en, 1), at(p_ar, 1)
     lead_en, lead_ar = at(p_en, 2), at(p_ar, 2)
+    note_en, note_ar = at(p_en, 3), at(p_ar, 3)
     ig_en, ig_ar = at(p_en, -2), at(p_ar, -2)
     caption_en, caption_ar = at(p_en, -1), at(p_ar, -1)
-    bio_en = p_en[3:-2] if len(p_en) > 3 else []
-    bio_ar = p_ar[3:-2] if len(p_ar) > 3 else []
+    bio_en = p_en[4:-2] if len(p_en) > 4 else []
+    bio_ar = p_ar[4:-2] if len(p_ar) > 4 else []
 
     popup_text = [
         '        <p class="popup-kicker">%s</p>\n' % pair(kicker_en, kicker_ar),
         '        <h2 class="popup-name" id="popupName">%s</h2>\n' % pair(name_en, name_ar),
         '        <p class="popup-lead">%s</p>\n' % pair(lead_en, lead_ar),
+        '        <p class="popup-note-title">%s</p>\n' % pair(note_en, note_ar),
     ]
     for en, ar in zip_longest(bio_en, bio_ar, fillvalue=""):
         popup_text.append('        <p class="popup-bio">%s</p>\n' % pair(en, ar))
@@ -399,11 +422,11 @@ def ar_num(n):
     return "".join("٠١٢٣٤٥٦٧٨٩"[int(d)] for d in str(n))
 
 
-EDITION_SECTIONS = ["nav", "hero", "theme", "curator", "thanks", "popup"]
+EDITION_SECTIONS = ["nav", "hero", "theme", "curator", "selected", "popup"]
 
 # Sections whose paragraph count is fixed; extra paragraphs are ignored
 # (with a warning) so a stray paragraph never silently reshuffles the page.
-EXPECTED_PARAS = {"nav": 1, "hero": 3, "theme": 4, "popup": 7}
+EXPECTED_PARAS = {"nav": 1, "hero": 3, "theme": 5, "selected": 4, "popup": 9}
 
 
 def edition_split(lines):
@@ -516,11 +539,11 @@ def edition_values(ed_en, ed_ar, popup_html):
         return (anchors_en[i] if i < len(anchors_en) else "",
                 anchors_ar[i] if i < len(anchors_ar) else "")
 
-    # hero / theme / curator / thanks
+    # hero / theme / curator / selected works
     hero_en, hero_ar = ed_en.get("hero") or {}, ed_ar.get("hero") or {}
     theme_en, theme_ar = ed_en.get("theme") or {}, ed_ar.get("theme") or {}
     curator_en, curator_ar = ed_en.get("curator") or {}, ed_ar.get("curator") or {}
-    thanks_en, thanks_ar = ed_en.get("thanks") or {}, ed_ar.get("thanks") or {}
+    selected_en, selected_ar = ed_en.get("selected") or {}, ed_ar.get("selected") or {}
 
     def para(sec, i):
         paras = sec.get("paras", [])
@@ -543,6 +566,7 @@ def edition_values(ed_en, ed_ar, popup_html):
         "BC_CURRENT": pair(*bc_current),
         "A_THEME": pair(*anchor(0)),
         "A_CURATOR": pair(*anchor(1)),
+        "A_SELECTED": pair(*anchor(2)),
         "HERO_KICKER": pair(para(hero_en, 0), para(hero_ar, 0)),
         "HERO_TITLE": pair(para(hero_en, 1), para(hero_ar, 1)),
         "HERO_CAPTION": pair(para(hero_en, 2), para(hero_ar, 2)),
@@ -550,7 +574,8 @@ def edition_values(ed_en, ed_ar, popup_html):
         "ABOUT_LABEL": pair(para(theme_en, 0), para(theme_ar, 0)),
         "ABOUT_P1": pair(para(theme_en, 1), para(theme_ar, 1)),
         "ABOUT_P2": pair(para(theme_en, 2), para(theme_ar, 2)),
-        "ABOUT_P3": pair(para(theme_en, 3), para(theme_ar, 3)),
+        "ABOUT_SUBLABEL": pair(para(theme_en, 3), para(theme_ar, 3)),
+        "ABOUT_P3": pair(para(theme_en, 4), para(theme_ar, 4)),
         "CURATOR_NUM": pair("02", "٠٢"),
         "CURATOR_SECTION_LABEL": pair(para(curator_en, 0), para(curator_ar, 0)),
         "CURATOR_NAME": pair(para(curator_en, 1), para(curator_ar, 1)),
@@ -558,10 +583,10 @@ def edition_values(ed_en, ed_ar, popup_html):
         "CURATOR_BIO": pair(" ".join(curator_bio_en), " ".join(curator_bio_ar)),
         "GALLERY_CAPTION": pair(para(curator_en, -2), para(curator_ar, -2)),
         "MORE_BTN": pair(para(curator_en, -1), para(curator_ar, -1)),
-        "THANKS_TITLE": pair(para(thanks_en, 0), para(thanks_ar, 0)),
-        "THANKS_L1": pair(para(thanks_en, 1), para(thanks_ar, 1)),
-        "THANKS_L2": pair(para(thanks_en, 2), para(thanks_ar, 2)),
-        "THANKS_L3": pair(para(thanks_en, 3), para(thanks_ar, 3)),
+        "SELECTED_TITLE": pair(para(selected_en, 0), para(selected_ar, 0)),
+        "SELECTED_SUB": pair(para(selected_en, 1), para(selected_ar, 1)),
+        "SELECTED_BODY": pair(para(selected_en, 2), para(selected_ar, 2)),
+        "SELECTED_LINK": pair(para(selected_en, 3), para(selected_ar, 3)),
     }
 
 
@@ -574,6 +599,7 @@ def main():
     edition_en_lines, edition_ar_lines = parse_md(CONTENT / "edition-01.md")
     membership = parse_md(CONTENT / "membership.md")
     contact = parse_md(CONTENT / "contact.md")
+    selected_works = parse_md(CONTENT / "selected-works.md")
     footer = parse_md(CONTENT / "footer.md")
 
     # Edition 01 page text (and the shared Baraa Salih popup) from
@@ -788,6 +814,20 @@ def main():
     footer_en = "<br />".join(html.escape(l) for l in footer[0] if l.strip())
     footer_ar = "<br />".join(html.escape(l) for l in footer[1] if l.strip())
 
+    # Selected Works: the carousel + journal blocks from the design handoff.
+    # Each language gets its own page because the blocks render one language
+    # per instance (the carousel and the journal share element ids).
+    sw_en, sw_ar = paragraphs(selected_works[0]), paragraphs(selected_works[1])
+
+    def sw(idx):
+        return (sw_en[idx] if idx < len(sw_en) else "",
+                sw_ar[idx] if idx < len(sw_ar) else "")
+
+    components_en = (component("selected-carousel-en.html")
+                     + component("diaries-journal-en.html"))
+    components_ar = (component("selected-carousel-ar.html")
+                     + component("diaries-journal-ar.html"))
+
     pages = {
         "index.html": (
             "The Image Club — نادي الصورة",
@@ -816,10 +856,9 @@ def main():
              "SUB": pair(j_banner_en[1], j_banner_ar[1]),
              "TAG": pair(j_banner_en[2], j_banner_ar[2]),
              "EDITIONS": pair(j_label_en, j_label_ar),
-             "EDITION_LABEL": pair("Edition 01", "العدد الأول"),
+             "EDITION_LABEL": pair("Edition", "العدد"),
+             "EDITION_NUM": pair("1", "١"),
              "THEME_TITLE": pair(j_card_en[0], j_card_ar[0]),
-             "DEADLINE": pair("Submissions are now closed",
-                              "أُغلق باب المشاركة"),
              "DESC": pair(j_card_en[1], j_card_ar[1]),
              "CURATOR_LABEL": pair(j_card_en[2], j_card_ar[2]),
              "CURATOR_NAME": pair(j_card_en[3], j_card_ar[3]),
@@ -833,6 +872,28 @@ def main():
             "From the Streets — Diaries Edition 01 — The Image Club",
             EDITION_MAIN,
             edition_values(ed_en, ed_ar, popup_html),
+        ),
+        "selected-works.html": (
+            "Selected Works — Diaries Edition 01 — The Image Club",
+            SELECTED_MAIN,
+            {"BC_HOME": pair("Diaries", "يوميات"),
+             "BC_CURRENT": pair("Edition 01 · From the Streets",
+                                "العدد الأول · من الشارع"),
+             "TITLE": pair(*sw(0)),
+             "COMPONENTS": components_en,
+             "HTML_ATTRS": ('lang="en" dir="ltr" data-lang="en" '
+                            'data-lang-alt="selected-works-ar.html"')},
+        ),
+        "selected-works-ar.html": (
+            "الأعمال المختارة — يوميات العدد الأول — نادي الصورة",
+            SELECTED_MAIN,
+            {"BC_HOME": pair("Diaries", "يوميات"),
+             "BC_CURRENT": pair("Edition 01 · From the Streets",
+                                "العدد الأول · من الشارع"),
+             "TITLE": pair(*sw(0)),
+             "COMPONENTS": components_ar,
+             "HTML_ATTRS": ('lang="ar" dir="rtl" class="lang-ar" data-lang="ar" '
+                            'data-lang-alt="selected-works.html"')},
         ),
         "membership.html": (
             "Membership — The Image Club",
@@ -857,9 +918,11 @@ def main():
 
     written = []
     for name, (title, fragment, values) in pages.items():
+        values.setdefault("HTML_ATTRS", 'lang="en" dir="ltr"')
         doc = sub(BASE, TITLE=title, NAV_LINKS=nav_links,
                   MAIN=sub(fragment, **values),
-                  FOOTER_EN=footer_en, FOOTER_AR=footer_ar)
+                  FOOTER_EN=footer_en, FOOTER_AR=footer_ar,
+                  HTML_ATTRS=values["HTML_ATTRS"])
         (DOCS / name).write_text(doc, encoding="utf-8")
         written.append(DOCS / name)
 

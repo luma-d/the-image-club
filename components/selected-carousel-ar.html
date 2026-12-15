@@ -1,0 +1,598 @@
+<!-- ===== IMAGE CLUB · SELECTED PHOTOGRAPHERS CAROUSEL · START ===== -->
+<!-- Fonts: skip this line if your page already loads Cormorant Garamond, Amiri, Caveat and Aref Ruqaa -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+.icb,.icg,.icx{--ink:#1C1B19;--cream:#F2F1EC;--paper:#FBFAF6;--red:#C94F3F;--graphite:#55524c;--muted:#7b776f;--rule:rgba(28,27,25,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;--hand:'Caveat','Segoe Print',cursive}
+.icb[dir=rtl],.icg[dir=rtl],.icx[dir=rtl]{--serif:'Amiri','Cormorant Garamond',serif;--hand:'Aref Ruqaa','Amiri',serif}
+.icb *,.icg *,.icx *{box-sizing:border-box}
+.hw{font:500 1.4em/1.05 var(--hand);color:var(--red);display:block}
+.icb[dir=rtl] .hw,.icg[dir=rtl] .hw,.icx[dir=rtl] .hw{font-size:1.15em;line-height:1.4;font-weight:400}
+.hw.g{color:var(--graphite)}
+.scrib{overflow:visible;pointer-events:none;display:block}
+.scrib path{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.is-missing{background:repeating-linear-gradient(135deg,#e7e5df 0 10px,#e0ded7 10px 20px)!important}
+.is-missing>img{opacity:0}
+
+/* ===== The Image Club · Diaries · selected photographers carousel ===== */
+.icg,.icx{--g-bg:#141413;--g-card:#1E1D1B;--g-ink:#F2F1EC;--g-mut:#A8A398;--g-red:#E0685A;--g-line:#3A3833;--g-ph1:#262521;--g-ph2:#211F1C}
+.icg[data-theme=light],.icx[data-theme=light]{--g-bg:#F2F1EC;--g-card:#FBFAF6;--g-ink:#1C1B19;--g-mut:#6B665D;--g-red:#C94F3F;--g-line:#D8D3C7;--g-ph1:#E4E0D6;--g-ph2:#DDD8CD}
+.icg .is-missing,.icx .is-missing{background:repeating-linear-gradient(135deg,var(--g-ph1) 0 12px,var(--g-ph2) 12px 24px)!important}
+.icg{background:var(--g-bg);color:var(--g-ink);font-family:var(--serif);padding:clamp(56px,8vw,110px) 0}
+.icg-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.icg-num{font:600 20px/1 var(--serif);color:var(--g-red);letter-spacing:.1em;margin-inline-end:16px}
+.icg[dir=rtl] .icg-num{letter-spacing:0;font-weight:700;font-size:24px}
+.icg-kick{display:flex;align-items:baseline;font:600 19px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
+.icg[dir=rtl] .icg-kick{letter-spacing:0;font:700 26px/1.4 var(--serif)}
+.icg-title{font:500 clamp(40px,5.4vw,72px)/1 var(--serif);margin:0}
+.icg[dir=rtl] .icg-title{font-weight:700;line-height:1.3}
+.icg-title em{color:var(--g-red)}
+.icg[dir=rtl] .icg-title em{font-style:normal}
+.icg-intro{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:46ch;margin:16px 0 0;color:var(--g-mut)}
+.icg[dir=rtl] .icg-intro{line-height:1.8}
+.icg-head .hw{margin-top:10px;font-size:26px;color:var(--g-red);transform:rotate(-3deg);transform-origin:left center}
+.icg[dir=rtl] .icg-head .hw{font-size:22px;transform:rotate(2deg);transform-origin:right center}
+.icg-views{display:flex;gap:4px;border:1px solid var(--g-line);padding:4px}
+.icg-views button{all:unset;cursor:pointer;padding:10px 16px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g-mut)}
+.icg[dir=rtl] .icg-views button{letter-spacing:0;font:700 17px/1 var(--serif)}
+.icg-views button[aria-pressed=true]{background:var(--g-ink);color:var(--g-bg)}
+.icg-views button:focus-visible{outline:2px solid var(--g-red);outline-offset:2px}
+.icg-track{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:44px clamp(20px,5vw,72px) 22px;scrollbar-width:none}
+.icg-track::-webkit-scrollbar{display:none}
+.icg-card{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 clamp(250px,25vw,320px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;background:var(--g-card);border:1px solid var(--g-line);padding:12px 12px 20px;transition:border-color .25s,transform .25s}
+.icg-card:hover,.icg-card:focus-visible{border-color:var(--g-red);transform:translateY(-3px)}
+.icg-card:focus-visible{outline:2px solid var(--g-red);outline-offset:3px}
+.icg-card .im{aspect-ratio:4/5;overflow:hidden;background:var(--g-ph1)}
+.icg-card .im{background:#0e0e0d}
+.icg-card .im img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
+.icg-card:hover .im img{transform:scale(1.03)}
+.icg-card .meta{display:flex;gap:12px;align-items:baseline;padding:0 4px}
+.icg-card .no{font:600 22px/1 var(--serif);color:var(--g-red);letter-spacing:.06em}
+.icg[dir=rtl] .icg-card .no{font-weight:700;letter-spacing:0}
+.icg-card .nm{font:600 24px/1.1 var(--serif);margin:0}
+.icg[dir=rtl] .icg-card .nm{font-weight:700;line-height:1.4}
+.icg-card .tt{font-style:italic;color:var(--g-mut);font-size:17px;margin:3px 0 0}
+.icg[dir=rtl] .icg-card .tt{font-style:normal}
+.icg-card .ex{font-size:17px;line-height:1.45;margin:0;padding:0 4px;color:var(--g-mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.icg[dir=rtl] .icg-card .ex{line-height:1.8}
+.icg-card .rd{margin:0 4px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--g-red);align-self:flex-start;padding-bottom:5px}
+.icg[dir=rtl] .icg-card .rd{letter-spacing:0;font:700 16px/1.2 var(--serif)}
+.icg-foot{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;gap:18px;align-items:center}
+.icg-bar{flex:1;height:2px;background:var(--g-line);position:relative}
+.icg-bar span{position:absolute;inset-block:0;inset-inline-start:0;background:var(--g-red);width:10%;transition:width .2s}
+.icg-ar{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--g-ink);display:grid;place-items:center;color:var(--g-ink);flex:0 0 auto}
+.icg-ar:hover{background:var(--g-ink);color:var(--g-bg)}
+.icg-ar:focus-visible{outline:2px solid var(--g-red);outline-offset:3px}
+.icg-ar[disabled]{opacity:.25;cursor:default;background:none;color:var(--g-ink)}
+.icg-ar svg{width:18px;height:18px}
+.icg[dir=rtl] .icg-ar svg,.icx[dir=rtl] .icg-ar svg{transform:scaleX(-1)}
+.icg-grid{max-width:1240px;margin:44px auto 0;padding:0 clamp(20px,5vw,72px);columns:3 280px;column-gap:clamp(16px,2vw,28px)}
+.icg-grid .post{all:unset;box-sizing:border-box;cursor:pointer;display:block;break-inside:avoid;margin:0 0 clamp(16px,2vw,28px);width:100%}
+.icg-grid .pi{overflow:hidden;background:var(--g-ph1)}
+.icg-grid .pi img{width:100%;display:block;transition:transform .5s}
+.icg-grid .post:hover .pi img{transform:scale(1.03)}
+.icg-grid .post:focus-visible{outline:2px solid var(--g-red);outline-offset:4px}
+.icg-grid .pi.is-missing{aspect-ratio:4/5}
+.icg-grid .pm{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:10px}
+.icg-grid .pm b{font:600 20px/1.2 var(--serif)}
+.icg[dir=rtl] .icg-grid .pm b{font-weight:700}
+.icg-grid .pm span{font:600 18px/1 var(--serif);color:var(--g-red)}
+.icg-grid .pt{font-style:italic;color:var(--g-mut);font-size:16px;margin:2px 0 0}
+.icg[dir=rtl] .icg-grid .pt{font-style:normal}
+.icg [hidden]{display:none!important}
+/* pop-up */
+.icx{border:0;padding:0;margin:auto;width:min(1180px,94vw);max-height:92vh;color:var(--g-ink);background:var(--g-card);overflow:hidden;font-family:var(--serif)}
+.icx::backdrop{background:rgba(10,10,9,.86);backdrop-filter:blur(3px)}
+.icx[open]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);animation:icxIn .3s ease}
+@keyframes icxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.icx[dir=rtl][open]{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.icx[dir=rtl] .icx-photo{order:2}
+.icx-photo{background:#0e0e0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;min-height:min(80vh,720px)}
+.icx-photo .im{max-width:100%}
+.icx-photo .im img{max-width:100%;max-height:66vh;display:block;margin:auto}
+.icx-photo .im.is-missing{width:min(440px,70vw);aspect-ratio:4/5}
+.icx-cap{font:italic 16px/1.4 var(--serif);color:#a8a398;text-align:center;margin:0}
+.icx[dir=rtl] .icx-cap{font-style:normal}
+.icx-about{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--g-line)}
+.icx-ptitle{margin:0 0 8px;font:italic 500 22px/1.25 var(--serif);color:var(--g-red)}
+.icx[dir=rtl] .icx-ptitle{font-style:normal;font-weight:700}
+.icx-pdesc{margin:0;font-size:18px;line-height:1.6;color:var(--g-mut)}
+.icx[dir=rtl] .icx-pdesc{line-height:1.9}
+.icx-thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.icx-thumbs button{all:unset;cursor:pointer;width:54px;height:54px;opacity:.55;overflow:hidden;background:#2a2926}
+.icx-thumbs button[aria-pressed=true]{opacity:1;outline:2px solid var(--g-red);outline-offset:2px}
+.icx-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.icx-text{display:flex;flex-direction:column;overflow-y:auto;max-height:92vh}
+.icx-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--g-line);font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--g-mut)}
+.icx[dir=rtl] .icx-bar{letter-spacing:0;font:700 15px/1 var(--serif)}
+.icx-count{color:var(--g-red)}
+.icx-close{all:unset;cursor:pointer;font:30px/1 var(--serif);color:var(--g-ink);padding:0 0 0 14px}
+.icx[dir=rtl] .icx-close{padding:0 14px 0 0}
+.icx-body{padding:28px 28px 22px;flex:1}
+.icx-person{display:flex;gap:22px;align-items:flex-end;margin-bottom:22px}
+.icx-port img{object-position:50% 35%}
+.icx-port{width:112px;height:132px;flex:0 0 112px;border:5px solid #fff;transform:rotate(-2deg);overflow:hidden;background:var(--g-ph1)}
+.icx-port img{width:100%;height:100%;object-fit:cover;display:block}
+.icx-name{font:500 clamp(30px,3vw,40px)/1.02 var(--serif);margin:0}
+.icx[dir=rtl] .icx-name{font-weight:700;line-height:1.35}
+.icx-loc{font:600 12px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--g-mut);margin:6px 0 0}
+.icx[dir=rtl] .icx-loc{letter-spacing:0;font:700 16px/1.5 var(--serif)}
+.icx-title{font:italic 21px/1.3 var(--serif);margin:0 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--g-red)}
+.icx[dir=rtl] .icx-title{font-style:normal;font-weight:700}
+.icx-bio{font-size:19px;line-height:1.6;margin:0;white-space:pre-line}
+.icx[dir=rtl] .icx-bio{line-height:1.9}
+.icx-quote{margin:16px 0 0;font:italic 500 22px/1.3 var(--serif);color:var(--g-red)}
+.icx[dir=rtl] .icx-quote{font-style:normal;font-weight:700;line-height:1.7}
+.icx-note{margin:18px 0 0;font-size:25px;color:var(--g-red);transform:rotate(-2deg);transform-origin:left center}
+.icx[dir=rtl] .icx-note{font-size:21px;transform:rotate(2deg);transform-origin:right center}
+.icx-soc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.icx-soc a{display:inline-flex;align-items:center;border:1px solid var(--g-ink);color:var(--g-ink);text-decoration:none;padding:9px 13px;font:600 12px/1 var(--sans);letter-spacing:.06em}
+.icx[dir=rtl] .icx-soc a{font:700 15px/1 var(--serif);letter-spacing:0}
+.icx-soc a:hover{background:var(--g-ink);color:var(--g-bg)}
+.icx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 26px;border-top:1px solid var(--g-line)}
+.icx-foot .icg-ar{width:42px;height:42px}
+.icx-next{font:italic 17px/1.2 var(--serif);color:var(--g-mut);text-align:center;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icx[dir=rtl] .icx-next{font-style:normal}
+@media (max-width:820px){
+  .icx{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh}
+  .icx[open]{display:block;overflow-y:auto}
+  .icx-photo{min-height:0;padding:56px 14px 20px}
+  .icx-photo .im img{max-height:56vh}
+  .icx-text{max-height:none;overflow:visible}
+  .icx-close,.icx[dir=rtl] .icx-close{position:fixed;top:10px;inset-inline-end:10px;width:42px;height:42px;border-radius:50%;background:var(--g-card);display:grid;place-items:center;padding:0;z-index:5}
+  .icg-foot .icg-ar{display:none}
+}
+</style>
+<section class="icg" id="icg" dir="rtl" data-theme="dark">
+  <a id="selected-work"></a>
+  <div class="icg-head">
+    <div><p class="icg-kick">المصوّرون المختارون</p><h2 class="icg-title">الأعمال <em>المختارة</em></h2><p class="icg-intro">خمسة عشر مصوّراً اختيروا من الدعوة المفتوحة لعددنا الأول. افتحوا أي صورة لتتعرّفوا على صاحبها.</p><span class="hw">بتقييم براء صالح</span></div>
+    <div class="icg-views" role="group"><button type="button" data-v="car">شريط الصور</button><button type="button" data-v="grid">كل الأعمال</button></div>
+  </div>
+  <div class="icg-car"><div class="icg-track"></div>
+    <div class="icg-foot"><div class="icg-bar"><span></span></div><button class="icg-ar" type="button" data-c="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><button class="icg-ar" type="button" data-c="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+  <div class="icg-grid" hidden></div>
+</section>
+<dialog class="icx" id="icx" dir="rtl" data-theme="dark">
+  <div class="icx-photo"><div class="im"><img alt=""></div><p class="icx-cap"></p><div class="icx-thumbs"></div></div>
+  <div class="icx-text">
+    <div class="icx-bar"><span>يوميات · العدد الأول</span><span><span class="icx-count"></span><button class="icx-close" type="button" aria-label="إغلاق">&times;</button></span></div>
+    <div class="icx-body">
+      <div class="icx-person"><div class="icx-port"><img alt=""></div><div><h3 class="icx-name"></h3><p class="icx-loc"></p></div></div>
+      <p class="icx-bio"></p><div class="icx-about"><p class="icx-ptitle"></p><p class="icx-pdesc"></p></div><p class="icx-quote"></p><span class="hw icx-note"></span>
+      <ul class="icx-soc"></ul>
+    </div>
+    <div class="icx-foot"><button class="icg-ar" type="button" data-m="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><span class="icx-next"></span><button class="icg-ar" type="button" data-m="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+</dialog>
+<!-- ✏️ EDIT HERE — the one list both the carousel and the journal read from.
+     "curator" = Baraa's pages in the journal · "photographers" = the fifteen, in order.
+     Per photographer: "note" = Baraa's handwritten note (delete to hide), "quote" and "medium" are optional,
+     "gender" = "f" or "m" (sets the Arabic wording, e.g. تابعوها / تابعوه).
+     The journal's handwritten notes are under "labels" → "notes". -->
+<script type="application/json" id="ic-diaries-data">
+{
+  "anchor": "selected",
+  "curator": {
+    "name": "براء صالح",
+    "bio": [
+      "مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي.",
+      "بين سوريا وتركيا وفرنسا، تنوّعت تجربتي بين ملاحقة الخبر ومراقبة اليوميات. ومنحني تصوير الشارع مساحة جديدة للممارسة؛ ليس كوسيلة للتعبير فقط، بل كطريقة لإعادة اكتشاف المكان وعلاقة الناس به، وعلاقة الفرد بالجماعة.",
+      "فالشارع، في نظري، مسرح مفتوح بلا مخرج، يمكن من خلاله ملاحظة العالم ورؤيته بطرق مختلفة."
+    ],
+    "portrait": "/assets/journal/edition-01/baraa.jpg",
+    "works": [
+      {
+        "src": "/assets/journal/edition-01/baraa-work.jpg",
+        "alt": "صورة لبراء صالح: شاب يقفز من جسر فوق قناة مزدحمة فاتحاً ذراعيه"
+      },
+      {
+        "src": "/assets/journal/edition-01/baraa-work-2.jpg",
+        "alt": "صورة لبراء صالح: امرأة مبتسمة بحجاب تلوّح من مدخل باب معتم",
+        "focus": "40% 45%"
+      },
+      {
+        "src": "/assets/journal/edition-01/baraa-work-3.jpg",
+        "alt": "صورة لبراء صالح: أطفال يلعبون كرة القدم في شارع متضرّر",
+        "focus": "62% 55%"
+      }
+    ],
+    "socials": [
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/braa_salih1",
+        "label": "@braa_salih1"
+      }
+    ]
+  },
+  "labels": {
+    "mast": "يوميات",
+    "club": "نادي الصورة",
+    "edition": "العدد الأول",
+    "theme": "من الشارع",
+    "coverA": "من",
+    "coverB": "الشارع",
+    "coverSub": "خمسة عشر مصوّراً · أعمال مختارة",
+    "introKick": "عن هذا العدد",
+    "intro": "الشارع مساحة مفتوحة للحياة اليومية. في عددنا الأول دعونا المصوّرين السوريين، أينما كانوا، ليُرونا ما يلفت انتباههم فيه: الوجوه، والحركة، والضوء، والظل. وهؤلاء هم المصوّرون الخمسة عشر الذين اخترناهم.",
+    "curatorLabel": "القيّم الفني",
+    "seePage": "ص",
+    "meet": "تعرّفوا على القيّم الفني",
+    "contents": "في هذا العدد",
+    "findM": "تابعوه",
+    "findF": "تابعوها",
+    "find2": "تابعوه",
+    "baraaPhotos": "صور براء صالح",
+    "nextEdition": "العدد الثاني — قريباً",
+    "cover": "الغلاف",
+    "backCover": "الغلاف الخلفي",
+    "pages": "الصفحتان",
+    "page": "صفحة",
+    "social": {
+      "instagram": "إنستغرام",
+      "website": "الموقع",
+      "facebook": "فيسبوك",
+      "behance": "بيهانس",
+      "x": "X",
+      "linkedin": "لينكدإن",
+      "vsco": "VSCO"
+    },
+    "notes": {
+      "intro": "من دمشق… ومن كل مكان",
+      "contents": "ابدأوا من هنا",
+      "curatorPhoto": "بعدسة براء",
+      "back": "نلقاكم في العدد الثاني ←"
+    },
+    "gallery": {
+      "kick": "المصوّرون المختارون",
+      "title": "الأعمال <em>المختارة<\/em>",
+      "intro": "خمسة عشر مصوّراً اختيروا من الدعوة المفتوحة لعددنا الأول. افتحوا أي صورة لتتعرّفوا على صاحبها.",
+      "hand": "بتقييم براء صالح",
+      "car": "شريط الصور",
+      "grid": "كل الأعمال",
+      "read": "اقرأ المزيد",
+      "next": "التالي",
+      "close": "إغلاق",
+      "prev": "السابق",
+      "nextB": "التالي"
+    }
+  },
+  "photographers": [
+    {
+      "name": "أحمد حمدي",
+      "gender": "m",
+      "location": "بانياس، سوريا",
+      "title": "سَكينة",
+      "place": "جبلة القديمة",
+      "blurb": "أحب كيف تجمد الكاميرا لحظة زمنية معينة ضمن إطار معين، ومهما مر من زمن لا يمكن لهذا المضمون التغير، فحاولت جاهداً منذ الصغر التقاط اللحظات التي أراها لا تتكرر يومياً. بدأت هذه الهواية في الصف الثامن أي بعمر ١٤ أو ١٣، لطالما كان هدفي أن أري العالم كيف أرى العالم من منظور عيني.",
+      "desc": "لجبلة القديمة حصة في قلبي ولا أفوت المرور بها كلما سنحت لي الفرصة. في أحد أيام الشتاء وعند حمام المنصوري في وسط مدينة جبلة القديمة، التقيت هذا العم المنغمس في قراءته للقرآن الكريم، انتظرته وحاولت التواصل معه لكنه أشار لي بأنه لا يريد، أو بالأحرى لا يريد قطع صلته الروحية والعودة إلى عالمنا المادي. عرفت لاحقاً أنه شيخ زاهد يقرأ قرآنه هنا دوماً.",
+      "alt": "رجل مسنّ بوشاح أبيض يقرأ رافعاً قدميه على طاولة صغيرة، بجانب باب أخضر قديم يحمل الرقم ١٠",
+      "photo": "/assets/journal/edition-01/selected/01-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/01-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/journeywithahmad_/",
+          "label": "@journeywithahmad_"
+        }
+      ]
+    },
+    {
+      "name": "المى جندي",
+      "gender": "f",
+      "location": "اللاذقية، سوريا",
+      "place": "عرامو، ريف اللاذقية",
+      "blurb": "مازلتُ، كإنسان، أتوق إلى معنى وسط تجاربي في الحياة وصناعة الذكريات. فأيُّ سبيلٍ أبلغ من تصويرها على طول الطريق؟",
+      "desc": "التُقطت هذه الصورة أثناء زيارتي لقريةٍ قديمة تُدعى «عرامو» في ريف اللاذقية. لا أعرف تلك الفتاة ولم أتحدّث إليها، لكنها، لسببٍ ما، ذكّرتني بنفسي حين كنتُ أصغر سناً؛ وهي تقود درّاجتها عابرةً وسط بؤس الحياة.",
+      "alt": "فتاة تقود درّاجتها في زقاق قرية هادئ، بين جدران حجرية وسجادة منشورة على السور",
+      "photo": "/assets/journal/edition-01/selected/02-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/02-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/rajazz99/",
+          "label": "@rajazz99"
+        }
+      ]
+    },
+    {
+      "name": "محمد عبيد",
+      "gender": "m",
+      "location": "الرياض، السعودية",
+      "title": "غزلٌ بلا بنات",
+      "place": "سوق المسكية، دمشق القديمة",
+      "blurb": "محمد عبيد، مخرج ومحرّر ڤيديو مُقيم في الرياض، عملت على أفلام وثائقية ومحتوى ثقافي وبعض الإعلانات. بدأت التصوير بجوّالي عام ٢٠١٦، ثم بالكاميرا التي أهداني إيّاها أبي عام ٢٠١٩. صوّرت الرياض، مدينتي المفضّلة، وصوّرت الأردن وسوريا وتركيا وغيرها كثير.",
+      "desc": "ليلٌ في سوق المسكية بدمشق القديمة، بائع غزل البنات يقف إلى جانب درّاجته، فوق الصندوق تتدلّى أكياس الغزل، رجلٌ يحمل كلّ هذا الغزل في ليلةٍ لا بنات فيها.",
+      "alt": "بائع غزل البنات يقف إلى جانب درّاجته ليلاً في سوق المسكية بدمشق القديمة",
+      "photo": "/assets/journal/edition-01/selected/03-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/03-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/moodiobaid/",
+          "label": "@moodiobaid"
+        }
+      ]
+    },
+    {
+      "name": "آية النوا",
+      "gender": "f",
+      "location": "اللاذقية، سوريا",
+      "blurb": "التصوير الفوتوغرافي بالنسبة لي ليس مجرد ممارسة عابرة، بل هو تفاصيل أعيشها يوميا وأرى من خلالها العالم. أؤمن بأن لكل لقطة القدرة على رواية قصة إنسانية متكاملة، وبأن الصورة أداة فاعلة لتغيير المفاهيم وصناعة الوعي؛ لذا أتعامل مع الكاميرا بوصفها رسالة يحملها المصور بمسؤولية وأمانة تجاه المجتمع والإنسان.",
+      "desc": "بأيدٍ صغيرة وتشبّث لا يعرف التراجع، يحاولون العبور إلى ما وراء الجدار. مشهد يتكرر كثيراً في شوارعنا، أصبح جزءاً من طفولة اعتادت أن تبحث عن منفذ، ولو بين شقوق الحجارة.",
+      "alt": "أربعة أطفال يتسلّقون جداراً من الطوب المثقوب، من الخلف",
+      "photo": "/assets/journal/edition-01/selected/04-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/04-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "نتالي بلايل",
+      "gender": "f",
+      "location": "كيمنتس، ألمانيا",
+      "title": "صباح باكر عند قلعة حلب",
+      "place": "حلب، كانون الأول ٢٠٢٥",
+      "blurb": "مصوّرة علّمت نفسها بنفسها، تقيم في كيمنتس بألمانيا. إلى جانب عملها في التصوير الفوتوغرافي والفيديو، تطوّر مشاريع وثائقية مستقلة. نشأت في منطقة ظلّ فيها التنوّع الثقافي غير مرئي تقريباً لفترة طويلة، فتستكشف آثار الهجرة والحكايات الشخصية، وتجمع بين البورتريه والتصوير الوثائقي لتطرح أسئلة الهوية والانتماء.",
+      "desc": "كان الضباب يلفّ حلب حين تجوّلتُ في المدينة مطلع كانون الأول ٢٠٢٥. كانت المنطقة المحيطة بالقلعة شبه خالية. وبينما كنتُ أتأمّل جمالها، لاحظتُ هؤلاء الأشخاص الثلاثة واقفين أمام المباني الثلاثة المدمّرة في الخلفية.",
+      "alt": "ثلاثة أشخاص حول عربة طعام في ساحة مبلّلة يلفّها الضباب في حلب، وخلفهم مبانٍ مدمّرة",
+      "photo": "/assets/journal/edition-01/selected/05-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/05-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/nataliebleyl/",
+          "label": "@nataliebleyl"
+        }
+      ]
+    },
+    {
+      "name": "ورد خليفة",
+      "gender": "m",
+      "location": "حمص، سوريا",
+      "title": "في الطابور",
+      "place": "حمص، ٢٠٢٦",
+      "blurb": "فنان بصري ومصور فوتوغرافي من مدينة حمص، سوريا. بدأت رحلتي مع التصوير عام 2011، وتطورت ممارستي الفوتوغرافية لتصبح وسيلة لفهم الواقع السوري وتوثيق تحولاته اليومية. أهتم بتصوير الشارع السوري، والناس في حياتهم اليومية، وعلاقتهم بالمكان، وأبحث عن التفاصيل الصغيرة التي قد تبدو عادية، لكنها تحمل قصصًا عن الانتظار والفقد والتغير والذاكرة. بالنسبة لي، التصوير ليس مجرد تسجيل للحظة، بل محاولة لفهمها والاحتفاظ بشيء منها قبل أن يتغير أو يختفي.",
+      "desc": "أشخاص يقفون في طابور انتظار في أحد شوارع حمص. تتقاطع وجوه الناس وأجسادهم في مساحة انتظار طويلة، وتعكس تفاصيل المشهد واقع الحياة اليومية وما يحمله من تعب وصبر وترقّب.",
+      "alt": "أشخاص يقفون في طابور على طول جدار أمام نافذة فرن في حمص، وفي المقدّمة امرأة بسترة خمرية تحمل الخبز على رأسها",
+      "photo": "/assets/journal/edition-01/selected/06-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/06-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/ward_rain/",
+          "label": "@ward_rain"
+        }
+      ],
+      "focus": "72% 50%"
+    },
+    {
+      "name": "دانيال غازي",
+      "gender": "m",
+      "location": "برشلونة",
+      "title": "عينين شهيد",
+      "place": "شارع محمد محمود، القاهرة، شباط ٢٠٢٦",
+      "blurb": "مصوّر وصانع أفلام طموح، أدرس الأدب الإنجليزي في جامعة إدنبرة. أعيش في لندن، لكنني وُلدت لأبوين سوري وعراقي، ويأتي إلهامي من التناقضات التي تحملها النشأة في الشتات. يهتم أسلوبي البصري بالتفاصيل، ويقدّر المساحات الفارغة، وينشغل بسلوك الضوء الطبيعي.",
+      "desc": "قرب ميدان التحرير، وسط ضجيج أبواق السيارات، استوقفني وجه شاب بلا فم على جدارية متآكلة. أدركت لاحقاً أنها كانت تحية للمتظاهرين الذين أُصيبوا وقُتلوا خلال الربيع العربي، وقد رُسمت قبل أكثر من عقد من زيارتي الأولى لمصر. هنا، بالأبيض والأسود، تتحدّث عينان عن أبناء وآباء وإخوة لا يُحصَون. الشهداء ما زالوا مُكرَّمين («المجد للمجهولين»)، والنضال مستمر. وعلى جانب الطريق، رجل يجيب على مكالمة هاتفية.",
+      "alt": "جدارية متآكلة لوجه شاب تحدّق عيناه فوق شارع مزدحم بالسيارات، بالأبيض والأسود",
+      "photo": "/assets/journal/edition-01/selected/07-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/07-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/danielghazi3/",
+          "label": "@danielghazi3"
+        }
+      ]
+    },
+    {
+      "name": "أشرف أحمد",
+      "gender": "m",
+      "location": "جرمانا، دمشق",
+      "blurb": "أميل لتصوير الفيديو بحكم اهتمامي السينمائي، وانشغالي بفكرة الصورة المتحركة وقدرتها على نحت الزمن، بالإضافة لعملي المهني كمعد ومصور لوثائقيات صحفية مستقلة، وأما علاقتي مع التصوير الفوتوغرافي فهي علاقة سينمائي مع الشكل الأول الذي وُلدت منه الصورة السينمائية، إضافةً لكونها علاقة رومنسية ترتبط بذاكرتي مع ألبومات صور العائلة والطفولة. تصويري باستخدام الموبايل أغلب الأوقات، كان وما يزال أداةً لالتقاط ما أشعر وأفكر به، ووسيلةً لتطوير لغتي الصورية وهويتي الفنية، وفي الآونة الأخيرة ومع وجود كاميرا متاحة أستعيرها من الأصدقاء، باتت هذه العلاقة أقوى، وصارت دافعاً يُخرجني من المنزل بقصد إحياء علاقتي مع المدينة، بإعادة التواصل مع شوارعها وشخوصها، بلغة الصورة وحساسيتها، متجاوزًا ما بيني وبينهم من حواجز دامت لفترة طويلة.",
+      "desc": "يستوقفني حلمٌ أو ذاكرة أو قصيدة، فألتقط صورةً وأمضي.",
+      "alt": "ظلّ سائق ضبابي أمام سماء مسائية، من داخل سيارة مسرعة",
+      "photo": "/assets/journal/edition-01/selected/08-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/08-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/ashraf.a.ahmad.13/",
+          "label": "@ashraf.a.ahmad.13"
+        }
+      ],
+      "focus": "30% 50%"
+    },
+    {
+      "name": "حسن الحمود",
+      "gender": "m",
+      "title": "حنان",
+      "place": "قلعة المضيق، ريف حماة",
+      "desc": "مجموعة من الأطفال برفقة والدتهم وحيوانهم الأليف تحت المطر.",
+      "alt": "صبي مبتسم يحمل قطة صغيرة ويلتفت إلى الخلف في زقاق مبلّل، وخلفه أطفال وامرأة",
+      "photo": "/assets/journal/edition-01/selected/09-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/09-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "المثنى المعيدي",
+      "gender": "m",
+      "location": "ألمانيا",
+      "title": "الإنسان",
+      "place": "دمشق",
+      "blurb": "مصور سوري من مدينة الرقة، تتمحور تجربته الفوتوغرافية حول الإنسان والمكان والزمن، وما يرتبط بها من ذاكرة وهوية وانتماء. وُلد ونشأ على ضفاف نهر الفرات، ويقيم حالياً في ألمانيا، حيث يدرس العمارة الداخلية. بدأت علاقته بالتصوير الفوتوغرافي مع بدايات الثورة السورية، وتبلورت هويته البصرية لاحقاً خلال تجربة اللجوء، حين وجد في تصوير الشارع مساحة لاكتشاف الحكايات وسردها من خلال الصورة. يجد في التصوير الفيلمي وسيلة للتأني في مراقبة المشهد، ويسعى إلى بناء أرشيف بصري شخصي يحفظ شيئاً من الحياة كما رآها وعاشها.",
+      "desc": "لحظة عفوية في أحد مقاهي دمشق، بعيدًا عن حركة الشارع، يظهر فيها الإنسان بتفاصيله البسيطة، بوصفه العنصر الذي يمنح المكان حياته ومعناه.",
+      "alt": "رجل مسنّ يضحك ويغطي إحدى عينيه وهو يدخّن النرجيلة في أحد مقاهي دمشق",
+      "photo": "/assets/journal/edition-01/selected/10-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/10-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/almothanna_almaidy/",
+          "label": "@almothanna_almaidy"
+        }
+      ],
+      "focus": "40% 50%"
+    },
+    {
+      "name": "دعاء يوسف",
+      "gender": "f",
+      "location": "دمشق",
+      "title": "قرب المنزل",
+      "place": "دمشق",
+      "blurb": "مهندسة معمارية ومصوّرة فوتوغرافية. يجمع اهتمامها بين العمارة والتصوير، مع تركيز على توثيق تفاصيل المدن والأماكن والمشاهد اليومية، إلى جانب استكشاف العلاقة بين الضوء والمكان وتأثيرها على الصورة.",
+      "desc": "قد يبدو الشارع القريب من المنزل مكاناً عادياً نمرّ به دون انتباه، لكن الضباب يعيد صياغته بالكامل ليبدو كمشهدٍ معلّق خارج الزمن. وسط هذا الصمت المشبع بالضوء الذهبي، تصبح حركة سيارة الأجرة بأضوائها الخافتة الخيط الوحيد الذي يربط المكان بإيقاع الحياة اليومية.",
+      "alt": "سيارة أجرة بأضوائها المشتعلة تعبر غباراً ذهبياً قرب سيارات متوقفة وعمود إنارة شمسي",
+      "photo": "/assets/journal/edition-01/selected/11-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/11-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/duayousef2/",
+          "label": "@duayousef2"
+        }
+      ],
+      "focus": "52% 50%"
+    },
+    {
+      "name": "محمد رضوان توبان",
+      "gender": "m",
+      "location": "دمشق",
+      "title": "عمالة",
+      "place": "دمشق",
+      "blurb": "خريج كلية الفنون الجميلة بدمشق، قسم التصوير الزيتي، عمري 24، بدأت بالتصوير الرقمي منذ خمس سنوات، أصور الطبيعة في دمشق وتفاصيل الأبنية والشوارع وتفاعلات الناس بين بعضهم.",
+      "desc": "طفل يحمل صينية كنافة كبيرة فوق رأسه في يوم صيفي حار.",
+      "alt": "ظلّ صبي يحمل صواني معدنية كبيرة فوق رأسه، في الظل قرب سيارات متوقفة",
+      "photo": "/assets/journal/edition-01/selected/12-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/12-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/el_._photographer/",
+          "label": "@el_._photographer"
+        }
+      ],
+      "focus": "34% 50%"
+    },
+    {
+      "name": "محمد نور النّرابيجي",
+      "gender": "m",
+      "location": "دمشق / حمص",
+      "title": "آخر نافذة بقيت مفتوحة",
+      "blurb": "مخرج سينمائي وصانع قصص بصرية إنسانية سوري، يدرس الإخراج السينمائي في الجامعة العربية الدولية. تنطلق ممارسته الفنية من اهتمامه بالتجارب الإنسانية وتفاصيل الحياة اليومية، وتستكشف أعماله موضوعات الذاكرة والهوية والحب والفقد وتأثير الحرب على التجربة الإنسانية. يعمل في صناعة القصص البصرية الإنسانية مع Yura – Untold Sham. في عام 2025 حصل على منحة Haven/ASF، كما عُرضت أعماله الفوتوغرافية ضمن معرض «خيال: عن مساحة لا يمكن مصادرتها» في Galerie Nord في برلين عام 2026.",
+      "desc": "ربما تعيش جدة وحفيدتها الحكاية نفسها، بفارق عقود من الزمن، لكنهما تلتقيان للحظة عابرة في الإطار الزمني ذاته. أجد شيئاً جميلاً في احتمال أن تقف هذه الطفلة يوماً في المكان الذي تقف فيه جدتها اليوم، حاملةً ذكريات لم تصنعها بعد. جيلان، وحياتان مختلفتان، تجمعهما لحظة عادية عند نافذة.",
+      "alt": "جدّة مبتسمة وحفيدتها تحمل دمية، تطلّان من نافذة صغيرة في جدار أبيض",
+      "photo": "/assets/journal/edition-01/selected/13-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/13-portrait.jpg",
+      "socials": []
+    },
+    {
+      "name": "تاما شحود",
+      "gender": "f",
+      "location": "اللاذقية، سوريا",
+      "title": "عندما كان الخوف بعيداً",
+      "blurb": "أنا تاما، طالبة إعلام، كانت بداية علاقتي بالفن من خلال الرسم منذ طفولتي. لم يكن الرسم بالنسبة لي مجرد وسيلةٍ لنقل ما أراه، بل مساحة أخلق فيها عالماً خاصاً بي قد لا يشبه الواقع. وعندما لم يعد الرسم كافياً لنسخ كل الجمال الذي بدأت أكتشفه حولي، وجدت في الكاميرا وسيلةً لالتقاط تلك اللحظات والاحتفاظ بأثرها. أعمل حالياً على تصوير فيلم وثائقي قصير وإخراجه، ورغم ذلك تبقى الصورة الفوتوغرافية الأقرب إلى قلبي؛ لأنها بالنسبة لي ليست مجرد صورة، بل لحظة شعرت بشيء ما تجاهها، فقررت أن أمنحها فرصة البقاء إلى الأبد.",
+      "desc": "«إذا متُّ دع الشرفة مفتوحة. / يأكل الصبي برتقالاً (من شرفتي أراه) / الحصّادة تحصد القمح (من شرفتي أشعر بها) / إذا متُّ، دع الشرفة مفتوحة» — فيدريكو غارسيا لوركا",
+      "alt": "امرأة بثوب صلاة أبيض طويل تجلس على درجة فوق سطح بجانب صبي، وصوانٍ معدنية مستديرة على الأرض",
+      "photo": "/assets/journal/edition-01/selected/14-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/14-portrait.jpg",
+      "socials": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/tamashahoud/",
+          "label": "@tamashahoud"
+        }
+      ],
+      "focus": "35% 50%"
+    },
+    {
+      "name": "ريم عيزوق",
+      "gender": "f",
+      "location": "دمشق، سوريا",
+      "title": "وقت ضائع",
+      "place": "دمشق",
+      "blurb": "خلال صيف 2019 دخلت عالم التصوير الذي ترافق مع قراري بالتخلي عن ماجستير الجيولوجيا حينها والتوجه إلى دبلوم العلوم السينمائية تحت إشراف المؤسسة العامة للسينما، بدأت تدريجيا بالعمل في مجال التصوير والمونتاج، كذلك استطعت نقل تجربة التصوير من الشارع إلى قاع البحر، حيث عملت في السنوات الثلاث التي قضيتها في مصر في مجال الغوص كمصورة فوتوغرافية وفيديو تحت الماء، وأنوي حاليا بدمج تجربتي في التصوير مع مجال الجيولوجيا الذي درسته لخمس سنوات من خلال مشروع سأبدأ العمل عليه قريبا.",
+      "desc": "الصورة لرجل يعبر بين «سرافيس» أو «مكاري» تبدو أنها تحيط به من جميع الاتجاهات وكأنها تحاصره. فكرة الصورة تدور حول الوقت الذي نفقده من حياتنا في المواصلات العامة خلال التنقل من مكان لآخر.",
+      "alt": "رجل مسنّ يمشي بين سيارات «سرفيس» بيضاء تحيط به في أحد شوارع دمشق، من الأعلى",
+      "photo": "/assets/journal/edition-01/selected/15-photo.jpg",
+      "portrait": "/assets/journal/edition-01/selected/15-portrait.jpg",
+      "socials": [
+        {
+          "type": "behance",
+          "url": "https://www.behance.net/reemaizouq",
+          "label": "reemaizouq"
+        }
+      ],
+      "focus": "52% 50%"
+    }
+  ]
+}
+</script>
+<script>
+window.ICDiaries=window.ICDiaries||(function(){
+  var S={
+    oval:['0 0 100 60','M50,4 C78,3 97,15 96,31 C95,48 74,57 48,56 C22,55 4,45 5,29 C6,14 26,5 52,6 C62,6 70,8 76,11','none'],
+    wave:['0 0 200 12','M2,7 C22,1 40,11 62,6 S104,1 126,7 S170,11 198,4','none'],
+    under:['0 0 170 14','M4,8 C50,3 110,4 166,7','none'],
+    arrowd:['0 0 30 50','M18,3 C8,18 8,32 15,46 M8,39 L15,47 L22,39','xMidYMid meet'],
+    crop:['0 0 30 30','M2,26 L2,2 L26,2','xMidYMid meet']
+  };
+  function scrib(k,cls,style){var s=S[k];return '<svg class="scrib '+(cls||'')+'" style="'+(style||'')+'" viewBox="'+s[0]+'" preserveAspectRatio="'+s[2]+'" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="'+s[1]+'"/></svg>';}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function digits(s,rtl){return rtl?String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}):String(s);}
+  function missing(scope){scope.querySelectorAll('img').forEach(function(im){var f=function(){im.parentNode.classList.add('is-missing')};im.addEventListener('error',f);if(im.complete&&!im.naturalWidth&&im.getAttribute('src'))f();});}
+  function ready(fn){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn();}
+  function data(){var el=document.getElementById('ic-diaries-data');return el?JSON.parse(el.textContent):null;}
+  return {scrib:scrib,esc:esc,digits:digits,missing:missing,ready:ready,data:data};
+})();
+
+window.ICDiaries.ready(function(){
+  var root=document.getElementById('icg'); if(!root) return;
+  var H=window.ICDiaries, D=H.data(), T=D.labels, G=T.gallery, P=D.photographers, rtl=root.dir==='rtl';
+  var esc=H.esc; function two(i){return H.digits(String(i).padStart(2,'0'),rtl);}
+  var track=root.querySelector('.icg-track'), grid=root.querySelector('.icg-grid'), car=root.querySelector('.icg-car');
+  var modal=document.getElementById('icx'), cur=0, img=0;
+  function shots(p){return [{src:p.photo,title:p.title,alt:p.alt}].concat(p.more||[]);}
+  track.innerHTML=P.map(function(p,i){return '<button type="button" class="icg-card" data-i="'+i+'"><div class="im"><img loading="lazy"'+(p.focus?' style="object-position:'+esc(p.focus)+'"':'')+' src="'+esc(p.photo)+'" alt="'+esc(p.alt)+'"></div>'+
+    '<div class="meta"><div><p class="nm">'+esc(p.name)+'</p><p class="tt">'+esc(p.title)+'</p></div></div>'+
+    '<p class="ex">'+esc(p.desc||p.blurb)+'</p><span class="rd">'+G.read+'</span></button>';}).join('');
+  var posts=[]; P.forEach(function(p,i){shots(p).forEach(function(s,k){posts.push({i:i,k:k,s:s,p:p});});});
+  grid.innerHTML=posts.map(function(o){return '<button type="button" class="post" data-i="'+o.i+'" data-k="'+o.k+'"><div class="pi"><img loading="lazy" src="'+esc(o.s.src)+'" alt="'+esc(o.s.alt||'')+'"></div>'+
+    '<div class="pm"><b>'+esc(o.p.name)+'</b></div><p class="pt">'+esc(o.s.title||'')+'</p></button>';}).join('');
+  H.missing(root);
+  root.querySelectorAll('[data-i]').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.i,+(b.dataset.k||0));});});
+  var vb=root.querySelectorAll('.icg-views button');
+  function view(v){vb.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)}); car.hidden=v!=='car'; grid.hidden=v!=='grid'; upd();}
+  vb.forEach(function(b){b.addEventListener('click',function(){view(b.dataset.v)});});
+  var pv=root.querySelector('[data-c=prev]'), nx=root.querySelector('[data-c=next]'), bar=root.querySelector('.icg-bar span');
+  function step(){var c=track.querySelector('.icg-card');return c?c.getBoundingClientRect().width+24:320;}
+  pv.addEventListener('click',function(){track.scrollBy({left:-(rtl?-1:1)*step()})}); nx.addEventListener('click',function(){track.scrollBy({left:(rtl?-1:1)*step()})});
+  function upd(){var max=track.scrollWidth-track.clientWidth, x=Math.abs(track.scrollLeft), fr=max>0?x/max:1; pv.disabled=x<4; nx.disabled=x>max-4; bar.style.width=Math.max(8,fr*100)+'%';}
+  track.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); view('car');
+  var $=function(s){return modal.querySelector(s)};
+  function showImg(){var p=P[cur], s=shots(p)[img]; var fig=$('.icx-photo .im'); fig.classList.remove('is-missing'); var im=fig.querySelector('img'); im.src=s.src; im.alt=s.alt||'';
+    $('.icx-cap').textContent=[s.title,img===0?p.place:''].filter(Boolean).join(rtl?'، ':', ')+(s.title||p.place?' — ':'')+'© '+p.name; $('.icx-ptitle').textContent=p.title||''; $('.icx-ptitle').hidden=!p.title; $('.icx-pdesc').textContent=p.desc||''; $('.icx-about').hidden=!(p.title||p.desc);
+    $('.icx-thumbs').querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===img)});}
+  function render(){
+    var p=P[cur], n=P[(cur+1)%P.length], sh=shots(p);
+    $('.icx-count').textContent=two(cur+1)+' / '+two(P.length);
+    var pt=$('.icx-port'); pt.classList.remove('is-missing'); pt.querySelector('img').src=p.portrait; pt.querySelector('img').alt=p.name;
+    $('.icx-name').textContent=p.name; $('.icx-loc').textContent=[p.location,p.medium].filter(Boolean).join(' · ');
+    $('.icx-bio').textContent=p.blurb||''; $('.icx-bio').hidden=!p.blurb;
+    var q=$('.icx-quote'); q.textContent=p.quote?(rtl?'«'+p.quote+'»':'“'+p.quote+'”'):''; q.hidden=!p.quote;
+    var nt=$('.icx-note'); nt.textContent=p.note||''; nt.hidden=!p.note;
+    $('.icx-soc').innerHTML=(p.socials||[]).map(function(s){return '<li><a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(T.social[s.type]||s.type)+' · '+esc(s.label||s.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))+' ↗</a></li>';}).join('');
+    var th=$('.icx-thumbs'); th.innerHTML= sh.length>1 ? sh.map(function(s,k){return '<button type="button" aria-label="'+esc(s.title||(k+1))+'"><img src="'+esc(s.src)+'" alt=""></button>';}).join('') : '';
+    th.querySelectorAll('button').forEach(function(b,k){b.addEventListener('click',function(){img=k;showImg();});});
+    $('.icx-next').textContent=G.next+': '+n.name; showImg(); H.missing(modal);
+  }
+  function open(i,k){cur=i; img=k||0; render(); if(!modal.open) modal.showModal(); modal.scrollTop=0; $('.icx-text').scrollTop=0; document.documentElement.style.overflow='hidden';}
+  function go(d){cur=(cur+d+P.length)%P.length; img=0; render(); modal.scrollTop=0; $('.icx-text').scrollTop=0;}
+  modal.addEventListener('close',function(){document.documentElement.style.overflow='';});
+  $('.icx-close').addEventListener('click',function(){modal.close()});
+  modal.addEventListener('click',function(e){if(e.target===modal) modal.close();});
+  $('[data-m=prev]').addEventListener('click',function(){go(-1)}); $('[data-m=next]').addEventListener('click',function(){go(1)});
+  modal.addEventListener('keydown',function(e){if(e.key==='ArrowRight') go(rtl?-1:1); else if(e.key==='ArrowLeft') go(rtl?1:-1);});
+  var sx=null; modal.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  modal.addEventListener('touchend',function(e){if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>60) go((dx<0?1:-1)*(rtl?-1:1));},{passive:true});
+});
+</script>
+<!-- ===== IMAGE CLUB · SELECTED PHOTOGRAPHERS CAROUSEL · END ===== -->

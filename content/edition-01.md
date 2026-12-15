@@ -17,9 +17,10 @@ Edition 01 · From the Streets
 
 - The theme
 - Guest curator
+- Selected works
 
 ### hero
-First Edition · Submissions are now closed
+First Edition
 
 From the Streets
 
@@ -28,31 +29,35 @@ Photographs: Luma Darwish
 ### theme
 About the theme
 
-The street is an open space where everyday life unfolds. It is where faces, stories and fleeting encounters intersect, and where our relationships with places and one another take shape.
+The street is an open space where everyday life unfolds, where faces, stories and fleeting encounters intersect, shaping our relationships with places and one another.
 
-For the first edition of Diaries, we invite photographers to explore the street through their lenses and share photographs that capture what draws their attention: faces, movement, light, shadows, details, unexpected moments and everyday scenes.
+For this edition, we invited photographers to explore the street through their lenses and share what draws their attention in the everyday.
 
-We are not looking for a fixed definition of street photography. We welcome different experiences and perspectives, and photographs that reflect how each photographer sees the world around them.
+About This Edition
+
+The first edition of Diaries brings together 15 photographers selected through The Image Club's open call in December 2026, curated by photographer and curator Baraa Salih.
 
 ### curator
-Guest curator
+Guest Curator
 
 Baraa Salih
 
-Independent photographer
+Independent Photographer
 
 An independent photographer working across documentary photography and personal visual storytelling. His practice has taken him between Syria, Turkey and France, and he approaches street photography as a way to rediscover places and people's relationships with them.
 
 Photographs: Baraa Salih
 
-More about Baraa →
+Read the Curator's Note →
 
-### thanks
-Thank you! Submissions are now closed.
+### selected
+Selected Works
 
-Thank you to everyone who contributed to the first edition · From the Streets
+15 Photographers. 15 Perspectives on the Street.
 
-We are now reviewing submissions; selected photographers will be contacted via email and will be announced next week.
+Explore the photographs selected for the first edition of Diaries.
+
+Explore the Selected Works
 
 ### popup
 Guest curator · Edition 01
@@ -61,9 +66,13 @@ Baraa Salih
 
 An independent photographer working across documentary photography and personal visual storytelling.
 
-Moving between Syria, Turkey and France, my practice has ranged from following the news to observing everyday life. Street photography has opened up a new space for my work — not simply as a means of expression, but as a way to rediscover places, people's relationships with them, and the relationship between the individual and the collective.
+From the Curator
 
-To me, the street is an open stage without a director, a place from which to observe the world and see it in different ways.
+The submissions brought together a range of approaches, from black and white to colour, and from digital to analogue photography. It was striking to see how a familiar subject like the street could be interpreted through such different perspectives and styles.
+
+What makes these works interesting is not only their technical or stylistic differences, but the individuality of each photographer's gaze: what draws their attention and what they choose to preserve from this open, detail-filled space.
+
+The street is more than a photographic subject. It is a space where stories, faces, memory and movement intersect, and one that remains open to rediscovery through every different way of seeing.
 
 Instagram · @braa_salih1 ↗
 
@@ -76,9 +85,10 @@ Photographs: Baraa Salih
 
 - الموضوع
 - القيّم الفني للصور
+- الأعمال المختارة
 
 ### hero
-العدد الأول · أُغلق باب المشاركة
+العدد الأول
 
 من الشارع
 
@@ -87,11 +97,13 @@ Photographs: Baraa Salih
 ### theme
 عن الموضوع
 
-الشارع مساحة مفتوحة للحياة اليومية، مكان تتقاطع فيه الوجوه والقصص واللقطات العابرة، وتشكّل فيه علاقتنا بالمكان وبالآخرين.
+الشارع مساحة مفتوحة للحياة اليومية، تتقاطع فيها الوجوه والقصص واللقطات العابرة، وتتشكّل فيها علاقتنا بالمكان وبالآخرين.
 
-في العدد الأول من يوميات، ندعو المصوّرين إلى استكشاف الشارع من خلال عدساتهم، ومشاركة صور تلتقط ما يلتفتون إليه: الوجوه، الحركة، الضوء، الظلال، التفاصيل، اللقطات غير المتوقعة والمشاهد اليومية.
+في هذا العدد، دعونا المصوّرين إلى استكشاف الشارع من خلال عدساتهم، ومشاركة ما يلفت انتباههم من مشاهد وتفاصيل يومية.
 
-لا نبحث عن تعريف محدد للتصوير الشارع، بل نرحّب بتجارب ورؤى مختلفة، وكل صورة تعكس طريقة صاحبها في رؤية العالم من حوله.
+عن هذا العدد
+
+يجمع العدد الأول من يوميات خمسة عشر مصوّراً ومصوّرة، اختيرت أعمالهم من خلال الدعوة المفتوحة التي أطلقها نادي الصورة في ديسمبر ٢٠٢٦، بتنسيق القيّم الفني براء صالح.
 
 ### curator
 القيّم الفني للصور
@@ -104,16 +116,16 @@ Photographs: Baraa Salih
 
 الصور: براء صالح
 
-تعرّف أكثر على براء ←
+اقرأ كلمة القيّم ←
 
-### thanks
-شكراً — أُغلق باب المشاركة!
+### selected
+الأعمال المختارة
 
-شكراً لكل من شاركنا صوره وساهم في العدد الأول · من الشارع
+خمسة عشر مصوّراً ومصورة، وخمس عشرة رؤية للشارع.
 
-نعمل الآن على مراجعة المشاركات، وسنتواصل مع المصوّرين المختارين عبر البريد الإلكتروني
+اكتشفوا الصور المختارة للعدد الأول من يوميات.
 
-ترقّبوا الإعلان عن المصوّرين والصور المختارة الأسبوع القادم!
+استكشفوا الأعمال
 
 ### popup
 القيّم الفني للصور · العدد الأول
@@ -122,9 +134,13 @@ Photographs: Baraa Salih
 
 مصوّر مستقل يعمل بين التصوير الوثائقي والسرد البصري الشخصي.
 
-بين سوريا وتركيا وفرنسا، تنوّعت تجربتي بين متابعة الخبر ومراقبة الحياة اليومية. ومنحني تصوير الشارع مساحة جديدة للممارسة، ليس كوسيلة للتعبير فقط، بل كطريقة لإعادة اكتشاف المكان وعلاقة الناس به، وعلاقة الفرد بالجماعة.
+من وجهة نظر القيّم
 
-فالشارع، في نظري، مسرح مفتوح بلا مخرج، يمكن من خلاله ملاحظة العالم ورؤيته بطرق مختلفة.
+تنوعت المشاركات بين التصوير بالأبيض والأسود والملوّن، وبين التصوير الرقمي والأنالوغ. وكان لافتاً أن نرى كيف يمكن لموضوع مألوف كالشارع أن يُقدَّم من زوايا نظر وأساليب مختلفة.
+
+ما يميّز هذه الأعمال ليس اختلافها التقني أو الأسلوبي فحسب، بل خصوصية نظرة كل مصوّر: ما يلفت انتباهه، وما يختار الاحتفاظ به من تفاصيل هذا الفضاء المفتوح.
+
+فالشارع ليس مجرد موضوع للتصوير، بل مساحة تتقاطع فيها الحكايات والوجوه والذاكرة والحركة، وتظل قابلة للاكتشاف من جديد مع كل نظرة مختلفة.
 
 إنستغرام · braa_salih1 ↗
 
