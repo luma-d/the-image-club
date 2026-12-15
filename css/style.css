@@ -262,7 +262,7 @@ html.lang-ar #journal { text-align: right; }
 .journal-banner {
   padding-top: 1.2rem;
 }
-.j-banner-text { min-width: 0; max-width: 70ch; }
+.j-banner-text { min-width: 0; max-width: 70ch; margin: 0 auto; text-align: center; }
 .j-title {
   font-family: "Cormorant Garamond", serif;
   font-weight: 600;
@@ -281,7 +281,7 @@ html.lang-ar .j-title .ar {
 }
 .j-rule {
   width: 72px; height: 3px; background: var(--red);
-  margin: 0 0 1.1rem;
+  margin: 0 auto 1.1rem;
 }
 .j-sub {
   font-family: "Cormorant Garamond", serif;
@@ -306,8 +306,8 @@ html.lang-ar .j-tag { font-style: normal; font-weight: 700; }
   aspect-ratio: 1600 / 786; object-fit: cover;
   border: 1px solid var(--hairline);
 }
-html.lang-ar .j-banner-text { text-align: right; }
-html.lang-ar .j-rule { margin-left: auto; margin-right: 0; }
+html.lang-ar .j-banner-text { text-align: center; }
+html.lang-ar .j-rule { margin-left: auto; margin-right: auto; }
 
 .j-editions-label {
   font-family: "Cormorant Garamond", serif;
@@ -339,8 +339,10 @@ html.lang-ar .j-editions-label { letter-spacing: 0; text-transform: none; font-w
 }
 /* The edition number sits large next to the word "Edition" */
 .edition-num {
-  font-size: 2.4rem; line-height: 1;
-  letter-spacing: 0; margin-left: .45rem;
+  display: inline-block;
+  font-size: 3.1rem; font-weight: 700; line-height: .95;
+  letter-spacing: .04em; margin-left: .5rem;
+  color: #f4f2ed; vertical-align: -.16em;
 }
 html.lang-ar .edition-label { letter-spacing: 0; text-transform: none; }
 html.lang-ar .edition-num { margin-left: 0; margin-right: .45rem; }
@@ -400,12 +402,12 @@ html.lang-ar .curator-chip-text { text-align: right; }
 html.lang-ar .edition-card { direction: rtl; }
 html.lang-ar .edition-panel { align-items: flex-start; }
 
-.j-intro { max-width: 62ch; margin: 2.6rem auto 0; text-align: center; }
+.j-intro { max-width: 90ch; margin: 2.6rem auto 0; text-align: center; }
 .j-intro .j-intro-para {
   font-size: clamp(1.3rem, 2.2vw, 1.55rem);
-  line-height: 1.65;
+  line-height: 1.7;
   margin: 0 auto 1rem;
-  max-width: 62ch;
+  max-width: none;
 }
 
 .info-cards {
@@ -472,7 +474,7 @@ html.lang-ar .band { direction: rtl; }
   .edition-photo img { aspect-ratio: 16 / 10; }
   .info-cards { grid-template-columns: 1fr; }
   .band { flex-direction: column; align-items: flex-start; }
-  html.lang-ar .j-banner-text { text-align: right; }
+  html.lang-ar .j-banner-text { text-align: center; }
   html.lang-ar .j-rule { margin-left: auto; }
   html.lang-ar .edition-panel { align-items: flex-start; }
   html.lang-ar .band { align-items: flex-start; }
@@ -532,7 +534,10 @@ html.lang-ar .ed-title { font-size: clamp(2.6rem, 6.5vw, 4.2rem); text-align: ri
 }
 .ed-mosaic figure { margin: 0; }
 /* full image, uncropped: height follows the photo's own aspect ratio */
-.ed-mosaic img { width: 100%; height: auto; display: block; }
+.ed-mosaic img { width: 100%; max-width: 880px; height: auto; display: block; margin: 0 auto; }
+/* the caption follows the inset photograph, so it centres with it */
+.ed-hero .ed-caption { text-align: center; }
+html.lang-ar .ed-hero .ed-caption { text-align: center; }
 .ed-caption {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
@@ -573,6 +578,24 @@ html.lang-ar .ed-para { line-height: 2.1; text-align: right; direction: rtl; mar
 }
 html.lang-ar .ed-sublabel { letter-spacing: 0; text-transform: none; }
 
+/* About the theme: centred under the hero photograph */
+#about { text-align: center; }
+#about .ed-label { justify-content: center; }
+#about .ed-para { margin-left: auto; margin-right: auto; text-align: center; }
+#about .ed-sublabel { text-align: center; }
+html.lang-ar #about .ed-label { text-align: center; }
+html.lang-ar #about .ed-para {
+  text-align: center; direction: rtl;
+  margin-left: auto; margin-right: auto;
+}
+
+/* Curator card and the Selected Works invitation sit side by side */
+.ed-curator-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
 .ed-curator-card {
   background: #1d1c1a;
   border: 1px solid var(--hairline);
@@ -620,32 +643,35 @@ html.lang-ar .ed-gallery { direction: rtl; }
 .ed-outline-btn:hover { border-color: var(--red); color: var(--red); }
 html.lang-ar .ed-outline-btn { letter-spacing: 0; text-transform: none; }
 
-/* Selected Works call to action */
+/* Selected Works invitation, beside the curator card */
 .ed-selected {
-  max-width: 1100px; margin: 0 auto;
-  padding: 3.5rem 1.5rem;
-  border-top: 1px solid var(--hairline);
+  background: #1d1c1a;
+  border: 1px solid var(--hairline);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
   text-align: center;
 }
 .ed-selected-title {
   font-family: "Cormorant Garamond", serif;
   font-weight: 600;
-  font-size: clamp(2.4rem, 5vw, 3.6rem);
-  margin: 0 0 .7rem;
+  font-size: clamp(2.8rem, 5.6vw, 4.2rem);
+  line-height: 1.05;
+  margin: 0 0 .8rem;
 }
 .ed-selected-sub {
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: clamp(1.15rem, 2vw, 1.4rem);
-  color: var(--mid);
-  margin: 0 0 1.1rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  color: #d8d5cd;
+  margin: 0 0 1.2rem;
 }
 .ed-selected-body {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.15rem; line-height: 1.7;
+  font-size: 1.3rem; line-height: 1.75;
   color: #cfccc5;
   margin: 0 auto 1.8rem;
-  max-width: 60ch;
+  max-width: 38ch;
 }
 .ed-selected-btn {
   display: inline-flex; align-items: center; gap: .6rem;
@@ -661,6 +687,10 @@ html.lang-ar .ed-selected { direction: rtl; }
 html.lang-ar .ed-selected-title { letter-spacing: 0; }
 html.lang-ar .ed-selected-btn { letter-spacing: 0; text-transform: none; }
 html.lang-ar .ed-selected-sub { font-style: normal; }
+
+@media (max-width: 980px) {
+  .ed-curator-row { grid-template-columns: 1fr; }
+}
 
 /* Edition page Arabic alignment (html.lang-ar) */
 html.lang-ar .ed-kicker { text-align: right; direction: rtl; }

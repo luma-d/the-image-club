@@ -19,19 +19,19 @@
 .icg[data-theme=light],.icx[data-theme=light]{--g-bg:#F2F1EC;--g-card:#FBFAF6;--g-ink:#1C1B19;--g-mut:#6B665D;--g-red:#C94F3F;--g-line:#D8D3C7;--g-ph1:#E4E0D6;--g-ph2:#DDD8CD}
 .icg .is-missing,.icx .is-missing{background:repeating-linear-gradient(135deg,var(--g-ph1) 0 12px,var(--g-ph2) 12px 24px)!important}
 .icg{background:var(--g-bg);color:var(--g-ink);font-family:var(--serif);padding:clamp(56px,8vw,110px) 0}
-.icg-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.icg-head{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px) clamp(16px,3vw,36px);display:flex;flex-wrap:wrap;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .icg-num{font:600 20px/1 var(--serif);color:var(--g-red);letter-spacing:.1em;margin-inline-end:16px}
 .icg[dir=rtl] .icg-num{letter-spacing:0;font-weight:700;font-size:24px}
-.icg-kick{display:flex;align-items:baseline;font:600 19px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
+.icg-kick{display:flex;justify-content:center;align-items:baseline;font:600 19px/1.2 var(--serif);letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
 .icg[dir=rtl] .icg-kick{letter-spacing:0;font:700 26px/1.4 var(--serif)}
-.icg-title{font:500 clamp(40px,5.4vw,72px)/1 var(--serif);margin:0}
+.icg-title{font:500 clamp(44px,6vw,80px)/1 var(--serif);margin:0}
 .icg[dir=rtl] .icg-title{font-weight:700;line-height:1.3}
 .icg-title em{color:var(--g-red)}
 .icg[dir=rtl] .icg-title em{font-style:normal}
-.icg-intro{font-size:clamp(19px,1.6vw,22px);line-height:1.5;max-width:46ch;margin:16px 0 0;color:var(--g-mut)}
+.icg-intro{font-size:clamp(20px,1.7vw,24px);line-height:1.55;max-width:56ch;margin:16px auto 0;color:var(--g-mut)}
 .icg[dir=rtl] .icg-intro{line-height:1.8}
-.icg-head .hw{margin-top:10px;font-size:26px;color:var(--g-red);transform:rotate(-3deg);transform-origin:left center}
-.icg[dir=rtl] .icg-head .hw{font-size:22px;transform:rotate(2deg);transform-origin:right center}
+.icg-head .hw{margin-top:12px;font-size:26px;line-height:1.35;padding:.1em .12em .22em;overflow:visible;white-space:nowrap;color:var(--g-red);transform:rotate(-3deg);transform-origin:center}
+.icg[dir=rtl] .icg-head .hw{font-size:22px;transform:rotate(2deg);transform-origin:center}
 .icg-views{display:flex;gap:4px;border:1px solid var(--g-line);padding:4px}
 .icg-views button{all:unset;cursor:pointer;padding:10px 16px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g-mut)}
 .icg[dir=rtl] .icg-views button{letter-spacing:0;font:700 17px/1 var(--serif)}
@@ -44,7 +44,7 @@
 .icg-card:focus-visible{outline:2px solid var(--g-red);outline-offset:3px}
 .icg-card .im{aspect-ratio:4/5;overflow:hidden;background:var(--g-ph1)}
 .icg-card .im{background:#0e0e0d}
-.icg-card .im img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s}
+.icg-card .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .icg-card:hover .im img{transform:scale(1.03)}
 .icg-card .meta{display:flex;gap:12px;align-items:baseline;padding:0 4px}
 .icg-card .no{font:600 22px/1 var(--serif);color:var(--g-red);letter-spacing:.06em}
@@ -149,6 +149,7 @@
     <div><p class="icg-kick">المصوّرون المختارون</p><h2 class="icg-title">الأعمال <em>المختارة</em></h2><p class="icg-intro">خمسة عشر مصوّراً اختيروا من الدعوة المفتوحة لعددنا الأول. افتحوا أي صورة لتتعرّفوا على صاحبها.</p><span class="hw">بتقييم براء صالح</span></div>
     <div class="icg-views" role="group"><button type="button" data-v="car">شريط الصور</button><button type="button" data-v="grid">كل الأعمال</button></div>
   </div>
+<!--IC-JOURNAL-->
   <div class="icg-car"><div class="icg-track"></div>
     <div class="icg-foot"><div class="icg-bar"><span></span></div><button class="icg-ar" type="button" data-c="prev" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><button class="icg-ar" type="button" data-c="next" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
   <div class="icg-grid" hidden></div>
@@ -367,7 +368,7 @@
     {
       "name": "دانيال غازي",
       "gender": "m",
-      "location": "برشلونة",
+      "location": "برشلونة، إسبانيا",
       "title": "عينين شهيد",
       "place": "شارع محمد محمود، القاهرة، شباط ٢٠٢٦",
       "blurb": "مصوّر وصانع أفلام طموح، أدرس الأدب الإنجليزي في جامعة إدنبرة. أعيش في لندن، لكنني وُلدت لأبوين سوري وعراقي، ويأتي إلهامي من التناقضات التي تحملها النشأة في الشتات. يهتم أسلوبي البصري بالتفاصيل، ويقدّر المساحات الفارغة، وينشغل بسلوك الضوء الطبيعي.",
@@ -386,7 +387,7 @@
     {
       "name": "أشرف أحمد",
       "gender": "m",
-      "location": "جرمانا، دمشق",
+      "location": "جرمانا، دمشق، سوريا",
       "blurb": "أميل لتصوير الفيديو بحكم اهتمامي السينمائي، وانشغالي بفكرة الصورة المتحركة وقدرتها على نحت الزمن، بالإضافة لعملي المهني كمعد ومصور لوثائقيات صحفية مستقلة، وأما علاقتي مع التصوير الفوتوغرافي فهي علاقة سينمائي مع الشكل الأول الذي وُلدت منه الصورة السينمائية، إضافةً لكونها علاقة رومنسية ترتبط بذاكرتي مع ألبومات صور العائلة والطفولة. تصويري باستخدام الموبايل أغلب الأوقات، كان وما يزال أداةً لالتقاط ما أشعر وأفكر به، ووسيلةً لتطوير لغتي الصورية وهويتي الفنية، وفي الآونة الأخيرة ومع وجود كاميرا متاحة أستعيرها من الأصدقاء، باتت هذه العلاقة أقوى، وصارت دافعاً يُخرجني من المنزل بقصد إحياء علاقتي مع المدينة، بإعادة التواصل مع شوارعها وشخوصها، بلغة الصورة وحساسيتها، متجاوزًا ما بيني وبينهم من حواجز دامت لفترة طويلة.",
       "desc": "يستوقفني حلمٌ أو ذاكرة أو قصيدة، فألتقط صورةً وأمضي.",
       "alt": "ظلّ سائق ضبابي أمام سماء مسائية، من داخل سيارة مسرعة",
@@ -404,8 +405,10 @@
     {
       "name": "حسن الحمود",
       "gender": "m",
+      "location": "حماة، سوريا",
       "title": "حنان",
       "place": "قلعة المضيق، ريف حماة",
+      "blurb": "حسن الحمود مصوّر وثائقي وراوٍ بصري سوري من ريف حماة، يعمل في التصوير الفوتوغرافي والسينمائي منذ عام ٢٠٢٠. تركّز أعماله على حكايات الناس في المجتمعات الريفية، مع اهتمام خاص بالعلاقة بين الإنسان والأرض والهوية والذاكرة. انطلق من التصوير الفوتوغرافي ليوسّع ممارسته نحو صناعة الأفلام الوثائقية، مستكشفاً الحياة اليومية والتحوّلات الاجتماعية والإنسانية التي تعيشها المجتمعات المحلية. عمل مديراً للتصوير ومخرجاً في أفلام قصيرة ومشاريع بصرية وإنتاجات موسيقية، وعُرضت أعماله الفوتوغرافية دولياً.",
       "desc": "مجموعة من الأطفال برفقة والدتهم وحيوانهم الأليف تحت المطر.",
       "alt": "صبي مبتسم يحمل قطة صغيرة ويلتفت إلى الخلف في زقاق مبلّل، وخلفه أطفال وامرأة",
       "photo": "/assets/journal/edition-01/selected/09-photo.jpg",
@@ -417,7 +420,7 @@
       "gender": "m",
       "location": "ألمانيا",
       "title": "الإنسان",
-      "place": "دمشق",
+      "place": "دمشق، سوريا",
       "blurb": "مصور سوري من مدينة الرقة، تتمحور تجربته الفوتوغرافية حول الإنسان والمكان والزمن، وما يرتبط بها من ذاكرة وهوية وانتماء. وُلد ونشأ على ضفاف نهر الفرات، ويقيم حالياً في ألمانيا، حيث يدرس العمارة الداخلية. بدأت علاقته بالتصوير الفوتوغرافي مع بدايات الثورة السورية، وتبلورت هويته البصرية لاحقاً خلال تجربة اللجوء، حين وجد في تصوير الشارع مساحة لاكتشاف الحكايات وسردها من خلال الصورة. يجد في التصوير الفيلمي وسيلة للتأني في مراقبة المشهد، ويسعى إلى بناء أرشيف بصري شخصي يحفظ شيئاً من الحياة كما رآها وعاشها.",
       "desc": "لحظة عفوية في أحد مقاهي دمشق، بعيدًا عن حركة الشارع، يظهر فيها الإنسان بتفاصيله البسيطة، بوصفه العنصر الذي يمنح المكان حياته ومعناه.",
       "alt": "رجل مسنّ يضحك ويغطي إحدى عينيه وهو يدخّن النرجيلة في أحد مقاهي دمشق",
@@ -435,9 +438,9 @@
     {
       "name": "دعاء يوسف",
       "gender": "f",
-      "location": "دمشق",
+      "location": "دمشق، سوريا",
       "title": "قرب المنزل",
-      "place": "دمشق",
+      "place": "دمشق، سوريا",
       "blurb": "مهندسة معمارية ومصوّرة فوتوغرافية. يجمع اهتمامها بين العمارة والتصوير، مع تركيز على توثيق تفاصيل المدن والأماكن والمشاهد اليومية، إلى جانب استكشاف العلاقة بين الضوء والمكان وتأثيرها على الصورة.",
       "desc": "قد يبدو الشارع القريب من المنزل مكاناً عادياً نمرّ به دون انتباه، لكن الضباب يعيد صياغته بالكامل ليبدو كمشهدٍ معلّق خارج الزمن. وسط هذا الصمت المشبع بالضوء الذهبي، تصبح حركة سيارة الأجرة بأضوائها الخافتة الخيط الوحيد الذي يربط المكان بإيقاع الحياة اليومية.",
       "alt": "سيارة أجرة بأضوائها المشتعلة تعبر غباراً ذهبياً قرب سيارات متوقفة وعمود إنارة شمسي",
@@ -455,9 +458,9 @@
     {
       "name": "محمد رضوان توبان",
       "gender": "m",
-      "location": "دمشق",
+      "location": "دمشق، سوريا",
       "title": "عمالة",
-      "place": "دمشق",
+      "place": "دمشق، سوريا",
       "blurb": "خريج كلية الفنون الجميلة بدمشق، قسم التصوير الزيتي، عمري 24، بدأت بالتصوير الرقمي منذ خمس سنوات، أصور الطبيعة في دمشق وتفاصيل الأبنية والشوارع وتفاعلات الناس بين بعضهم.",
       "desc": "طفل يحمل صينية كنافة كبيرة فوق رأسه في يوم صيفي حار.",
       "alt": "ظلّ صبي يحمل صواني معدنية كبيرة فوق رأسه، في الظل قرب سيارات متوقفة",
@@ -475,7 +478,7 @@
     {
       "name": "محمد نور النّرابيجي",
       "gender": "m",
-      "location": "دمشق / حمص",
+      "location": "دمشق، سوريا / حمص، سوريا",
       "title": "آخر نافذة بقيت مفتوحة",
       "blurb": "مخرج سينمائي وصانع قصص بصرية إنسانية سوري، يدرس الإخراج السينمائي في الجامعة العربية الدولية. تنطلق ممارسته الفنية من اهتمامه بالتجارب الإنسانية وتفاصيل الحياة اليومية، وتستكشف أعماله موضوعات الذاكرة والهوية والحب والفقد وتأثير الحرب على التجربة الإنسانية. يعمل في صناعة القصص البصرية الإنسانية مع Yura – Untold Sham. في عام 2025 حصل على منحة Haven/ASF، كما عُرضت أعماله الفوتوغرافية ضمن معرض «خيال: عن مساحة لا يمكن مصادرتها» في Galerie Nord في برلين عام 2026.",
       "desc": "ربما تعيش جدة وحفيدتها الحكاية نفسها، بفارق عقود من الزمن، لكنهما تلتقيان للحظة عابرة في الإطار الزمني ذاته. أجد شيئاً جميلاً في احتمال أن تقف هذه الطفلة يوماً في المكان الذي تقف فيه جدتها اليوم، حاملةً ذكريات لم تصنعها بعد. جيلان، وحياتان مختلفتان، تجمعهما لحظة عادية عند نافذة.",
@@ -508,7 +511,7 @@
       "gender": "f",
       "location": "دمشق، سوريا",
       "title": "وقت ضائع",
-      "place": "دمشق",
+      "place": "دمشق، سوريا",
       "blurb": "خلال صيف 2019 دخلت عالم التصوير الذي ترافق مع قراري بالتخلي عن ماجستير الجيولوجيا حينها والتوجه إلى دبلوم العلوم السينمائية تحت إشراف المؤسسة العامة للسينما، بدأت تدريجيا بالعمل في مجال التصوير والمونتاج، كذلك استطعت نقل تجربة التصوير من الشارع إلى قاع البحر، حيث عملت في السنوات الثلاث التي قضيتها في مصر في مجال الغوص كمصورة فوتوغرافية وفيديو تحت الماء، وأنوي حاليا بدمج تجربتي في التصوير مع مجال الجيولوجيا الذي درسته لخمس سنوات من خلال مشروع سأبدأ العمل عليه قريبا.",
       "desc": "الصورة لرجل يعبر بين «سرافيس» أو «مكاري» تبدو أنها تحيط به من جميع الاتجاهات وكأنها تحاصره. فكرة الصورة تدور حول الوقت الذي نفقده من حياتنا في المواصلات العامة خلال التنقل من مكان لآخر.",
       "alt": "رجل مسنّ يمشي بين سيارات «سرفيس» بيضاء تحيط به في أحد شوارع دمشق، من الأعلى",

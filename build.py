@@ -27,7 +27,7 @@ COMPONENTS = ROOT / "components"
 
 
 def component(name):
-    """A finished block from the design handoff, pasted verbatim.
+    """A finished block from components/, pasted verbatim.
 
     The blocks carry their own scoped CSS, markup and JS, so they are
     inserted after the template placeholders are filled (no escaping).
@@ -37,6 +37,27 @@ def component(name):
         print("warning: %s is missing — the Selected Works page will be incomplete" % path)
         return ""
     return path.read_text(encoding="utf-8")
+
+
+def selected_page(carousel_name, journal_name):
+    """Carousel + flip-book journal, ordered heading → journal → carousel.
+
+    The carousel script builds the track inside `#icg`, so the journal
+    markup stays nested in that section; the journal's own CSS and script
+    move to the end of the page so `window.ICDiaries` (defined by the
+    carousel) already exists when the journal boots.
+    """
+    carousel = component(carousel_name)
+    journal = component(journal_name)
+    if not carousel or not journal:
+        return carousel + journal
+    journal_css, journal_rest = journal.split('<section class="icb"', 1)
+    journal_markup, journal_js = journal_rest.split('</section>', 1)
+    head, rest = carousel.split('<!--IC-JOURNAL-->', 1)
+    body, tail = rest.split('</section>', 1)
+    return (journal_css + head
+            + '<section class="icb"' + journal_markup + '</section>'
+            + body + '</section>' + tail + journal_js)
 
 NAV_LINKS = ["about.html", "workshops.html", "journal.html", "membership.html", "contact.html"]
 
@@ -220,29 +241,30 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
 
   <section class="ed-section" id="curator">
     <p class="ed-label"><span class="ed-label-num">{CURATOR_NUM}</span>{CURATOR_SECTION_LABEL}</p>
-    <div class="ed-curator-card">
-      <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
-      <div class="ed-curator-text">
-        <h2 class="ed-curator-name">{CURATOR_NAME}</h2>
-        <p class="ed-curator-role">{CURATOR_ROLE}</p>
-        <p class="ed-curator-bio">{CURATOR_BIO}</p>
-        <div class="ed-gallery">
-          <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
-          <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
-          <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
-          <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
+    <div class="ed-curator-row">
+      <div class="ed-curator-card">
+        <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
+        <div class="ed-curator-text">
+          <h2 class="ed-curator-name">{CURATOR_NAME}</h2>
+          <p class="ed-curator-role">{CURATOR_ROLE}</p>
+          <p class="ed-curator-bio">{CURATOR_BIO}</p>
+          <div class="ed-gallery">
+            <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
+            <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
+            <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
+            <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
+          </div>
+          <p class="ed-caption">{GALLERY_CAPTION}</p>
+          <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
         </div>
-        <p class="ed-caption">{GALLERY_CAPTION}</p>
-        <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
       </div>
+      <aside class="ed-selected" id="selected">
+        <h2 class="ed-selected-title">{SELECTED_TITLE}</h2>
+        <p class="ed-selected-sub">{SELECTED_SUB}</p>
+        <p class="ed-selected-body">{SELECTED_BODY}</p>
+        <a class="ed-selected-btn" href="selected-works.html" data-href-ar="selected-works-ar.html">{SELECTED_LINK}<span class="btn-arrow" aria-hidden="true">→</span></a>
+      </aside>
     </div>
-  </section>
-
-  <section class="ed-selected" id="selected">
-    <h2 class="ed-selected-title">{SELECTED_TITLE}</h2>
-    <p class="ed-selected-sub">{SELECTED_SUB}</p>
-    <p class="ed-selected-body">{SELECTED_BODY}</p>
-    <a class="ed-selected-btn" href="selected-works.html" data-href-ar="selected-works-ar.html">{SELECTED_LINK}<span class="btn-arrow" aria-hidden="true">→</span></a>
   </section>
 {POPUP}'''
 
@@ -823,10 +845,10 @@ def main():
         return (sw_en[idx] if idx < len(sw_en) else "",
                 sw_ar[idx] if idx < len(sw_ar) else "")
 
-    components_en = (component("selected-carousel-en.html")
-                     + component("diaries-journal-en.html"))
-    components_ar = (component("selected-carousel-ar.html")
-                     + component("diaries-journal-ar.html"))
+    components_en = selected_page("selected-carousel-en.html",
+                                  "diaries-journal-en.html")
+    components_ar = selected_page("selected-carousel-ar.html",
+                                  "diaries-journal-ar.html")
 
     pages = {
         "index.html": (
