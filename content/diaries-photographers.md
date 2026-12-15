@@ -112,7 +112,7 @@ blurb: A graduate of the Faculty of Fine Arts in Damascus, Department of Oil Pai
 desc: A child carries a large tray of knafeh on his head on a hot summer's day.
 alt: The silhouette of a boy carrying a stack of large metal trays on his head, in deep shade beside parked vehicles
 
-### Mohammad Nour Al-Narabiji
+### Mohammad Nour Alnarabiji
 location: Damascus / Homs, Syria
 title: The Last Window to Remain Open
 blurb: A Syrian filmmaker and human visual storyteller, studying Film Directing at the Arab International University. His practice is driven by an interest in human experiences and the details of everyday life, exploring memory, identity, love, loss and the impact of war. He works with Yura – Untold Sham on personal stories that document people's lives. In 2025 he received a Haven/ASF grant, and his photographs were shown in Khayal: On a Space That Cannot Be Confiscated at Galerie Nord, Berlin, in 2026.
