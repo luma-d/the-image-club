@@ -495,11 +495,13 @@
     <div class="icx-foot"><button class="icg-ar" type="button" data-m="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5 8 12l7 7"/></svg></button><span class="icx-next"></span><button class="icg-ar" type="button" data-m="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
 </dialog>
-<!-- ✏️ EDIT HERE — the one list both the carousel and the journal read from.
-     "curator" = Baraa's pages in the journal · "photographers" = the fifteen, in order.
-     Per photographer: "note" = Baraa's handwritten note (delete to hide), "quote" and "medium" are optional,
-     "gender" = "f" or "m" (sets the Arabic wording, e.g. تابعوها / تابعوه).
-     The journal's handwritten notes are under "labels" → "notes". -->
+<!-- ✏️ STRUCTURE ONLY — every word on this page (the fifteen bios, the curator,
+     the journal cover, contents, handwritten notes and buttons) is edited in
+     content/diaries-photographers.md, content/diaries-curator.md and
+     content/diaries-labels.md. build.py copies that text over the copy below.
+     What stays here: photo / portrait paths, social links, "gender" ("f" or "m",
+     which sets the Arabic wording تابعوها / تابعوه), "focus", "anchor".
+     The text below is only a fallback for when a content file is missing. -->
 <script type="application/json" id="ic-diaries-data">
 {
   "anchor": "selected",
@@ -585,7 +587,10 @@
       "close": "Close",
       "prev": "Previous",
       "nextB": "Next"
-    }
+    },
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "tapHint": "click a page"
   },
   "photographers": [
     {
@@ -886,8 +891,14 @@ window.ICDiaries.ready(function(){
   var root=document.getElementById('icg'); if(!root) return;
   var H=window.ICDiaries, D=H.data(), T=D.labels, G=T.gallery, P=D.photographers, rtl=root.dir==='rtl';
   var esc=H.esc; function two(i){return H.digits(String(i).padStart(2,'0'),rtl);}
+  /* The heading and the two view buttons come from the labels (content/diaries-labels.md). */
+  var hk=root.querySelector('.icg-kick'), ht=root.querySelector('.icg-title'), hi=root.querySelector('.icg-intro'), hh=root.querySelector('.icg-head .hw');
+  if(hk&&G.kick) hk.textContent=G.kick; if(ht&&G.title) ht.innerHTML=G.title; if(hi&&G.intro) hi.textContent=G.intro;
+  if(hh){ hh.textContent=G.hand||''; hh.hidden=!G.hand; }
+  root.querySelectorAll('.icg-views button').forEach(function(b){ var v=G[b.dataset.v]; if(v) b.textContent=v; });
   var track=root.querySelector('.icg-track'), grid=root.querySelector('.icg-grid'), car=root.querySelector('.icg-car');
   var modal=document.getElementById('icx'), cur=0, img=0;
+  var xb=modal.querySelector('.icx-bar > span'); if(xb) xb.textContent=T.mast+' · '+T.edition;
   function shots(p){return [{src:p.photo,title:p.title,alt:p.alt}].concat(p.more||[]);}
   track.innerHTML=P.map(function(p,i){return '<button type="button" class="icg-card" data-i="'+i+'"><div class="im"><img loading="lazy"'+(p.focus?' style="object-position:'+esc(p.focus)+'"':'')+' src="'+esc(p.photo)+'" alt="'+esc(p.alt)+'"></div>'+
     '<div class="meta"><div><p class="nm">'+esc(p.name)+'</p><p class="tt">'+esc(p.title)+'</p></div></div>'+
@@ -959,6 +970,10 @@ window.ICDiaries.ready(function(){
   var T=D.labels, P=D.photographers, C=D.curator, HN=T.notes||{}, rtl=root.dir==='rtl', S=rtl?-1:1;
   var stage=root.querySelector('.icb-stage'), book=root.querySelector('.icb-book');
   var prevB=root.querySelector('[data-go=prev]'), nextB=root.querySelector('[data-go=next]'), status=root.querySelector('.icb-status');
+  /* Button words and the hint come from the labels (content/diaries-labels.md). */
+  var pLbl=prevB.querySelector('span'), nLbl=nextB.querySelector('span'), hintEl=root.querySelector('.icb-hint');
+  if(pLbl&&T.prevPage) pLbl.textContent=T.prevPage; if(nLbl&&T.nextPage) nLbl.textContent=T.nextPage;
+  if(hintEl&&T.tapHint) hintEl.textContent=T.tapHint;
   var esc=H.esc, sc=H.scrib; function ar(s){return H.digits(s,rtl);} function two(i){return ar(String(i).padStart(2,'0'));}
   function run(l,r){return '<div class="run"><span>'+l+'</span><span>'+r+'</span></div>';}
   function verso(n,t){return '<div class="folio"><span>'+ar(n)+'</span><span>'+(t||'')+'</span></div>';}

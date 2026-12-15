@@ -38,6 +38,10 @@ links to `index.html`.
 | `content/contact.md` | body paragraphs (the section title comes from `nav.md`; the location line, email and Instagram handle are fixed in `build.py`) |
 | `content/footer.md` | footer lines, one per line; joined with `<br>` in the output |
 | `content/nav.md` | nav link labels, one per line, in order: About, Workshops, Community Journal, Membership, Contact |
+| `content/edition-01.md` | every word of the Edition 01 page and the shared Baraa Salih pop-up |
+| `content/diaries-photographers.md` | the fifteen photographers' bios: one `### Name` line per person, then `location:`, `title:`, `place:`, `blurb:`, `desc:`, `alt:` lines (optional: `quote:`, `medium:`, `note:`) |
+| `content/diaries-curator.md` | the guest curator: `### name`, `### bio` (one paragraph per blank-line block), `### photographs` (one description per blank-line block) |
+| `content/diaries-labels.md` | every other word of the Selected Works pages and the journal: cover, contents, notes, gallery heading and buttons, one `name: text` line each |
 
 ## Markdown format
 
@@ -92,6 +96,10 @@ Rules to keep in the files:
 - In `workshops.md`, each workshop is a `### Title` line; the description
   under it is optional — delete it freely.
 - In `about.md`, a line starting with `> ` is the italic closing line.
+- In `diaries-photographers.md`, each person starts with `### Name` and the
+  text under it is written as `field: text`; leave a field out to hide it.
+- In `diaries-labels.md`, change only the text after the colon — the names on
+  the left stay as they are.
 - Don't rename or delete the files.
 
 Everything else is free-form: change any text, add or remove paragraphs,

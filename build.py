@@ -14,6 +14,7 @@ Idempotent: every run rebuilds docs/ from scratch.
 """
 
 import html
+import json
 import re
 import shutil
 import sys
@@ -39,7 +40,218 @@ def component(name):
     return path.read_text(encoding="utf-8")
 
 
-def selected_page(carousel_name, journal_name):
+# Fields of one photographer in content/diaries-photographers.md: every one
+# is optional except the `### Name` heading, and a missing line means the
+# field is left out of the page (the JSON's own copy is never re-used).
+PHOTO_FIELDS = ("location", "title", "place", "blurb", "desc", "alt", "quote", "medium", "note")
+
+# Same fields in the order they are written back into the JSON: the text
+# comes from the markdown files, everything else stays as the component has it.
+PHOTO_ORDER = ("name", "gender", "location", "title", "place", "blurb", "desc", "alt",
+               "quote", "medium", "note", "photo", "portrait", "socials", "focus", "more")
+
+# Journal words that are not in the JSON yet (they are fixed in the markup today).
+NEW_LABEL_KEYS = ("prevPage", "nextPage", "tapHint")
+
+DIARIES_JSON = re.compile(
+    r'(<script type="application/json" id="ic-diaries-data">\s*\n)(.*?)(\n</script>)',
+    re.DOTALL)
+
+FIELD_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9]*)\s*:\s*(.*)$")
+LABEL_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)?)\s*:\s*(.*)$")
+
+
+def people_lines(lines, filename):
+    """`### Name` blocks, each followed by `field: text` lines.
+
+    Lenient like the other parsers: text under no heading is ignored, an
+    unknown field name is reported and skipped, and a line that is not a
+    `field: text` pair continues the field above it (so long bios wrap).
+    """
+    blocks, cur, key = [], None, None
+    for raw in lines:
+        s = raw.strip()
+        if s == "###" or s.startswith("### "):
+            cur = {"name": s[3:].strip(), "fields": {}}
+            blocks.append(cur)
+            key = None
+            continue
+        if not s:
+            continue
+        if cur is None:
+            print("warning: content/%s has text before the first ### name — ignored" % filename)
+            continue
+        m = FIELD_LINE.match(s)
+        if m:
+            name = m.group(1).lower()
+            if name in PHOTO_FIELDS:
+                key = name
+                cur["fields"][key] = m.group(2).strip()
+            else:
+                print("warning: content/%s has an unknown field %r — line ignored (use: %s)"
+                      % (filename, m.group(1), ", ".join(PHOTO_FIELDS)))
+                key = None
+            continue
+        if key:
+            cur["fields"][key] = (cur["fields"][key] + " " + s).strip()
+    return blocks
+
+
+def curator_lines(lines, filename):
+    """`### name`, `### bio` (one paragraph per blank-line block) and
+    `### photographs` (one alt text per blank-line block) for the curator."""
+    out = {"name": [], "bio": [], "photographs": []}
+    cur, buf = None, []
+
+    def flush():
+        if cur and buf:
+            out[cur].append(" ".join(buf))
+            buf.clear()
+
+    for raw in lines:
+        s = raw.strip()
+        if s == "###" or s.startswith("### "):
+            flush()
+            heading = s[3:].strip().lower()
+            if heading in out:
+                cur = heading
+            else:
+                print("warning: content/%s has an unknown section %r — ignored "
+                      "(use: name, bio, photographs)" % (filename, s[3:].strip()))
+                cur = None
+            continue
+        if not s:
+            flush()
+            continue
+        if cur:
+            buf.append(s)
+    flush()
+    return out
+
+
+def label_lines(lines, known, filename):
+    """Flat `key: text` lines; nested keys are written `notes.back: …`."""
+    out, key = {}, None
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            continue
+        m = LABEL_LINE.match(s)
+        if m:
+            if m.group(1) in known:
+                key = m.group(1)
+                out[key] = m.group(2).strip()
+            else:
+                print("warning: content/%s has an unknown label %r — line ignored"
+                      % (filename, m.group(1)))
+                key = None
+            continue
+        if key:
+            out[key] = (out[key] + " " + s).strip()
+    return out
+
+
+def diaries_component(name, lang):
+    """A carousel component whose #ic-diaries-data text comes from content/.
+
+    The three diaries files hold every word the Selected Works page and the
+    journal show — the fifteen bios, the curator and the journal's own words
+    (cover, contents, handwritten notes, gallery heading and buttons). The
+    JSON inside the component keeps the structure (photos, links, gender,
+    image focus) and is the fallback if a content file disappears.
+    """
+    src = component(name)
+    m = DIARIES_JSON.search(src)
+    if not m:
+        return src
+    try:
+        data = json.loads(m.group(2))
+    except ValueError as exc:
+        print("warning: components/%s has invalid JSON (%s) — publishing it unchanged"
+              % (name, exc))
+        return src
+    i = 0 if lang == "en" else 1
+
+    # The fifteen photographers, paired with the page by order.
+    people = data.get("photographers", [])
+    blocks = people_lines(parse_md(CONTENT / "diaries-photographers.md")[i],
+                          "diaries-photographers.md")
+    if not blocks:
+        print("warning: content/diaries-photographers.md (%s) has no ### name blocks — "
+              "the bios are not updated" % lang)
+    elif len(blocks) != len(people):
+        print("warning: content/diaries-photographers.md (%s) has %d names but the page "
+              "has %d photographers — pairing what matches"
+              % (lang, len(blocks), len(people)))
+    for person, block in zip(people, blocks):
+        merged = {}
+        for key in PHOTO_ORDER:
+            if key == "name":
+                merged[key] = block["name"] or person.get("name", "")
+            elif key in PHOTO_FIELDS:
+                if block["fields"].get(key):
+                    merged[key] = block["fields"][key]
+            elif key in person:
+                merged[key] = person[key]
+        for key, value in person.items():  # anything structural we don't know about
+            if key not in merged and key not in PHOTO_FIELDS and key != "name":
+                merged[key] = value
+        person.clear()
+        person.update(merged)
+
+    # Baraa Salih's pages in the journal.
+    sections = curator_lines(parse_md(CONTENT / "diaries-curator.md")[i],
+                             "diaries-curator.md")
+    curator = data.get("curator") or {}
+    if curator:
+        name_text = " ".join(sections["name"]).strip()
+        if name_text:
+            curator["name"] = name_text
+        if sections["bio"]:
+            curator["bio"] = sections["bio"]
+        else:
+            print("warning: content/diaries-curator.md (%s) has no text under ### bio — "
+                  "keeping the existing bio" % lang)
+        alts = sections["photographs"]
+        works = curator.get("works", [])
+        if alts:
+            if len(alts) != len(works):
+                print("warning: content/diaries-curator.md (%s) has %d photographs but the "
+                      "page has %d — pairing what matches" % (lang, len(alts), len(works)))
+            for work, alt in zip(works, alts):
+                work["alt"] = alt
+        data["curator"] = curator
+
+    # Cover, contents, notes and gallery words: `key: text` lines.
+    labels = data.get("labels") or {}
+    known = set(NEW_LABEL_KEYS)
+    for key, value in labels.items():
+        if isinstance(value, dict):
+            known.update(key + "." + inner for inner in value)
+        else:
+            known.add(key)
+    values = label_lines(parse_md(CONTENT / "diaries-labels.md")[i],
+                         known, "diaries-labels.md")
+    if not values:
+        print("warning: content/diaries-labels.md (%s) has no `key: text` lines — "
+              "the journal keeps the words it already has" % lang)
+    for key, value in values.items():
+        parts = key.split(".")
+        target = labels
+        for part in parts[:-1]:
+            if not isinstance(target.get(part), dict):
+                target[part] = {}
+            target = target[part]
+        text = html.escape(value, quote=False)
+        if key == "gallery.title":  # *a word* in asterisks = the red italic words
+            text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
+        target[parts[-1]] = text
+
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return src[:m.start(2)] + body + src[m.end(2):]
+
+
+def selected_page(carousel_name, journal_name, lang):
     """Carousel + flip-book journal, ordered heading → journal → carousel.
 
     The carousel script builds the track inside `#icg`, so the journal
@@ -47,7 +259,7 @@ def selected_page(carousel_name, journal_name):
     move to the end of the page so `window.ICDiaries` (defined by the
     carousel) already exists when the journal boots.
     """
-    carousel = component(carousel_name)
+    carousel = diaries_component(carousel_name, lang)
     journal = component(journal_name)
     if not carousel or not journal:
         return carousel + journal
@@ -629,6 +841,9 @@ def main():
     ed_en = edition_split(edition_en_lines)
     ed_ar = edition_split(edition_ar_lines)
     popup_html = popup_markup(ed_en.get("popup", {}), ed_ar.get("popup", {}))
+    # "Edition 01 · From the Streets", edited in edition-01.md's `### nav`;
+    # the Selected Works pages reuse it in their breadcrumb.
+    ed_breadcrumb = (_para(ed_en.get("nav"), 0), _para(ed_ar.get("nav"), 0))
 
     # Nav: one label per line, fixed page hrefs in order. Blank lines ignored.
     nav = [[l for l in block if l.strip()] for block in nav]
@@ -846,9 +1061,9 @@ def main():
                 sw_ar[idx] if idx < len(sw_ar) else "")
 
     components_en = selected_page("selected-carousel-en.html",
-                                  "diaries-journal-en.html")
+                                  "diaries-journal-en.html", "en")
     components_ar = selected_page("selected-carousel-ar.html",
-                                  "diaries-journal-ar.html")
+                                  "diaries-journal-ar.html", "ar")
 
     pages = {
         "index.html": (
@@ -899,8 +1114,7 @@ def main():
             "Selected Works — Diaries Edition 01 — The Image Club",
             SELECTED_MAIN,
             {"BC_HOME": pair("Diaries", "يوميات"),
-             "BC_CURRENT": pair("Edition 01 · From the Streets",
-                                "العدد الأول · من الشارع"),
+             "BC_CURRENT": pair(*ed_breadcrumb),
              "TITLE": pair(*sw(0)),
              "COMPONENTS": components_en,
              "HTML_ATTRS": ('lang="en" dir="ltr" data-lang="en" '
@@ -910,8 +1124,7 @@ def main():
             "الأعمال المختارة — يوميات العدد الأول — نادي الصورة",
             SELECTED_MAIN,
             {"BC_HOME": pair("Diaries", "يوميات"),
-             "BC_CURRENT": pair("Edition 01 · From the Streets",
-                                "العدد الأول · من الشارع"),
+             "BC_CURRENT": pair(*ed_breadcrumb),
              "TITLE": pair(*sw(0)),
              "COMPONENTS": components_ar,
              "HTML_ATTRS": ('lang="ar" dir="rtl" class="lang-ar" data-lang="ar" '

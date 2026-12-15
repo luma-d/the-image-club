@@ -293,6 +293,10 @@ window.ICDiaries.ready(function(){
   var T=D.labels, P=D.photographers, C=D.curator, HN=T.notes||{}, rtl=root.dir==='rtl', S=rtl?-1:1;
   var stage=root.querySelector('.icb-stage'), book=root.querySelector('.icb-book');
   var prevB=root.querySelector('[data-go=prev]'), nextB=root.querySelector('[data-go=next]'), status=root.querySelector('.icb-status');
+  /* Button words and the hint come from the labels (content/diaries-labels.md). */
+  var pLbl=prevB.querySelector('span'), nLbl=nextB.querySelector('span'), hintEl=root.querySelector('.icb-hint');
+  if(pLbl&&T.prevPage) pLbl.textContent=T.prevPage; if(nLbl&&T.nextPage) nLbl.textContent=T.nextPage;
+  if(hintEl&&T.tapHint) hintEl.textContent=T.tapHint;
   var esc=H.esc, sc=H.scrib; function ar(s){return H.digits(s,rtl);} function two(i){return ar(String(i).padStart(2,'0'));}
   function run(l,r){return '<div class="run"><span>'+l+'</span><span>'+r+'</span></div>';}
   function verso(n,t){return '<div class="folio"><span>'+ar(n)+'</span><span>'+(t||'')+'</span></div>';}
