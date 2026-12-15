@@ -576,7 +576,15 @@ html.lang-ar .ed-para { line-height: 2.1; text-align: right; direction: rtl; mar
   color: var(--mid);
   margin: 1.8rem 0 .8rem;
 }
-html.lang-ar .ed-sublabel { letter-spacing: 0; text-transform: none; }
+/* Arabic has no uppercase or letter-spacing, so the label needs real size to read as a heading */
+html.lang-ar .ed-sublabel {
+  letter-spacing: 0; text-transform: none;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  line-height: 1.5;
+  color: #f4f2ed;
+  margin: 2.2rem 0 1rem;
+}
+html.lang-ar .ed-sublabel .ar { font-weight: 700; }
 
 /* About the theme: centred under the hero photograph */
 #about { text-align: center; }
