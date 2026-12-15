@@ -113,7 +113,7 @@ desc: A child carries a large tray of knafeh on his head on a hot summer's day.
 alt: The silhouette of a boy carrying a stack of large metal trays on his head, in deep shade beside parked vehicles
 
 ### Mohammad Nour Al-Narabiji
-location: Damascus, Syria / Homs, Syria
+location: Damascus / Homs, Syria
 title: The Last Window to Remain Open
 blurb: A Syrian filmmaker and human visual storyteller, studying Film Directing at the Arab International University. His practice is driven by an interest in human experiences and the details of everyday life, exploring memory, identity, love, loss and the impact of war. He works with Yura – Untold Sham on personal stories that document people's lives. In 2025 he received a Haven/ASF grant, and his photographs were shown in Khayal: On a Space That Cannot Be Confiscated at Galerie Nord, Berlin, in 2026.
 desc: A grandmother and her granddaughter may be living the same story, decades apart, yet they meet for a fleeting moment in the same frame. I find something beautiful in the possibility that this child might one day stand where her grandmother stands today, carrying memories she has yet to make. Two generations, two different lives, brought together by an ordinary moment at a window.
@@ -228,7 +228,7 @@ desc: طفل يحمل صينية كنافة كبيرة فوق رأسه في يو
 alt: ظلّ صبي يحمل صواني معدنية كبيرة فوق رأسه، في الظل قرب سيارات متوقفة
 
 ### محمد نور النّرابيجي
-location: دمشق، سوريا / حمص، سوريا
+location: دمشق / حمص، سوريا
 title: آخر نافذة بقيت مفتوحة
 blurb: مخرج سينمائي وصانع قصص بصرية إنسانية سوري، يدرس الإخراج السينمائي في الجامعة العربية الدولية. تنطلق ممارسته الفنية من اهتمامه بالتجارب الإنسانية وتفاصيل الحياة اليومية، وتستكشف أعماله موضوعات الذاكرة والهوية والحب والفقد وتأثير الحرب على التجربة الإنسانية. يعمل في صناعة القصص البصرية الإنسانية مع Yura – Untold Sham. في عام 2025 حصل على منحة Haven/ASF، كما عُرضت أعماله الفوتوغرافية ضمن معرض «خيال: عن مساحة لا يمكن مصادرتها» في Galerie Nord في برلين عام 2026.
 desc: ربما تعيش جدة وحفيدتها الحكاية نفسها، بفارق عقود من الزمن، لكنهما تلتقيان للحظة عابرة في الإطار الزمني ذاته. أجد شيئاً جميلاً في احتمال أن تقف هذه الطفلة يوماً في المكان الذي تقف فيه جدتها اليوم، حاملةً ذكريات لم تصنعها بعد. جيلان، وحياتان مختلفتان، تجمعهما لحظة عادية عند نافذة.
