@@ -6,10 +6,8 @@
    blends into the dark page; dynamicHeight lets it grow to fit content. */
 
 .contact-form-section {
-  max-width: 1320px; /* 1100px × 1.2 — the embedding column is 20% wider than the site's standard content column */
+  max-width: 1100px; /* the site's standard content column — keeps the form in step with the rest of the page */
   margin: 0 auto;
-  padding-left: max(1.5rem, calc((100% - 1320px) / 2));
-  padding-right: max(1.5rem, calc((100% - 1320px) / 2));
   color: var(--ink);
 }
 
