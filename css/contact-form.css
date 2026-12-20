@@ -1,0 +1,187 @@
+/* The Image Club · Contributor form (dark theme)
+   Scoped under .contact-form-section so it can't clash with the rest of
+   the site. The English form shows in English mode, the Arabic form in
+   Arabic mode (html.lang-ar), only one visible at a time.
+   Posts to FormSubmit, which emails every submission to hi@theimageclub.org. */
+
+.contact-form-section {
+  --red-text: #e58a7c;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+html.lang-ar .contact-form-section {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+.contact-form-section * { box-sizing: border-box; }
+
+/* Language: exactly one form visible, driven by the site's html.lang-ar toggle */
+.contact-form-lang { display: block; }
+.contact-form-ar { display: none; }
+html.lang-ar .contact-form-en { display: none; }
+html.lang-ar .contact-form-ar { display: block; }
+
+/* Form shell */
+.contact-form-section .ic-form {
+  display: flex; flex-direction: column; gap: 56px;
+  max-width: 820px; margin-left: auto; margin-right: auto;
+  text-align: start;
+}
+.contact-form-section .ic-form fieldset {
+  border: 0; margin: 0; padding: 0; min-width: 0;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.contact-form-section .ic-form legend {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 0; margin-bottom: 22px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600; font-size: 30px; line-height: 1.1;
+}
+html.lang-ar .contact-form-section .ic-form legend { font-family: "Amiri", serif; font-weight: 700; }
+.contact-form-section .ic-form legend span { font-size: 34px; color: var(--red); }
+
+.contact-form-section .ic-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 20px;
+}
+.contact-form-section .ic-field {
+  display: flex; flex-direction: column; gap: 8px;
+  font-size: 14px; font-weight: 500;
+}
+html.lang-ar .contact-form-section .ic-field { font-size: 15px; }
+.contact-form-section .ic-optional { font-weight: 400; color: var(--mid); }
+.contact-form-section .ic-field input,
+.contact-form-section .ic-field textarea {
+  font: inherit; font-weight: 400; color: var(--ink);
+  border: 1px solid var(--hairline); background: rgba(255,255,255,0.04);
+  border-radius: 2px; width: 100%;
+}
+.contact-form-section .ic-field input { height: 48px; padding: 0 14px; }
+.contact-form-section .ic-field input::placeholder { color: var(--mid); }
+.contact-form-section .ic-field textarea { padding: 12px 14px; resize: vertical; min-height: 96px; }
+.contact-form-section .ic-field input:focus,
+.contact-form-section .ic-field textarea:focus {
+  outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--ink);
+}
+.contact-form-section .ic-question { margin: 0; font-size: 14px; font-weight: 500; }
+html.lang-ar .contact-form-section .ic-question { font-size: 15px; }
+.contact-form-section .ic-follow {
+  padding-inline-start: 18px; border-inline-start: 2px solid var(--red);
+}
+
+/* Chips (checkboxes) and choice buttons (radios) */
+.contact-form-section .ic-chips {
+  display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px;
+}
+html.lang-ar .contact-form-section .ic-chips { font-size: 15px; }
+.contact-form-section .ic-chip,
+.contact-form-section .ic-choice { position: relative; cursor: pointer; }
+.contact-form-section .ic-chip input,
+.contact-form-section .ic-choice input {
+  position: absolute; opacity: 0; width: 1px; height: 1px;
+}
+.contact-form-section .ic-chip span {
+  display: flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--hairline); background: rgba(255,255,255,0.04);
+  border-radius: 999px; transition: background .15s, border-color .15s, color .15s;
+}
+.contact-form-section .ic-chip input:checked + span {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.contact-form-section .ic-chip input:checked + span::before {
+  content: "✓"; margin-inline-end: 8px; color: var(--red);
+}
+.contact-form-section .ic-choices {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px; font-size: 14px;
+}
+html.lang-ar .contact-form-section .ic-choices { font-size: 15px; }
+.contact-form-section .ic-choice span {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 48px; padding: 4px 8px;
+  border: 1px solid var(--hairline); background: rgba(255,255,255,0.04);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.contact-form-section .ic-choice input:checked + span {
+  background: var(--ink); border-color: var(--ink); color: var(--paper);
+}
+.contact-form-section .ic-chip input:focus-visible + span,
+.contact-form-section .ic-choice input:focus-visible + span {
+  outline: 2px solid var(--red); outline-offset: 2px;
+}
+.contact-form-section .ic-chip:hover span,
+.contact-form-section .ic-choice:hover span { border-color: var(--mid); }
+
+/* Upload */
+.contact-form-section .ic-upload {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 32px;
+  border: 1.5px dashed var(--hairline); background: rgba(255,255,255,0.03);
+  text-align: center; font-size: 14px; cursor: pointer;
+}
+.contact-form-section .ic-upload:hover { border-color: var(--mid); }
+.contact-form-section .ic-upload strong { font-weight: 500; }
+.contact-form-section .ic-upload small { color: var(--mid); font-size: 13px; }
+.contact-form-section .ic-upload input { font: inherit; font-size: 13px; max-width: 100%; color: var(--ink); }
+
+/* Privacy + submit */
+.contact-form-section .ic-privacy {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 28px; border: 1px solid var(--hairline);
+  background: rgba(255,255,255,0.04);
+}
+.contact-form-section .ic-privacy p { margin: 0; font-size: 14px; color: var(--mid); }
+html.lang-ar .contact-form-section .ic-privacy p { font-size: 15px; }
+.contact-form-section .ic-kicker {
+  margin: 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+  font-weight: 600; color: var(--red-text);
+}
+html.lang-ar .contact-form-section .ic-kicker { letter-spacing: 0; font-size: 15px; }
+.contact-form-section .ic-consent {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 14px; font-weight: 500; cursor: pointer;
+}
+html.lang-ar .contact-form-section .ic-consent { font-size: 15px; }
+.contact-form-section .ic-consent input {
+  width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--red); flex: none;
+}
+.contact-form-section .ic-submit-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 20px;
+}
+.contact-form-section .ic-submit {
+  height: 56px; padding: 0 36px; border: 0;
+  background: var(--ink); color: var(--paper);
+  font: 500 16px Inter, system-ui, sans-serif; letter-spacing: .02em; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+html.lang-ar .contact-form-section .ic-submit {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; font-size: 17px; letter-spacing: 0;
+}
+.contact-form-section .ic-submit:hover { background: var(--red); color: var(--ink); }
+.contact-form-section .ic-submit-note { font-size: 14px; color: var(--mid); }
+
+/* Thank-you message, shown after a successful send (contact.html#thanks) */
+.contact-form-section .ic-thanks {
+  display: none; margin-bottom: 40px; padding: 20px 24px;
+  border: 1px solid var(--hairline); background: rgba(255,255,255,0.04);
+  font-size: 16px;
+}
+.contact-form-section .ic-thanks.is-visible { display: block; }
+.contact-form-section .ic-thanks b { color: var(--red-text); font-weight: 600; }
+
+/* Honeypot: hidden from people, catches spam bots */
+.contact-form-section .ic-hp {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
+
+@media (max-width: 560px) {
+  .contact-form-section .ic-choices { grid-template-columns: 1fr; }
+}

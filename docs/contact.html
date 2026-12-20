@@ -9,8 +9,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/contact-form.css" />
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ar" lang="ar" dir="rtl">تخطَّ إلى المحتوى</span></a>
@@ -54,6 +55,232 @@
     <p class="prose"><strong><span class="en">Damascus, Syria</span><span class="ar" lang="ar" dir="rtl">دمشق، سوريا</span></strong></p>
     <p class="prose"><span class="ig-handle">@the.image.club</span> &nbsp;·&nbsp; <a class="mail" href="mailto:hi@theimageclub.org">hi@theimageclub.org</a></p>
   </section>
+
+  <section class="block contact-form-section" data-reveal id="contribute">
+    <div class="contact-form-lang contact-form-en" lang="en" dir="ltr">
+      <div class="ic-thanks" id="ic-thanks" role="status">
+        <b>Thank you.</b> Your form has reached The Image Club. We read every submission and will be in touch when there's a good fit.
+      </div>
+<!-- The Image Club · Contributor form (English)
+     Pasted into contact.html between the section header and the footer.
+     Posts to FormSubmit, which emails every submission to hi@theimageclub.org.
+     Shown in English mode; the matching Arabic form lives in contact-form-ar.html.
+     Field names are the same in both languages so every email is laid out alike. -->
+
+      <form class="ic-form" action="https://formsubmit.co/hi@theimageclub.org" method="POST" enctype="multipart/form-data">
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_subject" value="New contributor form · The Image Club">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://theimageclub.org/contact.html#thanks">
+        <input type="hidden" name="Form language" value="English">
+        <input type="text" name="_honey" class="ic-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset>
+          <legend><span>01</span>About you</legend>
+          <div class="ic-row">
+            <label class="ic-field">Full name *<input type="text" name="Full name" required autocomplete="name"></label>
+            <label class="ic-field">Email address *<input type="email" name="email" required autocomplete="email"></label>
+            <label class="ic-field">Where are you currently based? *<input type="text" name="Based in" required placeholder="City, country"></label>
+            <label class="ic-field">Instagram, website or portfolio <span class="ic-optional">Optional</span><input type="text" name="Instagram / website / portfolio"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span>Your experience and interests</legend>
+          <p class="ic-question">How would you describe your area of expertise or practice? <span class="ic-optional">Select all that apply</span></p>
+          <div class="ic-chips">
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Photography and visual arts" value="Yes"><span>Photography &amp; visual arts</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Writing and storytelling" value="Yes"><span>Writing &amp; storytelling</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Teaching, facilitation and mentorship" value="Yes"><span>Teaching, facilitation &amp; mentorship</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Admin support and partnerships" value="Yes"><span>Admin support &amp; partnerships</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Communications and social media" value="Yes"><span>Communications &amp; social media</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Exhibition and event coordination" value="Yes"><span>Exhibition &amp; event coordination</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Technical support and creative services" value="Yes"><span>Technical support &amp; creative services</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Other" value="Yes"><span>Other</span></label>
+          </div>
+          <label class="ic-field">Tell us a little about your experience, practice or background.<textarea name="Experience and background" rows="4"></textarea></label>
+          <label class="ic-field">What skills, knowledge or activities would you like to share through The Image Club?<textarea name="Skills to share" rows="4"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span>Teaching and facilitation</legend>
+          <p class="ic-question" id="q-teach">Do you have experience teaching, facilitating workshops or mentoring others?</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-teach">
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Yes"><span>Yes</span></label>
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Some experience"><span>Some experience</span></label>
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="No"><span>No</span></label>
+          </div>
+          <label class="ic-field ic-follow">If yes, tell us a little about that experience.<textarea name="Teaching experience details" rows="3"></textarea></label>
+          <p class="ic-question" id="q-kids">Do you have experience working with children, young people, or participants with different learning and accessibility needs?</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-kids">
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Yes"><span>Yes</span></label>
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Some experience"><span>Some experience</span></label>
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="No"><span>No</span></label>
+          </div>
+          <label class="ic-field">Details <span class="ic-optional">Optional</span><textarea name="Children / access needs details" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span>How would you like to contribute?</legend>
+          <p class="ic-question">What kind of contribution are you interested in?</p>
+          <div class="ic-chips">
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Leading a workshop or activity" value="Yes"><span>Leading a workshop or activity</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Teaching or mentoring" value="Yes"><span>Teaching or mentoring</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Collaborating on creative projects" value="Yes"><span>Collaborating on creative projects</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Supporting community and programme activities" value="Yes"><span>Supporting community and programme activities</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Technical or creative services" value="Yes"><span>Providing technical or creative services</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Supplying equipment or materials" value="Yes"><span>Supplying equipment or materials</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Other" value="Yes"><span>Other</span></label>
+          </div>
+          <p class="ic-question" id="q-avail">Are you currently available to contribute to activities in Syria?</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-avail">
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="Yes"><span>Yes</span></label>
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="It depends on the activity"><span>It depends on the activity</span></label>
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="No"><span>No</span></label>
+          </div>
+          <label class="ic-field">Do you have a workshop or activity idea you'd like to share? <span class="ic-optional">Optional</span><textarea name="Workshop or activity idea" rows="3"></textarea></label>
+          <label class="ic-upload">
+            <strong>Upload your CV, portfolio or examples of your work</strong>
+            <small>Optional · PDF or JPG · up to 10 MB in total</small>
+            <input type="file" name="attachment" multiple accept=".pdf,.jpg,.jpeg,.png">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>05</span>Anything else?</legend>
+          <label class="ic-field">Is there anything else you'd like us to know?<textarea name="Anything else" rows="3"></textarea></label>
+        </fieldset>
+
+        <div class="ic-privacy">
+          <p class="ic-kicker">Privacy</p>
+          <p>The information and files you share are used only by The Image Club, to learn about skills, experience and interests and to reach the right people as we develop future workshops, activities and opportunities. We won't share your information or files with anyone outside the Club without your consent, and every submission is treated with confidentiality and respect.</p>
+          <label class="ic-consent"><input type="checkbox" name="Consent" value="Agreed" required>By sending this form, I agree to The Image Club using the information I've provided for these purposes.</label>
+        </div>
+
+        <div class="ic-submit-row">
+          <button type="submit" class="ic-submit">Send to The Image Club →</button>
+          <small class="ic-submit-note">We read every submission and reply when there's a good fit.</small>
+        </div>
+      </form>
+    </div>
+    <div class="contact-form-lang contact-form-ar" lang="ar" dir="rtl">
+      <div class="ic-thanks" id="ic-thanks-ar" role="status">
+        <b>شكراً لك.</b> وصل طلبك إلى نادي الصورة. نقرأ كل طلب ونتواصل معك عند وجود فرصة مناسبة.
+      </div>
+<!-- The Image Club · Contributor form (Arabic)
+     Pasted into contact.html between the section header and the footer.
+     Posts to FormSubmit, which emails every submission to hi@theimageclub.org.
+     Shown in Arabic mode; the matching English form lives in contact-form-en.html.
+     Field names are the same in both languages so every email is laid out alike. -->
+
+      <form class="ic-form" action="https://formsubmit.co/hi@theimageclub.org" method="POST" enctype="multipart/form-data">
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_subject" value="New contributor form · The Image Club">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://theimageclub.org/contact.html#thanks">
+        <input type="hidden" name="Form language" value="Arabic">
+        <input type="text" name="_honey" class="ic-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset>
+          <legend><span>٠١</span>معلومات شخصية</legend>
+          <div class="ic-row">
+            <label class="ic-field">الاسم الكامل *<input type="text" name="Full name" required autocomplete="name"></label>
+            <label class="ic-field">البريد الإلكتروني *<input type="email" dir="ltr" name="email" required autocomplete="email"></label>
+            <label class="ic-field">مكان الإقامة الحالي *<input type="text" name="Based in" required placeholder="المدينة، البلد"></label>
+            <label class="ic-field">رابط حسابك أو موقعك أو معرض أعمالك <span class="ic-optional">اختياري</span><input type="text" dir="ltr" name="Instagram / website / portfolio"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>٠٢</span>خبراتك واهتماماتك</legend>
+          <p class="ic-question">كيف تصف مجال خبرتك أو ممارستك؟ <span class="ic-optional">اختر كل ما ينطبق</span></p>
+          <div class="ic-chips">
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Photography and visual arts" value="Yes"><span>التصوير الفوتوغرافي والفنون البصرية</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Writing and storytelling" value="Yes"><span>الكتابة والسرد القصصي</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Teaching, facilitation and mentorship" value="Yes"><span>التعليم والإرشاد</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Admin support and partnerships" value="Yes"><span>الدعم الإداري وتنسيق الشراكات</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Communications and social media" value="Yes"><span>التواصل ووسائل التواصل الاجتماعي</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Exhibition and event coordination" value="Yes"><span>تنظيم المعارض والفعاليات</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Technical support and creative services" value="Yes"><span>الدعم التقني والخدمات الإبداعية</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Expertise: Other" value="Yes"><span>مجالات أخرى</span></label>
+          </div>
+          <label class="ic-field">أخبرنا قليلاً عن خبرتك وممارستك وخلفيتك.<textarea name="Experience and background" rows="4"></textarea></label>
+          <label class="ic-field">ما المهارات أو المعارف أو الأنشطة التي تودّ مشاركتها من خلال نادي الصورة؟<textarea name="Skills to share" rows="4"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>٠٣</span>التعليم وتيسير الورش</legend>
+          <p class="ic-question" id="q-teach-ar">هل لديك خبرة في التعليم أو تقديم الورش أو الإرشاد؟</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-teach-ar">
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Yes"><span>نعم</span></label>
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Some experience"><span>بعض الخبرة</span></label>
+            <label class="ic-choice"><input type="radio" name="Teaching experience" value="No"><span>لا</span></label>
+          </div>
+          <label class="ic-field ic-follow">إذا كانت إجابتك نعم، أخبرنا قليلاً عن هذه التجربة.<textarea name="Teaching experience details" rows="3"></textarea></label>
+          <p class="ic-question" id="q-kids-ar">هل لديك خبرة في العمل مع الأطفال أو الشباب أو أشخاص لديهم احتياجات تعليمية معينة؟</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-kids-ar">
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Yes"><span>نعم</span></label>
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Some experience"><span>بعض الخبرة</span></label>
+            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="No"><span>لا</span></label>
+          </div>
+          <label class="ic-field">تفاصيل <span class="ic-optional">اختياري</span><textarea name="Children / access needs details" rows="2"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>٠٤</span>كيف تودّ المساهمة؟</legend>
+          <p class="ic-question">ما نوع المساهمة التي تهمك؟</p>
+          <div class="ic-chips">
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Leading a workshop or activity" value="Yes"><span>تقديم ورشة أو نشاط</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Teaching or mentoring" value="Yes"><span>التعليم أو الإرشاد</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Collaborating on creative projects" value="Yes"><span>التعاون في مشاريع إبداعية</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Supporting community and programme activities" value="Yes"><span>دعم الأنشطة والبرامج المجتمعية</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Technical or creative services" value="Yes"><span>تقديم خدمات تقنية أو إبداعية</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Supplying equipment or materials" value="Yes"><span>توفير المعدات أو المواد</span></label>
+            <label class="ic-chip"><input type="checkbox" name="Contribution: Other" value="Yes"><span>خيار آخر</span></label>
+          </div>
+          <p class="ic-question" id="q-avail-ar">هل أنت متاح حالياً للمساهمة في أنشطة داخل سوريا؟</p>
+          <div class="ic-choices" role="radiogroup" aria-labelledby="q-avail-ar">
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="Yes"><span>نعم</span></label>
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="It depends on the activity"><span>بحسب طبيعة النشاط</span></label>
+            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="No"><span>لا</span></label>
+          </div>
+          <label class="ic-field">هل لديك فكرة لورشة أو نشاط تودّ مشاركتها معنا؟ <span class="ic-optional">اختياري</span><textarea name="Workshop or activity idea" rows="3"></textarea></label>
+          <label class="ic-upload">
+            <strong>أرفق سيرتك الذاتية أو معرض أعمالك أو نماذج من أعمالك</strong>
+            <small>اختياري · PDF أو JPG · حتى ١٠ ميغابايت إجمالاً</small>
+            <input type="file" name="attachment" multiple accept=".pdf,.jpg,.jpeg,.png">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>٠٥</span>هل هناك شيء آخر؟</legend>
+          <label class="ic-field">هل هناك أي معلومات أخرى تودّ مشاركتها معنا؟<textarea name="Anything else" rows="3"></textarea></label>
+        </fieldset>
+
+        <div class="ic-privacy">
+          <p class="ic-kicker">الخصوصية واستخدام المعلومات</p>
+          <p>سيتم استخدام المعلومات والملفات التي تشاركها معنا حصراً من قبل نادي الصورة، بهدف التعرف على المهارات والخبرات والاهتمامات، والتواصل مع الأشخاص المناسبين عند تطوير الورش والأنشطة والفرص المستقبلية للنادي. لن تتم مشاركة معلوماتك أو ملفاتك مع أي جهات خارجية دون موافقتك. وسيتم التعامل مع جميع الطلبات بسرية واحترام.</p>
+          <label class="ic-consent"><input type="checkbox" name="Consent" value="Agreed" required>بإرسال هذا النموذج، فإنك توافق على استخدام المعلومات التي قدمتها للأغراض المذكورة أعلاه.</label>
+        </div>
+
+        <div class="ic-submit-row">
+          <button type="submit" class="ic-submit">أرسل إلى نادي الصورة ←</button>
+          <small class="ic-submit-note">نقرأ كل طلب ونتواصل معك عند وجود فرصة مناسبة.</small>
+        </div>
+      </form>
+    </div>
+  </section>
+
+<script>
+  /* Show the thank-you message after FormSubmit sends people back to contact.html#thanks */
+  (function () {
+    if (location.hash === '#thanks') {
+      document.querySelectorAll('.ic-thanks').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+  })();
+</script>
 
 </main>
 

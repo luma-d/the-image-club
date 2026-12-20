@@ -284,8 +284,9 @@ BASE = '''<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/style.css" />
+{EXTRA_CSS}
 </head>
 <body>
 <a class="skip-link" href="#main"><span class="en">Skip to content</span><span class="ar" lang="ar" dir="rtl">تخطَّ إلى المحتوى</span></a>
@@ -503,6 +504,32 @@ CONTACT_MAIN = '''  <section class="block" data-reveal id="contact">
 {CONTACT_BODY}    <p class="prose"><strong>{LOCATION}</strong></p>
     <p class="prose"><span class="ig-handle">@the.image.club</span> &nbsp;·&nbsp; <a class="mail" href="mailto:hi@theimageclub.org">hi@theimageclub.org</a></p>
   </section>
+
+  <section class="block contact-form-section" data-reveal id="contribute">
+    <div class="contact-form-lang contact-form-en" lang="en" dir="ltr">
+      <div class="ic-thanks" id="ic-thanks" role="status">
+        <b>Thank you.</b> Your form has reached The Image Club. We read every submission and will be in touch when there's a good fit.
+      </div>
+{CONTACT_FORM_EN}
+    </div>
+    <div class="contact-form-lang contact-form-ar" lang="ar" dir="rtl">
+      <div class="ic-thanks" id="ic-thanks-ar" role="status">
+        <b>شكراً لك.</b> وصل طلبك إلى نادي الصورة. نقرأ كل طلب ونتواصل معك عند وجود فرصة مناسبة.
+      </div>
+{CONTACT_FORM_AR}
+    </div>
+  </section>
+
+<script>
+  /* Show the thank-you message after FormSubmit sends people back to contact.html#thanks */
+  (function () {
+    if (location.hash === '#thanks') {
+      document.querySelectorAll('.ic-thanks').forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+  })();
+</script>
 '''
 
 
@@ -1142,7 +1169,10 @@ def main():
             CONTACT_MAIN,
             {"SEC5": sec_labels.get(5, ""),
              "CONTACT_BODY": contact_body,
-             "LOCATION": pair("Damascus, Syria", "دمشق، سوريا")},
+             "LOCATION": pair("Damascus, Syria", "دمشق، سوريا"),
+             "CONTACT_FORM_EN": component("contact-form-en.html"),
+             "CONTACT_FORM_AR": component("contact-form-ar.html"),
+             "EXTRA_CSS": '<link rel="stylesheet" href="css/contact-form.css" />'},
         ),
     }
 
@@ -1154,9 +1184,11 @@ def main():
     written = []
     for name, (title, fragment, values) in pages.items():
         values.setdefault("HTML_ATTRS", 'lang="en" dir="ltr"')
+        values.setdefault("EXTRA_CSS", "")
         doc = sub(BASE, TITLE=title, NAV_LINKS=nav_links,
                   MAIN=sub(fragment, **values),
                   FOOTER_EN=footer_en, FOOTER_AR=footer_ar,
+                  EXTRA_CSS=values["EXTRA_CSS"],
                   HTML_ATTRS=values["HTML_ATTRS"])
         (DOCS / name).write_text(doc, encoding="utf-8")
         written.append(DOCS / name)
