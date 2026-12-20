@@ -507,27 +507,19 @@ CONTACT_MAIN = '''  <section class="block" data-reveal id="contact">
 
   <section class="block contact-form-section" data-reveal id="contribute">
     <div class="contact-form-lang contact-form-en" lang="en" dir="ltr">
-      <div class="ic-thanks" id="ic-thanks" role="status">
-        <b>Thank you.</b> Your form has reached The Image Club. We read every submission and will be in touch when there's a good fit.
-      </div>
 {CONTACT_FORM_EN}
     </div>
     <div class="contact-form-lang contact-form-ar" lang="ar" dir="rtl">
-      <div class="ic-thanks" id="ic-thanks-ar" role="status">
-        <b>شكراً لك.</b> وصل طلبك إلى نادي الصورة. نقرأ كل طلب ونتواصل معك عند وجود فرصة مناسبة.
-      </div>
 {CONTACT_FORM_AR}
     </div>
   </section>
 
+<script src="https://tally.so/widgets/embed.js"></script>
 <script>
-  /* Show the thank-you message after FormSubmit sends people back to contact.html#thanks */
   (function () {
-    if (location.hash === '#thanks') {
-      document.querySelectorAll('.ic-thanks').forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-    }
+    function load() { if (window.Tally) Tally.loadEmbeds(); }
+    if (window.Tally) load();
+    else { document.addEventListener("DOMContentLoaded", load); window.addEventListener("load", load); }
   })();
 </script>
 '''

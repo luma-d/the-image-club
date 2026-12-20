@@ -1,101 +1,14 @@
 <!-- The Image Club · Contributor form (English)
-     Pasted into contact.html between the section header and the footer.
-     Posts to FormSubmit, which emails every submission to hi@theimageclub.org.
-     Shown in English mode; the matching Arabic form lives in contact-form-ar.html.
-     Field names are the same in both languages so every email is laid out alike. -->
-
-      <form class="ic-form" action="https://formsubmit.co/c0d411b4a2f07839d3bef4b8dd9c9a68" method="POST" enctype="multipart/form-data">
-        <!-- FormSubmit settings -->
-        <input type="hidden" name="_subject" value="New contributor form · The Image Club">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://theimageclub.org/contact.html#thanks">
-        <input type="hidden" name="Form language" value="English">
-        <input type="text" name="_honey" class="ic-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <fieldset>
-          <legend><span>01</span>About you</legend>
-          <div class="ic-row">
-            <label class="ic-field">Full name *<input type="text" name="Full name" required autocomplete="name"></label>
-            <label class="ic-field">Email address *<input type="email" name="email" required autocomplete="email"></label>
-            <label class="ic-field">Where are you currently based? *<input type="text" name="Based in" required placeholder="City, country"></label>
-            <label class="ic-field">Instagram, website or portfolio <span class="ic-optional">Optional</span><input type="text" name="Instagram / website / portfolio"></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>02</span>Your experience and interests</legend>
-          <p class="ic-question">How would you describe your area of expertise or practice? <span class="ic-optional">Select all that apply</span></p>
-          <div class="ic-chips">
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Photography and visual arts" value="Yes"><span>Photography &amp; visual arts</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Writing and storytelling" value="Yes"><span>Writing &amp; storytelling</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Teaching, facilitation and mentorship" value="Yes"><span>Teaching, facilitation &amp; mentorship</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Admin support and partnerships" value="Yes"><span>Admin support &amp; partnerships</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Communications and social media" value="Yes"><span>Communications &amp; social media</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Exhibition and event coordination" value="Yes"><span>Exhibition &amp; event coordination</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Technical support and creative services" value="Yes"><span>Technical support &amp; creative services</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Expertise: Other" value="Yes"><span>Other</span></label>
-          </div>
-          <label class="ic-field">Tell us a little about your experience, practice or background.<textarea name="Experience and background" rows="4"></textarea></label>
-          <label class="ic-field">What skills, knowledge or activities would you like to share through The Image Club?<textarea name="Skills to share" rows="4"></textarea></label>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>03</span>Teaching and facilitation</legend>
-          <p class="ic-question" id="q-teach">Do you have experience teaching, facilitating workshops or mentoring others?</p>
-          <div class="ic-choices" role="radiogroup" aria-labelledby="q-teach">
-            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Yes"><span>Yes</span></label>
-            <label class="ic-choice"><input type="radio" name="Teaching experience" value="Some experience"><span>Some experience</span></label>
-            <label class="ic-choice"><input type="radio" name="Teaching experience" value="No"><span>No</span></label>
-          </div>
-          <label class="ic-field ic-follow">If yes, tell us a little about that experience.<textarea name="Teaching experience details" rows="3"></textarea></label>
-          <p class="ic-question" id="q-kids">Do you have experience working with children, young people, or participants with different learning and accessibility needs?</p>
-          <div class="ic-choices" role="radiogroup" aria-labelledby="q-kids">
-            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Yes"><span>Yes</span></label>
-            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="Some experience"><span>Some experience</span></label>
-            <label class="ic-choice"><input type="radio" name="Experience with children / young people / access needs" value="No"><span>No</span></label>
-          </div>
-          <label class="ic-field">Details <span class="ic-optional">Optional</span><textarea name="Children / access needs details" rows="2"></textarea></label>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>04</span>How would you like to contribute?</legend>
-          <p class="ic-question">What kind of contribution are you interested in?</p>
-          <div class="ic-chips">
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Leading a workshop or activity" value="Yes"><span>Leading a workshop or activity</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Teaching or mentoring" value="Yes"><span>Teaching or mentoring</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Collaborating on creative projects" value="Yes"><span>Collaborating on creative projects</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Supporting community and programme activities" value="Yes"><span>Supporting community and programme activities</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Technical or creative services" value="Yes"><span>Providing technical or creative services</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Supplying equipment or materials" value="Yes"><span>Supplying equipment or materials</span></label>
-            <label class="ic-chip"><input type="checkbox" name="Contribution: Other" value="Yes"><span>Other</span></label>
-          </div>
-          <p class="ic-question" id="q-avail">Are you currently available to contribute to activities in Syria?</p>
-          <div class="ic-choices" role="radiogroup" aria-labelledby="q-avail">
-            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="Yes"><span>Yes</span></label>
-            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="It depends on the activity"><span>It depends on the activity</span></label>
-            <label class="ic-choice"><input type="radio" name="Available for activities in Syria" value="No"><span>No</span></label>
-          </div>
-          <label class="ic-field">Do you have a workshop or activity idea you'd like to share? <span class="ic-optional">Optional</span><textarea name="Workshop or activity idea" rows="3"></textarea></label>
-          <label class="ic-upload">
-            <strong>Upload your CV, portfolio or examples of your work</strong>
-            <small>Optional · PDF or JPG · up to 10 MB in total</small>
-            <input type="file" name="attachment" multiple accept=".pdf,.jpg,.jpeg,.png">
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>05</span>Anything else?</legend>
-          <label class="ic-field">Is there anything else you'd like us to know?<textarea name="Anything else" rows="3"></textarea></label>
-        </fieldset>
-
-        <div class="ic-privacy">
-          <p class="ic-kicker">Privacy</p>
-          <p>The information and files you share are used only by The Image Club, to learn about skills, experience and interests and to reach the right people as we develop future workshops, activities and opportunities. We won't share your information or files with anyone outside the Club without your consent, and every submission is treated with confidentiality and respect.</p>
-          <label class="ic-consent"><input type="checkbox" name="Consent" value="Agreed" required>By sending this form, I agree to The Image Club using the information I've provided for these purposes.</label>
-        </div>
-
-        <div class="ic-submit-row">
-          <button type="submit" class="ic-submit">Send to The Image Club →</button>
-          <small class="ic-submit-note">We read every submission and reply when there's a good fit.</small>
-        </div>
-      </form>
+     Standard Tally embed, shown in English mode; the Arabic form lives in
+     contact-form-ar.html and shows in Arabic mode. transparentBackground +
+     dynamicHeight make the iframe blend into the dark page and grow to fit
+     the form, so there's no internal scrollbar. -->
+      <iframe
+        data-tally-src="https://tally.so/embed/Eq19XA?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="200"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="The Image Club — Contributor Form (English)"></iframe>
