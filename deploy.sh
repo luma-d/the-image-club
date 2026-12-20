@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# One-command deploy: rebuild from content/*.md, push source + publish Pages.
-# Usage: ./deploy.sh "what changed"
+# One-command deploy: rebuild from content/*.md and push source to GitHub.
+# Publishing to gh-pages is owned by .github/workflows/deploy.yml (GitHub
+# Actions), which rebuilds docs/ and force-pushes to gh-pages on every push
+# to master — so this script only ships the source branch and never touches
+# gh-pages itself (a manual gh-pages push races the workflow and can fail
+# with "cannot lock ref").
 #
 # Auth: the token is read from the GITHUB_TOKEN environment variable and handed
 # to git through a one-shot credential helper. It is never written into the
@@ -33,12 +37,10 @@ BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "detached HEAD")
 echo "==> source: ${BRANCH} @ $(git rev-parse --short HEAD) -> ${REMOTE} master"
 git_remote push "$REMOTE" HEAD:refs/heads/master
 
-COMMIT=$(git commit-tree "$(git rev-parse HEAD:docs)" -m "GitHub Pages site")
-echo "==> site:   docs/ @ ${COMMIT} -> ${REMOTE} gh-pages"
-git_remote push -f "$REMOTE" "${COMMIT}:refs/heads/gh-pages"
-
 echo
-echo "==> remote tips after push:"
+echo "==> pushed. GitHub Actions (.github/workflows/deploy.yml) will now"
+echo "    rebuild docs/ and publish it to gh-pages (https://theimageclub.org)."
+echo
 git_remote ls-remote --heads "$REMOTE"
 echo
-echo "Deployed: https://luma-d.github.io/the-image-club/"
+echo "Deployed: https://theimageclub.org/"
