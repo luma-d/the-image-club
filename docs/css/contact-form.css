@@ -9,12 +9,12 @@
   max-width: 1100px; /* the site's standard content column — keeps the form in step with the rest of the page */
   margin: 0 auto;
   color: var(--ink);
-  padding-top: clamp(2rem, 5vh, 4rem); /* keep the form close under the contact copy */
+  padding-top: clamp(.75rem, 2.5vh, 2rem); /* keep the form close under the contact copy */
 }
 
 /* Tighten the gap above the form: the shared .block padding is page-wide, so
    scope a smaller bottom padding to the contact intro section here. */
-#contact { padding-bottom: clamp(2rem, 5vh, 4rem); }
+#contact { padding-bottom: clamp(1.25rem, 3.5vh, 2.75rem); }
 
 /* Language: exactly one form visible, driven by the site's html.lang-ar toggle */
 .contact-form-lang { display: block; }
@@ -41,4 +41,4 @@ html.lang-ar .contact-form-section iframe[data-tally-src] {
 }
 
 /* Give the embed a touch of breathing room inside the section */
-.contact-form-lang { padding: 1rem 0; }
+.contact-form-lang { padding: .5rem 0 1rem; }
