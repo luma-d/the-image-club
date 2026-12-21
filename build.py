@@ -354,9 +354,9 @@ INDEX_MAIN = '''  <section class="hero" id="top">
     <h1>The Image Club</h1>
     <p class="arabic arabic-lg" lang="ar" dir="rtl">نادي الصورة</p>
     <p class="tagline">{TAGLINE}</p>
-    <a class="soon-pill" href="membership.html">{PILL}</a>
   </section>
-'''
+
+{HAPPENING}'''
 
 ABOUT_MAIN = '''  <section class="block invert" data-reveal id="about">
     <p class="section-label">{SEC1}</p>
@@ -853,10 +853,10 @@ def main():
         for i, (en, ar) in enumerate(zip_longest(nav[0], nav[1], fillvalue=""), 1)
     }
 
-    # Hero: paragraph 1 = tagline, paragraph 2 = pill.
+    # Hero: paragraph 1 = tagline (the old "Coming soon" pill line was removed).
     hero_en, hero_ar = paragraphs(hero[0]), paragraphs(hero[1])
-    if len(hero_en) < 2 or len(hero_ar) < 2:
-        print("warning: hero.md should have a tagline and a pill line per language")
+    if len(hero_en) < 1 or len(hero_ar) < 1:
+        print("warning: hero.md should have a tagline line per language")
     hero_en += [""] * (2 - len(hero_en)) if len(hero_en) < 2 else []
     hero_ar += [""] * (2 - len(hero_ar)) if len(hero_ar) < 2 else []
 
@@ -1055,7 +1055,8 @@ def main():
             "The Image Club — نادي الصورة",
             INDEX_MAIN,
             {"TAGLINE": pair(hero_en[0], hero_ar[0]),
-             "PILL": pair(hero_en[1], hero_ar[1])},
+             "HAPPENING": component("happening-en.html") + component("happening-ar.html"),
+             "EXTRA_CSS": '<link rel="stylesheet" href="css/happening.css" />'},
         ),
         "about.html": (
             "About — The Image Club",

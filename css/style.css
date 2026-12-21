@@ -35,13 +35,12 @@ html.lang-ar .prose .ar { line-height: 2.1; }
 html.lang-ar .nav-links a .ar, html.lang-ar .lang-btn .ar { letter-spacing: 0; text-transform: none; }
 html.lang-ar .nav-links { direction: rtl; }
 html.lang-ar .nav-links a { font-size: 1.05rem; }
-html.lang-ar .soon-pill { letter-spacing: .05em; }
 html.lang-ar .btn .ar { letter-spacing: .1em; text-transform: none; }
 html.lang-ar .section-label .ar { letter-spacing: 0; font-weight: 700; }
 html.lang-ar .section-label { font-size: clamp(1.25rem, 2.3vw, 1.6rem); }
 html.lang-ar .prose, html.lang-ar .about-heading, html.lang-ar .card h3,
 html.lang-ar .card p, html.lang-ar .muted-prose, html.lang-ar h2,
-html.lang-ar .tagline, html.lang-ar .footer-copy, html.lang-ar .soon-pill,
+html.lang-ar .tagline, html.lang-ar .footer-copy,
 html.lang-ar .section-label, html.lang-ar .btn { direction: rtl; }
 html.lang-ar .car-track { direction: rtl; }
 html.lang-ar h2 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); }
@@ -142,13 +141,7 @@ a { color: inherit; }
 .logo-mark.hero-mark { width: min(42vmin, 200px); margin-bottom: 1.5rem; }
 h1 { font-size: clamp(3rem, 8vw, 5.5rem); letter-spacing: .02em; }
 .arabic-lg { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: -.3rem 0 1rem; font-weight: 700; }
-.tagline { font-family: "Cormorant Garamond", serif; font-size: clamp(1.25rem, 2vw, 1.6rem); color: var(--mid); max-width: 40ch; margin: 0 auto 1.6rem; }
-.soon-pill {
-  display: inline-block; border: 1px solid var(--red); padding: .35rem 1rem;
-  font-family: "Cormorant Garamond", serif; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--red); text-decoration: none; cursor: pointer;
-}
-.soon-pill:hover { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.tagline { font-family: "Cormorant Garamond", serif; font-size: clamp(1.25rem, 2vw, 1.6rem); color: var(--mid); max-width: 40ch; margin: 0 auto; }
 
 /* Sections */
 .block { padding: clamp(4rem, 10vh, 8rem) max(1.5rem, calc((100% - 1100px) / 2)); }
