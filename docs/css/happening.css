@@ -24,7 +24,7 @@ html.lang-ar .happening-ar { display: block; }
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.55;
-  padding: 72px 5% 88px;
+  padding: 48px 5% 88px;
 }
 .ic-happening[dir="rtl"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; }
 .ic-happening *, .ic-happening *::before, .ic-happening *::after { box-sizing: border-box; }
