@@ -254,10 +254,11 @@ def diaries_component(name, lang):
 def selected_page(carousel_name, journal_name, lang):
     """Carousel + flip-book journal, ordered heading → journal → carousel.
 
-    The carousel script builds the track inside `#icg`, so the journal
-    markup stays nested in that section; the journal's own CSS and script
-    move to the end of the page so `window.ICDiaries` (defined by the
-    carousel) already exists when the journal boots.
+    Embedded at the foot of the edition-01 page. The carousel script builds
+    the track inside `#icg`, so the journal markup stays nested in that
+    section; the journal's own CSS and script move to the end of the block
+    so `window.ICDiaries` (defined by the carousel) already exists when the
+    journal boots.
     """
     carousel = diaries_component(carousel_name, lang)
     journal = component(journal_name)
@@ -407,7 +408,7 @@ JOURNAL_MAIN = '''  <section class="block invert" id="journal">
               <span class="curator-chip-name">{CURATOR_NAME}</span>
             </span>
           </button>
-          <a class="edition-btn" href="edition-01.html">{BUTTON_LABEL}<span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="edition-btn" href="edition-01.html" data-href-ar="edition-01-ar.html">{BUTTON_LABEL}<span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
       <div class="j-intro">
@@ -430,7 +431,7 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
       <nav class="anchor-links" aria-label="Page sections">
         <a href="#about">{A_THEME}</a>
         <a href="#curator">{A_CURATOR}</a>
-        <a href="#selected">{A_SELECTED}</a>
+        <a href="#selected-work">{A_SELECTED}</a>
       </nav>
     </nav>
   </div>
@@ -438,10 +439,6 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
   <section class="ed-hero">
     <p class="ed-kicker">{HERO_KICKER}</p>
     <h1 class="ed-title">{HERO_TITLE}</h1>
-    <div class="ed-mosaic">
-      <figure class="ed-m-protest"><img src="assets/journal/protest.jpg" alt="Protest" loading="lazy" /></figure>
-    </div>
-    <p class="ed-caption">{HERO_CAPTION}</p>
   </section>
 
   <section class="ed-section" id="about">
@@ -454,43 +451,24 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
 
   <section class="ed-section" id="curator">
     <p class="ed-label"><span class="ed-label-num">{CURATOR_NUM}</span>{CURATOR_SECTION_LABEL}</p>
-    <div class="ed-curator-row">
-      <div class="ed-curator-card">
-        <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
-        <div class="ed-curator-text">
-          <h2 class="ed-curator-name">{CURATOR_NAME}</h2>
-          <p class="ed-curator-role">{CURATOR_ROLE}</p>
-          <p class="ed-curator-bio">{CURATOR_BIO}</p>
-          <div class="ed-gallery">
-            <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
-            <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
-            <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
-            <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
-          </div>
-          <p class="ed-caption">{GALLERY_CAPTION}</p>
-          <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
+    <div class="ed-curator-box">
+      <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
+      <div class="ed-curator-text">
+        <h2 class="ed-curator-name">{CURATOR_NAME}</h2>
+        <p class="ed-curator-role">{CURATOR_ROLE}</p>
+        <p class="ed-curator-bio">{CURATOR_BIO}</p>
+        <div class="ed-gallery">
+          <figure><img src="assets/journal/woman.jpg" alt="Woman waving" loading="lazy" /></figure>
+          <figure><img src="assets/journal/swimmer.jpg" alt="Swimmer with arms outstretched" loading="lazy" /></figure>
+          <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
+          <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
         </div>
+        <p class="ed-caption">{GALLERY_CAPTION}</p>
+        <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
       </div>
-      <aside class="ed-selected" id="selected">
-        <h2 class="ed-selected-title">{SELECTED_TITLE}</h2>
-        <p class="ed-selected-sub">{SELECTED_SUB}</p>
-        <p class="ed-selected-body">{SELECTED_BODY}</p>
-        <a class="ed-selected-btn" href="selected-works.html" data-href-ar="selected-works-ar.html">{SELECTED_LINK}<span class="btn-arrow" aria-hidden="true">→</span></a>
-      </aside>
     </div>
   </section>
-{POPUP}'''
-
-SELECTED_MAIN = '''  <div class="subnav-wrap">
-    <nav class="subnav" aria-label="Breadcrumb">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="journal.html">{BC_HOME}</a><span class="bc-sep" aria-hidden="true">/</span>
-        <a href="edition-01.html">{BC_CURRENT}</a><span class="bc-sep" aria-hidden="true">/</span>
-        <span class="bc-current" aria-current="page">{TITLE}</span>
-      </nav>
-    </nav>
-  </div>
-
+{POPUP}
 {COMPONENTS}'''
 
 MEMBERSHIP_MAIN = '''  <section class="block invert" id="membership">
@@ -836,10 +814,6 @@ def edition_values(ed_en, ed_ar, popup_html):
         "CURATOR_BIO": pair(" ".join(curator_bio_en), " ".join(curator_bio_ar)),
         "GALLERY_CAPTION": pair(para(curator_en, -2), para(curator_ar, -2)),
         "MORE_BTN": pair(para(curator_en, -1), para(curator_ar, -1)),
-        "SELECTED_TITLE": pair(para(selected_en, 0), para(selected_ar, 0)),
-        "SELECTED_SUB": pair(para(selected_en, 1), para(selected_ar, 1)),
-        "SELECTED_BODY": pair(para(selected_en, 2), para(selected_ar, 2)),
-        "SELECTED_LINK": pair(para(selected_en, 3), para(selected_ar, 3)),
     }
 
 
@@ -852,7 +826,6 @@ def main():
     edition_en_lines, edition_ar_lines = parse_md(CONTENT / "edition-01.md")
     membership = parse_md(CONTENT / "membership.md")
     contact = parse_md(CONTENT / "contact.md")
-    selected_works = parse_md(CONTENT / "selected-works.md")
     footer = parse_md(CONTENT / "footer.md")
 
     # Edition 01 page text (and the shared Baraa Salih popup) from
@@ -860,9 +833,6 @@ def main():
     ed_en = edition_split(edition_en_lines)
     ed_ar = edition_split(edition_ar_lines)
     popup_html = popup_markup(ed_en.get("popup", {}), ed_ar.get("popup", {}))
-    # "Edition 01 · From the Streets", edited in edition-01.md's `### nav`;
-    # the Selected Works pages reuse it in their breadcrumb.
-    ed_breadcrumb = (_para(ed_en.get("nav"), 0), _para(ed_ar.get("nav"), 0))
 
     # Nav: one label per line, fixed page hrefs in order. Blank lines ignored.
     nav = [[l for l in block if l.strip()] for block in nav]
@@ -1070,15 +1040,11 @@ def main():
     footer_en = "<br />".join(html.escape(l) for l in footer[0] if l.strip())
     footer_ar = "<br />".join(html.escape(l) for l in footer[1] if l.strip())
 
-    # Selected Works: the carousel + journal blocks from the design handoff.
-    # Each language gets its own page because the blocks render one language
-    # per instance (the carousel and the journal share element ids).
-    sw_en, sw_ar = paragraphs(selected_works[0]), paragraphs(selected_works[1])
-
-    def sw(idx):
-        return (sw_en[idx] if idx < len(sw_en) else "",
-                sw_ar[idx] if idx < len(sw_ar) else "")
-
+    # Selected Works: the carousel + journal blocks from the design handoff,
+    # embedded at the foot of each edition-01 page. Each language has its own
+    # instance because the two blocks render one language per page (they share
+    # element ids), so build.py splices the flip-book journal into the carousel
+    # section and moves the journal's script after the carousel's.
     components_en = selected_page("selected-carousel-en.html",
                                   "diaries-journal-en.html", "en")
     components_ar = selected_page("selected-carousel-ar.html",
@@ -1124,30 +1090,26 @@ def main():
              "BAND": pair(band_text_en, band_text_ar),
              "POPUP": popup_html},
         ),
+        # One edition page per language: the page's own text (hero, theme,
+        # curator, popup) is bilingual in the DOM, and the carousel + flip-book
+        # journal from components/ are single-language (they share element ids),
+        # so each language page embeds its own instance and the language toggle
+        # navigates between them via data-lang / data-lang-alt.
         "edition-01.html": (
             "From the Streets — Diaries Edition 01 — The Image Club",
             EDITION_MAIN,
-            edition_values(ed_en, ed_ar, popup_html),
-        ),
-        "selected-works.html": (
-            "Selected Works — Diaries Edition 01 — The Image Club",
-            SELECTED_MAIN,
-            {"BC_HOME": pair("Diaries", "يوميات"),
-             "BC_CURRENT": pair(*ed_breadcrumb),
-             "TITLE": pair(*sw(0)),
+            {**edition_values(ed_en, ed_ar, popup_html),
              "COMPONENTS": components_en,
              "HTML_ATTRS": ('lang="en" dir="ltr" data-lang="en" '
-                            'data-lang-alt="selected-works-ar.html"')},
+                            'data-lang-alt="edition-01-ar.html"')},
         ),
-        "selected-works-ar.html": (
-            "الأعمال المختارة — يوميات العدد الأول — نادي الصورة",
-            SELECTED_MAIN,
-            {"BC_HOME": pair("Diaries", "يوميات"),
-             "BC_CURRENT": pair(*ed_breadcrumb),
-             "TITLE": pair(*sw(0)),
+        "edition-01-ar.html": (
+            "من الشارع — يوميات العدد الأول — نادي الصورة",
+            EDITION_MAIN,
+            {**edition_values(ed_en, ed_ar, popup_html),
              "COMPONENTS": components_ar,
              "HTML_ATTRS": ('lang="ar" dir="rtl" class="lang-ar" data-lang="ar" '
-                            'data-lang-alt="selected-works.html"')},
+                            'data-lang-alt="edition-01.html"')},
         ),
         "membership.html": (
             "Membership — The Image Club",

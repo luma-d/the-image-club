@@ -532,13 +532,6 @@ html.lang-ar .ed-kicker { letter-spacing: 0; text-transform: none; }
   line-height: 1.05; margin: 0 0 1.8rem;
 }
 html.lang-ar .ed-title { font-size: clamp(2.6rem, 6.5vw, 4.2rem); text-align: right; }
-.ed-mosaic {
-  display: block;
-}
-.ed-mosaic figure { margin: 0; }
-/* full image, uncropped: height follows the photo's own aspect ratio */
-.ed-mosaic img { width: 100%; max-width: 880px; height: auto; display: block; margin: 0 auto; }
-/* the caption follows the inset photograph, so it centres with it */
 .ed-hero .ed-caption { text-align: center; }
 html.lang-ar .ed-hero .ed-caption { text-align: center; }
 .ed-caption {
@@ -601,20 +594,15 @@ html.lang-ar #about .ed-para {
   font-size: 1.6rem; line-height: 1.95;
 }
 
-/* Curator card and the Selected Works invitation sit side by side */
-.ed-curator-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
-}
-.ed-curator-card {
+/* Curator box: the full-width card that introduces Baraa Salih. The Selected
+   Works content (carousel + flip-book journal) follows on the same page. */
+.ed-curator-box {
   background: #1d1c1a;
   border: 1px solid var(--hairline);
   padding: clamp(1.4rem, 3vw, 2.2rem);
   display: flex; gap: 1.8rem; align-items: center;
 }
-html.lang-ar .ed-curator-card { direction: rtl; }
+html.lang-ar .ed-curator-box { direction: rtl; }
 .ed-portrait { margin: 0; flex: 0 0 190px; max-width: 190px; }
 .ed-portrait img { display: block; width: 100%; height: auto; }
 .ed-curator-text { min-width: 0; flex: 1; }
@@ -655,53 +643,9 @@ html.lang-ar .ed-gallery { direction: rtl; }
 .ed-outline-btn:hover { border-color: var(--red); color: var(--red); }
 html.lang-ar .ed-outline-btn { letter-spacing: 0; text-transform: none; }
 
-/* Selected Works invitation, beside the curator card */
-.ed-selected {
-  background: #1d1c1a;
-  border: 1px solid var(--hairline);
-  padding: clamp(1.4rem, 3vw, 2.2rem);
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  text-align: center;
-}
-.ed-selected-title {
-  font-family: "Cormorant Garamond", serif;
-  font-weight: 600;
-  font-size: clamp(2.8rem, 5.6vw, 4.2rem);
-  line-height: 1.05;
-  margin: 0 0 .8rem;
-}
-.ed-selected-sub {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-  color: #d8d5cd;
-  margin: 0 0 1.2rem;
-}
-.ed-selected-body {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 1.3rem; line-height: 1.75;
-  color: #cfccc5;
-  margin: 0 auto 1.8rem;
-  max-width: 38ch;
-}
-.ed-selected-btn {
-  display: inline-flex; align-items: center; gap: .6rem;
-  background: var(--red); color: #f4f2ed;
-  font-family: "Cormorant Garamond", serif;
-  font-size: .78rem; font-weight: 700;
-  letter-spacing: .22em; text-transform: uppercase;
-  padding: .8rem 1.6rem; text-decoration: none;
-  border: 1px solid var(--red);
-}
-.ed-selected-btn:hover { background: color-mix(in srgb, var(--red) 82%, #141413); }
-html.lang-ar .ed-selected { direction: rtl; }
-html.lang-ar .ed-selected-title { letter-spacing: 0; }
-html.lang-ar .ed-selected-btn { letter-spacing: 0; text-transform: none; }
-html.lang-ar .ed-selected-sub { font-style: normal; }
-
-@media (max-width: 980px) {
-  .ed-curator-row { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .ed-curator-box { flex-direction: column; align-items: flex-start; }
+  .ed-portrait { flex: 0 0 auto; max-width: 100%; }
 }
 
 /* Edition page Arabic alignment (html.lang-ar) */

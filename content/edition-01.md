@@ -2,6 +2,11 @@
 This file holds every piece of text on the edition-01 page (From the Streets),
 and the shared Baraa Salih popup (also used on the journal page).
 
+The page shows: title → the theme → the guest curator box (with the popup)
+→ then the Selected Works carousel and flip-book journal, which are built
+from components/ (their words live in diaries-*.md, not here — so the
+"### selected" section below is fallback text only).
+
 Luma — how to edit:
 - Keep the "## en" and "## ar" blocks, and the "### section" names inside them.
 - One paragraph per blank-line-separated block.
