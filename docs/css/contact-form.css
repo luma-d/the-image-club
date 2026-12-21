@@ -9,7 +9,12 @@
   max-width: 1100px; /* the site's standard content column — keeps the form in step with the rest of the page */
   margin: 0 auto;
   color: var(--ink);
+  padding-top: clamp(2rem, 5vh, 4rem); /* keep the form close under the contact copy */
 }
+
+/* Tighten the gap above the form: the shared .block padding is page-wide, so
+   scope a smaller bottom padding to the contact intro section here. */
+#contact { padding-bottom: clamp(2rem, 5vh, 4rem); }
 
 /* Language: exactly one form visible, driven by the site's html.lang-ar toggle */
 .contact-form-lang { display: block; }
