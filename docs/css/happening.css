@@ -21,12 +21,12 @@ html.lang-ar .happening-ar { display: block; }
   position: relative;
   background: var(--cream);
   color: var(--ink);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 16px;
+  font-family: "Cormorant Garamond", Georgia, serif; /* the site's body font */
+  font-size: 18px;
   line-height: 1.55;
   padding: 48px 5% 88px;
 }
-.ic-happening[dir="rtl"] { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; line-height: 1.7; }
+.ic-happening[dir="rtl"] { font-family: "Amiri", "Cormorant Garamond", serif; line-height: 1.7; }
 .ic-happening *, .ic-happening *::before, .ic-happening *::after { box-sizing: border-box; }
 
 .ic-h-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
@@ -49,8 +49,10 @@ html.lang-ar .happening-ar { display: block; }
 .ic-happening[dir="rtl"] .ic-h-tag { letter-spacing: 0; font-size: 14px; }
 .ic-h-name { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.1; }
 .ic-happening[dir="rtl"] .ic-h-name { font-family: Amiri, serif; font-weight: 700; font-size: 28px; line-height: 1.35; }
-.ic-h-text { margin: 0; font-size: 15px; color: var(--muted); }
-.ic-h-more { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.ic-h-text { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.ic-happening[dir="rtl"] .ic-h-text { font-size: 17px; line-height: 1.85; }
+.ic-h-more { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ic-happening[dir="rtl"] .ic-h-more { font-size: 15px; }
 
 /* "Next" card: red, uses the Diaries visual from the community journal page */
 .ic-h-card--next { background: var(--red); border-color: var(--red); color: #FFFFFF; }
