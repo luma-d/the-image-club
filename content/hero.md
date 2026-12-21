@@ -1,5 +1,5 @@
 ## en
-A new home for photography is coming to Damascus.
+A new home for photography in Damascus.
 
 ## ar
 وجهة جديدة للتصوير الفوتوغرافي في دمشق .
