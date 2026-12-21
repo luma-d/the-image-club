@@ -22,12 +22,22 @@
 html.lang-ar .contact-form-en { display: none; }
 html.lang-ar .contact-form-ar { display: block; }
 
-/* The embedded Tally form */
+/* The embedded Tally form.
+   Tally's own page container pads its content 8px on the inside, so the form
+   title lands a few pixels right of the "Contact us" label above it. Compensate
+   by shifting the iframe 8px toward the label edge and widening it equally, so
+   the form title lines up flush with the section label in both languages. */
 .contact-form-section iframe[data-tally-src] {
   display: block;
-  width: 100%;
+  width: calc(100% + 8px);
   border: 0;
-  margin: 0 auto;
+  margin: 0 auto 0 -8px;
+}
+
+/* Arabic mirrors the inset to the other side */
+html.lang-ar .contact-form-section iframe[data-tally-src] {
+  margin-left: auto;
+  margin-right: -8px;
 }
 
 /* Give the embed a touch of breathing room inside the section */
