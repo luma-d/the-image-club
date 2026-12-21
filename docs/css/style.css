@@ -594,6 +594,11 @@ html.lang-ar #about .ed-para {
   font-size: 1.6rem; line-height: 1.95;
 }
 
+/* Guest Curator: label centred like the Theme section's; the card content
+   inside the box stays as it is (portrait + bio run side by side). */
+#curator .ed-label { justify-content: center; }
+html.lang-ar #curator .ed-label { text-align: center; }
+
 /* Curator box: the full-width card that introduces Baraa Salih. The Selected
    Works content (carousel + flip-book journal) follows on the same page. */
 .ed-curator-box {
