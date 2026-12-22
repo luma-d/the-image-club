@@ -54,11 +54,6 @@ html.lang-ar .happening-ar { display: block; }
 .ic-h-more { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .ic-happening[dir="rtl"] .ic-h-more { font-size: 15px; }
 
-/* "Ongoing" card: media box matches its portrait photo (4:5) so the full
-   frame — including the subject's head, which the landscape 4:3 crop cut off —
-   is visible. */
-.ic-h-card--ongoing .ic-h-media { aspect-ratio: 4 / 5; }
-
 /* "Next" card: red, uses the Diaries visual from the community journal page */
 .ic-h-card--next { background: var(--red); border-color: var(--red); color: #FFFFFF; }
 .ic-h-card--next .ic-h-tag { background: #FFFFFF; color: var(--red-text); }
