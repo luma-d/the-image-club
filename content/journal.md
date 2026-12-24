@@ -6,60 +6,60 @@ A Photographic Journal by The Image Club
 
 A space to practise, explore and share what we see.
 
-Editions
+Edition 01 · December 2026
 
 From the Streets
 
-The street is an open space where everyday life unfolds — where faces, stories and fleeting encounters intersect.
+15 photographers, selected by guest curator Baraa Salih.
 
-Guest curator
+See the selected work
 
-Baraa Salih
+Edition 02 · Open call
 
-Enter the edition
+A new theme and open call every two months — the next one is announced on Instagram.
 
-A photographic journal and space by The Image Club, bringing together photographers, their work and visual perspectives through a new theme every two months.
+Follow @the.image.club for the theme.
 
-### Why Diaries?
-We believe photographic practice grows through consistency, experimentation and sharing.
+### A theme every two months
+New theme, new open call.
 
-### Who Is It For?
-Diaries is open to photographers of all experience levels, working in digital or analogue photography, and anyone looking to explore new ideas and share their work and perspective through photographs and words.
+### Open to every photographer
+Film or digital, any level.
 
-### How Does It Work?
-Every two months, we introduce a new theme and open submissions to photographers.
+### Selected work goes online
+Shown here as an online exhibition.
 
-> Follow us on Instagram for upcoming news and updates on new editions.
+> New themes and open calls are announced on Instagram · @the.image.club
 
 ## ar
 
 يوميات
 
-مدونة فوتوغرافية من نادي الصورة
+مدوّنة فوتوغرافية من نادي الصورة
 
 مساحة للممارسة، والاستكشاف، ومشاركة ما نراه.
 
-الأعداد
+العدد الأول · ديسمبر ٢٠٢٦
 
 من الشارع
 
-الشارع مساحة مفتوحة للحياة اليومية، مكان تتقاطع فيه الوجوه والقصص واللقطات العابرة.
+١٥ مصوّراً ومصوّرة، اختارهم القيّم الفني براء صالح.
 
-القيّم الفني للصور
+شاهد الأعمال المختارة
 
-براء صالح
+العدد الثاني · دعوة مفتوحة
 
-تصفّح العدد الأول
+موضوع جديد ودعوة مفتوحة كل شهرين — تُعلن الدعوة التالية عبر إنستغرام.
 
-مدونة ومساحة فوتوغرافية من نادي الصورة، تجمع المصوّرين وأعمالهم ورؤاهم البصرية من خلال موضوع جديد كل شهرين.
+تابعوا @the.image.club لمعرفة الموضوع.
 
-### لماذا يوميات؟
-نؤمن أن الممارسة الفوتوغرافية تنمو عبر الاستمرار والتجربة والمشاركة.
+### موضوع كل شهرين
+موضوع جديد ودعوة مفتوحة جديدة.
 
-### لمن؟
-يوميات مفتوحة للمصوّرين على مختلف مستويات خبراتهم، سواء بالتصوير الرقمي أو الأنالوغ، ولكل من يرغب في استكشاف أفكار جديدة ومشاركة أعماله ورؤيته من خلال الصورة والكلمة.
+### مفتوحة لكل المصوّرين
+تصوير أنالوغ أو رقمي، بكل المستويات.
 
-### كيف تعمل؟
-كل شهرين، نعلن عن موضوع جديد ونفتح دعوة المشاركة أمام المصوّرين.
+### الأعمال المختارة تُعرض هنا
+معرض إلكتروني على الموقع.
 
-> تابعونا على إنستغرام لمعرفة آخر الأخبار والمستجدات حول الأعداد القادمة.
+> تُعلن الموضوعات الجديدة والدعوات المفتوحة عبر إنستغرام · @the.image.club

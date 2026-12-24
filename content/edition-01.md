@@ -20,27 +20,23 @@ Luma — how to edit:
 ### nav
 Edition 01 · From the Streets
 
-- The theme
-- Guest curator
 - Selected works
+- Guest curator
+- The theme
 
 ### hero
-First Edition
+First Edition · Selected Works
 
 From the Streets
 
 Photographs: Luma Darwish
 
 ### theme
-About the theme
+The theme
 
 The street is an open space where everyday life unfolds, where faces, stories and fleeting encounters intersect, shaping our relationships with places and one another.
 
 For this edition, we invited photographers to explore the street through their lenses and share what draws their attention in the everyday.
-
-About This Edition
-
-The first edition of Diaries brings together 15 photographers selected through The Image Club's open call in December 2026, curated by photographer and curator Baraa Salih.
 
 ### curator
 Guest Curator
@@ -88,30 +84,26 @@ Photographs: Baraa Salih
 ### nav
 العدد الأول · من الشارع
 
-- الموضوع
-- القيّم الفني للصور
 - الأعمال المختارة
+- القيّم الفني للصور
+- الموضوع
 
 ### hero
-العدد الأول
+العدد الأول · الأعمال المختارة
 
 من الشارع
 
 الصور: لُمى درويش
 
 ### theme
-عن الموضوع
+الموضوع
 
 الشارع مساحة مفتوحة للحياة اليومية، تتقاطع فيها الوجوه والقصص واللقطات العابرة، وتتشكّل فيها علاقتنا بالمكان وبالآخرين.
 
 في هذا العدد، دعونا المصوّرين إلى استكشاف الشارع من خلال عدساتهم، ومشاركة ما يلفت انتباههم من مشاهد وتفاصيل يومية.
 
-عن هذا العدد
-
-يجمع العدد الأول من يوميات خمسة عشر مصوّراً ومصوّرة، اختيرت أعمالهم من خلال الدعوة المفتوحة التي أطلقها نادي الصورة في ديسمبر ٢٠٢٦، بتنسيق القيّم الفني براء صالح.
-
 ### curator
-القيّم الفني للصور و الأعمال المختارة
+القيّم الفني للصور
 
 براء صالح
 

@@ -385,46 +385,49 @@ WORKSHOPS_MAIN = '''  <section class="block" data-reveal id="workshops">
 JOURNAL_MAIN = '''  <section class="block invert" id="journal">
     <div class="journal-wrap">
       <div class="journal-banner">
+        <figure class="j-art">
+          <img src="assets/journal/diaries-banner.jpg" alt="Illustration of a man thinking in an armchair under a hanging lamp" loading="lazy" />
+        </figure>
         <div class="j-banner-text">
           <h1 class="j-title">{TITLE}</h1>
           <div class="j-rule" aria-hidden="true"></div>
           <p class="j-sub">{SUB}</p>
           <p class="j-tag">{TAG}</p>
         </div>
-        <figure class="j-art">
-          <img src="assets/journal/diaries-banner.jpg" alt="Illustration of a man thinking in an armchair under a hanging lamp" loading="lazy" />
-        </figure>
       </div>
-      <p class="j-editions-label">{EDITIONS}</p>
-      <article class="edition-card">
-        <figure class="edition-photo">
-          <img src="assets/journal/taxi.jpg" alt="A taxi seen from the street" loading="lazy" />
-        </figure>
-        <div class="edition-panel">
-          <p class="edition-label">{EDITION_LABEL} <span class="edition-num">{EDITION_NUM}</span></p>
-          <h2 class="edition-title">{THEME_TITLE}</h2>
-          <p class="edition-desc">{DESC}</p>
-          <button class="curator-chip" data-curator type="button" aria-haspopup="dialog">
-            <img class="curator-avatar" src="assets/journal/baraa.jpg" alt="" />
-            <span class="curator-chip-text">
-              <span class="curator-chip-label">{CURATOR_LABEL}</span>
-              <span class="curator-chip-name">{CURATOR_NAME}</span>
-            </span>
-          </button>
+
+      <article class="journal-feature">
+        <div class="jf-grid">
+          <figure><img src="assets/journal/edition-01/selected/01-photo.jpg" alt="Selected photograph I from Diaries Edition 01" loading="lazy" /></figure>
+          <figure><img src="assets/journal/edition-01/selected/02-photo.jpg" alt="Selected photograph II from Diaries Edition 01" loading="lazy" /></figure>
+          <figure><img src="assets/journal/edition-01/selected/03-photo.jpg" alt="Selected photograph III from Diaries Edition 01" loading="lazy" /></figure>
+          <figure><img src="assets/journal/edition-01/selected/04-photo.jpg" alt="Selected photograph IV from Diaries Edition 01" loading="lazy" /></figure>
+          <figure><img src="assets/journal/edition-01/selected/05-photo.jpg" alt="Selected photograph V from Diaries Edition 01" loading="lazy" /></figure>
+          <figure><img src="assets/journal/edition-01/selected/06-photo.jpg" alt="Selected photograph VI from Diaries Edition 01" loading="lazy" /></figure>
+        </div>
+        <div class="jf-body">
+          <h2 class="jf-title">{THEME_TITLE}</h2>
+          <p class="jf-line">{DESC}</p>
           <a class="edition-btn" href="edition-01.html" data-href-ar="edition-01-ar.html">{BUTTON_LABEL}<span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
       </article>
-      <div class="j-intro">
-{INTRO}      </div>
+
+      <article class="journal-next">
+        <p class="jn-label">{NEXT_LABEL}</p>
+        <p class="jn-line">{NEXT_LINE}</p>
+        <p class="jn-follow">{NEXT_FOLLOW}</p>
+      </article>
+
       <div class="info-cards">
 {CARDS}      </div>
+
       <div class="band">
         <p class="band-text">{BAND}</p>
         <a class="band-btn" href="https://www.instagram.com/the.image.club" target="_blank" rel="noopener">@THE.IMAGE.CLUB</a>
       </div>
     </div>
   </section>
-{POPUP}'''
+'''
 
 EDITION_MAIN = '''  <div class="subnav-wrap">
     <nav class="subnav" aria-label="Breadcrumb and sections">
@@ -432,28 +435,21 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
         <a href="journal.html">{BC_HOME}</a><span class="bc-sep" aria-hidden="true">/</span><span class="bc-current">{BC_CURRENT}</span>
       </nav>
       <nav class="anchor-links" aria-label="Page sections">
-        <a href="#about">{A_THEME}</a>
-        <a href="#curator">{A_CURATOR}</a>
         <a href="#selected-work">{A_SELECTED}</a>
+        <a href="#curator">{A_CURATOR}</a>
+        <a href="#theme">{A_THEME}</a>
       </nav>
     </nav>
   </div>
 
   <section class="ed-hero">
-    <p class="ed-kicker">{HERO_KICKER}</p>
     <h1 class="ed-title">{HERO_TITLE}</h1>
+    <p class="ed-hero-line">{HERO_LINE}</p>
   </section>
 
-  <section class="ed-section" id="about">
-    <p class="ed-label"><span class="ed-label-num">{ABOUT_NUM}</span>{ABOUT_LABEL}</p>
-    <p class="ed-para">{ABOUT_P1}</p>
-    <p class="ed-para">{ABOUT_P2}</p>
-    <p class="ed-sublabel">{ABOUT_SUBLABEL}</p>
-    <p class="ed-para">{ABOUT_P3}</p>
-  </section>
-
+{COMPONENTS}
   <section class="ed-section" id="curator">
-    <p class="ed-label"><span class="ed-label-num">{CURATOR_NUM}</span>{CURATOR_SECTION_LABEL}</p>
+    <p class="ed-label">{CURATOR_SECTION_LABEL}</p>
     <div class="ed-curator-box">
       <figure class="ed-portrait"><img src="assets/journal/baraa.jpg" alt="Portrait of Baraa Salih" loading="lazy" /></figure>
       <div class="ed-curator-text">
@@ -466,13 +462,25 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
           <figure><img src="assets/journal/kids.jpg" alt="Children in a street" loading="lazy" /></figure>
           <figure><img src="assets/journal/rubble.jpg" alt="Rubble and a motorcycle" loading="lazy" /></figure>
         </div>
-        <p class="ed-caption">{GALLERY_CAPTION}</p>
-        <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
+        <div class="ed-curator-foot">
+          <p class="ed-caption">{GALLERY_CAPTION}</p>
+          <button class="ed-outline-btn" data-curator type="button" aria-haspopup="dialog">{MORE_BTN}</button>
+        </div>
       </div>
     </div>
   </section>
-{POPUP}
-{COMPONENTS}'''
+
+  <section class="ed-section" id="theme">
+    <p class="ed-label">{THEME_LABEL}</p>
+    <p class="ed-para">{THEME_P1}</p>
+    <p class="ed-para">{THEME_P2}</p>
+  </section>
+
+  <div class="next-band">
+    <p class="next-band-text">{NEXT_TEXT}</p>
+    <a class="next-band-btn" href="https://www.instagram.com/the.image.club" target="_blank" rel="noopener">{NEXT_BTN}<span class="btn-arrow" aria-hidden="true">→</span></a>
+  </div>
+{POPUP}'''
 
 MEMBERSHIP_MAIN = '''  <section class="block invert" id="membership">
     <p class="section-label">{SEC4}</p>
@@ -480,20 +488,117 @@ MEMBERSHIP_MAIN = '''  <section class="block invert" id="membership">
   </section>
 '''
 
-CONTACT_MAIN = '''  <section class="block" data-reveal id="contact">
-    <p class="section-label">{SEC5}</p>
-{CONTACT_BODY}    <p class="prose"><strong>{LOCATION}</strong></p>
-    <p class="prose"><span class="ig-handle">@the.image.club</span> &nbsp;·&nbsp; <a class="mail" href="mailto:hi@theimageclub.org">hi@theimageclub.org</a></p>
-  </section>
+CONTACT_MAIN = '''  <div class="ic-contact ic-contact-en" dir="ltr" lang="en">
 
-  <section class="block contact-form-section" data-reveal id="contribute">
-    <div class="contact-form-lang contact-form-en" lang="en" dir="ltr">
+    <section class="ic-intro">
+      <div>
+        <p class="ic-kicker">Contact us</p>
+        <h1 class="ic-serif">Let's make something together.</h1>
+      </div>
+      <div>
+        <p class="ic-lead">Have a question, an idea or simply want to connect? We'd love to hear from you.</p>
+        <p>The Image Club welcomes partnerships and collaborations with photographers, artists, individuals, organisations and institutions who share our vision.</p>
+      </div>
+    </section>
+
+    <section class="ic-cards" aria-label="Ways to reach us">
+      <a class="ic-card ic-card--dark" href="mailto:hi@theimageclub.org">
+        <span class="ic-card-label">Write to us</span>
+        <span class="ic-card-main">hi@theimageclub.org</span>
+        <span class="ic-card-note">Questions, partnerships, press</span>
+      </a>
+      <a class="ic-card ic-card--light" href="https://www.instagram.com/the.image.club">
+        <span class="ic-card-label">Follow along</span>
+        <span class="ic-card-main">@the.image.club</span>
+        <span class="ic-card-note">News, open calls and new editions</span>
+      </a>
+      <a class="ic-card ic-card--red" href="#contribute">
+        <span class="ic-card-label">Share your skills</span>
+        <span class="ic-card-main">Join our community ↓</span>
+        <span class="ic-card-note">Teachers and creatives</span>
+      </a>
+    </section>
+
+    <section class="ic-form-wrap" id="contribute">
+      <div class="ic-form-grid">
+
+        <aside class="ic-aside">
+          <p class="ic-kicker">Contributor community</p>
+          <h2 class="ic-serif">Share what you know.</h2>
+          <p>We'd love to meet photographers and people with creative skills and experience who want to share their knowledge and take part in the Club's future activities.</p>
+          <p>Through this form, we'd like to learn about your experience and the ideas you'd like to share with us. We're building a community of people we can reach out to as we develop workshops, programmes and activities in Syria.</p>
+          <p class="ic-note">Sending this form isn't a job application and doesn't guarantee a place in future activities. It's a chance to connect and get to know people whose experience and interests meet the Club's programmes.</p>
+          <ol class="ic-steps">
+            <li><span>01</span>About you</li>
+            <li><span>02</span>Your practice</li>
+            <li><span>03</span>Taking part</li>
+            <li><span>04</span>Anything else</li>
+          </ol>
+        </aside>
+
+        <div class="ic-form">
 {CONTACT_FORM_EN}
-    </div>
-    <div class="contact-form-lang contact-form-ar" lang="ar" dir="rtl">
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="ic-contact ic-contact-ar" dir="rtl" lang="ar">
+
+    <section class="ic-intro">
+      <div>
+        <p class="ic-kicker">تواصل معنا</p>
+        <h1 class="ic-serif">لنصنع شيئاً معاً.</h1>
+      </div>
+      <div>
+        <p class="ic-lead">لديكم سؤال أو فكرة أو ترغبون بالتواصل معنا؟ يسعدنا أن نسمع منكم.</p>
+        <p>نرحّب بفرص الشراكة والتعاون مع المصورين والفنانين والأفراد والمؤسسات والمنظمات التي تشاركنا رؤيتنا.</p>
+      </div>
+    </section>
+
+    <section class="ic-cards" aria-label="طرق التواصل">
+      <a class="ic-card ic-card--dark" href="mailto:hi@theimageclub.org">
+        <span class="ic-card-label">راسلونا</span>
+        <span class="ic-card-main" dir="ltr">hi@theimageclub.org</span>
+        <span class="ic-card-note">أسئلة، شراكات، إعلام</span>
+      </a>
+      <a class="ic-card ic-card--light" href="https://www.instagram.com/the.image.club">
+        <span class="ic-card-label">تابعونا</span>
+        <span class="ic-card-main" dir="ltr">@the.image.club</span>
+        <span class="ic-card-note">الأخبار والدعوات المفتوحة والأعداد الجديدة</span>
+      </a>
+      <a class="ic-card ic-card--red" href="#contribute">
+        <span class="ic-card-label">شاركنا مهاراتك</span>
+        <span class="ic-card-main">انضم إلى مجتمعنا ↓</span>
+        <span class="ic-card-note">معلّمون ومبدعون</span>
+      </a>
+    </section>
+
+    <section class="ic-form-wrap" id="contribute">
+      <div class="ic-form-grid">
+
+        <aside class="ic-aside">
+          <p class="ic-kicker ic-kicker--lg">مجتمع المساهمين</p>
+          <h2 class="ic-serif">شاركنا ما تعرفه.</h2>
+          <p>يسعدنا التعرف على المصورين وأصحاب الخبرات والمهارات الإبداعية الراغبين في مشاركة معارفهم والمساهمة في أنشطة نادي الصورة المستقبلية.</p>
+          <p>من خلال هذا النموذج، نودّ التعرف على خبراتكم والأفكار التي تودّون مشاركتها معنا. نبني مجتمعاً من الأشخاص الذين يمكننا التواصل معهم عند تطوير ورشنا وبرامجنا وأنشطتنا المستقبلية في سوريا.</p>
+          <p class="ic-note">لا يُعدّ إرسال هذا النموذج طلباً لشغل وظيفة أو ضماناً للمشاركة في أنشطة مستقبلية، بل هو فرصة للتواصل والتعرّف إلى أشخاص قد تتقاطع خبراتهم واهتماماتهم مع برامج النادي.</p>
+          <ol class="ic-steps">
+            <li><span>٠١</span>معلومات شخصية</li>
+            <li><span>٠٢</span>ممارستك</li>
+            <li><span>٠٣</span>المشاركة</li>
+            <li><span>٠٤</span>هل هناك شيء آخر؟</li>
+          </ol>
+        </aside>
+
+        <div class="ic-form">
 {CONTACT_FORM_AR}
-    </div>
-  </section>
+        </div>
+      </div>
+    </section>
+
+  </div>
 
 <script src="https://tally.so/widgets/embed.js"></script>
 <script>
@@ -764,7 +869,8 @@ def edition_values(ed_en, ed_ar, popup_html):
                 print("warning: content/edition-01.md (%s) section %r has %d paragraphs; expected %d — extras ignored"
                       % (label, name, len(sec_paras), expected), file=sys.stderr)
 
-    # nav
+    # nav: breadcrumb current + anchors in the new page order
+    # (01 Selected works · 02 Guest curator · 03 The theme).
     nav_en, nav_ar = ed_en.get("nav") or {}, ed_ar.get("nav") or {}
     bc_current = (_para(nav_en, 0), _para(nav_ar, 0))
     anchors_en = nav_en.get("bullets", [])
@@ -798,25 +904,28 @@ def edition_values(ed_en, ed_ar, popup_html):
         "POPUP": popup_html,
         "BC_HOME": pair("Diaries", "يوميات"),
         "BC_CURRENT": pair(*bc_current),
-        "A_THEME": pair(*anchor(0)),
+        "A_SELECTED": pair(*anchor(0)),
         "A_CURATOR": pair(*anchor(1)),
-        "A_SELECTED": pair(*anchor(2)),
+        "A_THEME": pair(*anchor(2)),
         "HERO_KICKER": pair(para(hero_en, 0), para(hero_ar, 0)),
         "HERO_TITLE": pair(para(hero_en, 1), para(hero_ar, 1)),
-        "HERO_CAPTION": pair(para(hero_en, 2), para(hero_ar, 2)),
-        "ABOUT_NUM": pair("01", "٠١"),
-        "ABOUT_LABEL": pair(para(theme_en, 0), para(theme_ar, 0)),
-        "ABOUT_P1": pair(para(theme_en, 1), para(theme_ar, 1)),
-        "ABOUT_P2": pair(para(theme_en, 2), para(theme_ar, 2)),
-        "ABOUT_SUBLABEL": pair(para(theme_en, 3), para(theme_ar, 3)),
-        "ABOUT_P3": pair(para(theme_en, 4), para(theme_ar, 4)),
-        "CURATOR_NUM": pair("02", "٠٢"),
+        "HERO_LINE": pair(
+            "The first edition of Diaries brings together 15 photographers, chosen through an open call and curated by Baraa Salih.",
+            "يجمع العدد الأول من يوميات ١٥ مصوّراً ومصوّرة، اختيروا عبر دعوة مفتوحة، بإشراف القيّم الفني براء صالح."),
+        "HERO_BTN": pair("See the 15 photographers", "شاهد أعمال المصوّرين الـ١٥"),
         "CURATOR_SECTION_LABEL": pair(para(curator_en, 0), para(curator_ar, 0)),
         "CURATOR_NAME": pair(para(curator_en, 1), para(curator_ar, 1)),
         "CURATOR_ROLE": pair(para(curator_en, 2), para(curator_ar, 2)),
         "CURATOR_BIO": pair(" ".join(curator_bio_en), " ".join(curator_bio_ar)),
         "GALLERY_CAPTION": pair(para(curator_en, -2), para(curator_ar, -2)),
         "MORE_BTN": pair(para(curator_en, -1), para(curator_ar, -1)),
+        "THEME_LABEL": pair(para(theme_en, 0), para(theme_ar, 0)),
+        "THEME_P1": pair(para(theme_en, 1), para(theme_ar, 1)),
+        "THEME_P2": pair(para(theme_en, 2), para(theme_ar, 2)),
+        "NEXT_TEXT": pair(
+            "Next · Edition 02 — Coming soon: a new theme and open call",
+            "التالي · العدد الثاني — قريباً: موضوع جديد ودعوة مفتوحة"),
+        "NEXT_BTN": pair("Follow @the.image.club", "تابعونا على إنستغرام"),
     }
 
 
@@ -956,11 +1065,13 @@ def main():
         banner = list(paras[:3])
         if len(banner) < 3:
             banner += [""] * (3 - len(banner))
-        editions_label = paras[3] if len(paras) > 3 else ""
-        card = list(paras[4:9])
-        if len(card) < 5:
-            card += [""] * (5 - len(card))
-        rest = paras[9:]
+        card = list(paras[3:7])
+        if len(card) < 4:
+            card += [""] * (4 - len(card))
+        next_card = list(paras[7:10])
+        if len(next_card) < 3:
+            next_card += [""] * (3 - len(next_card))
+        rest = paras[10:]
         intro, sections, closers = [], [], []
         head, body, seen = None, [], False
         for para in rest:
@@ -977,10 +1088,10 @@ def main():
                 body.append(para)
         if seen:
             sections.append((head, body))
-        return banner, editions_label, card, intro, sections, closers
+        return banner, card, next_card, intro, sections, closers
 
-    j_banner_en, j_label_en, j_card_en, j_intro_en, j_sec_en, j_close_en = journal_split(paragraphs(journal[0]))
-    j_banner_ar, j_label_ar, j_card_ar, j_intro_ar, j_sec_ar, j_close_ar = journal_split(paragraphs(journal[1]))
+    j_banner_en, j_card_en, j_next_en, j_intro_en, j_sec_en, j_close_en = journal_split(paragraphs(journal[0]))
+    j_banner_ar, j_card_ar, j_next_ar, j_intro_ar, j_sec_ar, j_close_ar = journal_split(paragraphs(journal[1]))
     if len(j_sec_en) != len(j_sec_ar):
         print("warning: journal.md has %d en sections but %d ar sections — "
               "pairing what matches; extras show in one language only"
@@ -1081,18 +1192,16 @@ def main():
             {"TITLE": pair(j_banner_en[0], j_banner_ar[0]),
              "SUB": pair(j_banner_en[1], j_banner_ar[1]),
              "TAG": pair(j_banner_en[2], j_banner_ar[2]),
-             "EDITIONS": pair(j_label_en, j_label_ar),
-             "EDITION_LABEL": pair("Edition", "العدد"),
-             "EDITION_NUM": pair("1", "١"),
-             "THEME_TITLE": pair(j_card_en[0], j_card_ar[0]),
-             "DESC": pair(j_card_en[1], j_card_ar[1]),
-             "CURATOR_LABEL": pair(j_card_en[2], j_card_ar[2]),
-             "CURATOR_NAME": pair(j_card_en[3], j_card_ar[3]),
-             "BUTTON_LABEL": pair(j_card_en[4], j_card_ar[4]),
+             "EDITION_LABEL": pair(j_card_en[0], j_card_ar[0]),
+             "THEME_TITLE": pair(j_card_en[1], j_card_ar[1]),
+             "DESC": pair(j_card_en[2], j_card_ar[2]),
+             "BUTTON_LABEL": pair(j_card_en[3], j_card_ar[3]),
+             "NEXT_LABEL": pair(j_next_en[0], j_next_ar[0]),
+             "NEXT_LINE": pair(j_next_en[1], j_next_ar[1]),
+             "NEXT_FOLLOW": pair(j_next_en[2], j_next_ar[2]),
              "INTRO": intro_paras,
              "CARDS": journal_sections,
-             "BAND": pair(band_text_en, band_text_ar),
-             "POPUP": popup_html},
+             "BAND": pair(band_text_en, band_text_ar)},
         ),
         # One edition page per language: the page's own text (hero, theme,
         # curator, popup) is bilingual in the DOM, and the carousel + flip-book
