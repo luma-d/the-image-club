@@ -366,19 +366,22 @@ ABOUT_MAIN = '''  <section class="block invert" data-reveal id="about">
 {ABOUT_PARAS}  </section>
 '''
 
-WORKSHOPS_MAIN = '''  <section class="block" data-reveal id="workshops">
-    <p class="section-label">{SEC2}</p>
-    <p class="prose muted-prose">{WORKSHOPS_INTRO}</p>
-    <div class="cards">
-{CARDS}    </div>
-    <div class="carousel" aria-label="Photos from our first workshops">
-      <div class="car-track">
+WORKSHOPS_MAIN = '''  <section class="block workshops-page" data-reveal id="workshops">
+    <h1 class="ws-title">{SEC2}</h1>
+    <div class="ws-panel">
+      <p class="ws-intro">{WORKSHOPS_INTRO}</p>
+      <div class="cards ws-cards">
+{CARDS}      </div>
+      <div class="carousel" aria-label="Photos from our first workshops">
+        <div class="car-track">
 {CAROUSEL}      </div>
-      <div class="car-controls">
-        <button class="car-btn car-prev" aria-label="Previous photos">←</button>
-        <button class="car-btn car-next" aria-label="Next photos">→</button>
+        <div class="car-controls">
+          <button class="car-btn car-prev" aria-label="Previous photo">←</button>
+          <button class="car-btn car-next" aria-label="Next photo">→</button>
+        </div>
       </div>
     </div>
+    <p class="ws-next">{WORKSHOPS_NEXT}</p>
   </section>
 '''
 
@@ -484,7 +487,10 @@ EDITION_MAIN = '''  <div class="subnav-wrap">
 
 MEMBERSHIP_MAIN = '''  <section class="block invert" id="membership">
     <p class="section-label">{SEC4}</p>
-{MEMBERSHIP_BODY}    <a class="btn btn-outline" href="https://www.instagram.com/the.image.club" target="_blank" rel="noopener">{MEMBERSHIP_BTN}</a>
+{MEMBERSHIP_BODY}    <div class="membership-btns">
+      <a class="btn btn-outline" href="https://www.instagram.com/the.image.club" target="_blank" rel="noopener">{MEMBERSHIP_BTN}</a>
+      <a class="btn btn-outline" href="contact.html#contribute" data-href-ar="contact.html#contribute-ar">{JOIN_BTN}</a>
+    </div>
   </section>
 '''
 
@@ -568,14 +574,14 @@ CONTACT_MAIN = '''  <div class="ic-contact ic-contact-en" dir="ltr" lang="en">
         <span class="ic-card-main" dir="ltr">@the.image.club</span>
         <span class="ic-card-note">الأخبار والدعوات المفتوحة والأعداد الجديدة</span>
       </a>
-      <a class="ic-card ic-card--red" href="#contribute">
+      <a class="ic-card ic-card--red" href="#contribute-ar">
         <span class="ic-card-label">شاركنا مهاراتك</span>
         <span class="ic-card-main">انضم إلى مجتمعنا ↓</span>
         <span class="ic-card-note">مصوّرون، ميسّرون، مبدعون</span>
       </a>
     </section>
 
-    <section class="ic-form-wrap" id="contribute">
+    <section class="ic-form-wrap" id="contribute-ar">
       <div class="ic-form-grid">
 
         <aside class="ic-aside">
@@ -1050,9 +1056,8 @@ def main():
                 if (c_en["body"] or c_ar["body"]) else "")
         cards.append(
             '      <article class="card" data-reveal>\n'
-            '        <span class="card-num">%02d</span>\n'
             '        <h3>%s</h3>\n%s'
-            '      </article>\n' % (i, pair(c_en["title"], c_ar["title"]), body))
+            '      </article>\n' % (pair(c_en["title"], c_ar["title"]), body))
 
     # Journal: paragraphs 1-3 are the banner (title, subtitle, tagline);
     # paragraph 4 is the editions label; paragraphs 5-9 are the edition card
@@ -1181,6 +1186,9 @@ def main():
             WORKSHOPS_MAIN,
             {"SEC2": sec_labels.get(2, ""),
              "WORKSHOPS_INTRO": pair(w_en[0] if w_en else "", w_ar[0] if w_ar else ""),
+             "WORKSHOPS_NEXT": pair(
+                 "UPCOMING WORKSHOPS 2027 · STAY TUNED",
+                 "ترقّبوا ورش ٢٠٢٧ القادمة"),
              "CARDS": "".join(cards),
              "CAROUSEL": carousel},
         ),
@@ -1227,7 +1235,8 @@ def main():
             MEMBERSHIP_MAIN,
             {"SEC4": sec_labels.get(4, ""),
              "MEMBERSHIP_BODY": membership_body,
-             "MEMBERSHIP_BTN": pair("Follow us on Instagram", "تابعونا على إنستغرام")},
+             "MEMBERSHIP_BTN": pair("Follow us on Instagram", "تابعونا على إنستغرام"),
+             "JOIN_BTN": pair("Join our network", "انضموا إلى مجتمعنا")},
         ),
         "contact.html": (
             "Contact — The Image Club",

@@ -1,5 +1,5 @@
 ## en
-Membership at The Image Club will offer an opportunity to become part of a photography community in Damascus, bringing people together through shared resources, learning opportunities, creative programming and the exchange of ideas.
+Membership at The Image Club will offer an opportunity to become part of a photography community in Damascus, bringing together people interested in the field through shared resources, learning opportunities, creative programming and the exchange of ideas.
 
 We are currently developing the facilities and programmes that will shape the membership experience. Further details on membership options, access and benefits will be shared as the project develops.
 

@@ -2,17 +2,17 @@
 # Line 1 describes 01.jpg, line 2 describes 02.jpg, and so on.
 # If a line is missing, a generic description is used.
 
-Cyanotype workshop participant preparing plants and negatives, Damascus, September 2026
-Cyanotype exposures on a rooftop in Damascus, September 2026
-Participants coating paper at the cyanotype workshop table, Damascus, September 2026
-Cyanotype prints and negatives drying under the sun, Damascus, September 2026
-Workshop session in a Damascene courtyard house, September 2026
-Participant preparing objects for a cyanotype exposure, Damascus, September 2026
-Film developing workshop around the workshop tables, Damascus, September 2026
-Black and white film developing session with tanks and chemistry, Damascus, September 2026
-Participants pouring chemistry during a film developing workshop, Damascus, September 2026
-C-41 colour developing explained at the whiteboard, Damascus, September 2026
-Film developing workshop discussion around the table, Damascus, September 2026
-Cyanotype plate with flowers and blue clips on the workshop table, Damascus, September 2026
-Cyanotype and black-and-white prints laid out on the workshop table, Damascus, September 2026
-Participant loading film into a changing bag during the film developing workshop, Damascus, September 2026
+Group photo in the courtyard of a Damascene house, one participant holding a print
+Participants developing film around the tables in an old Damascene house
+A participant loading film inside a changing bag
+A developing tank, reels and a film opener
+Two participants threading film onto a developing reel
+Checking developed negatives drying in the courtyard
+Black-and-white and colour film rolls from the workshop
+A participant arranging plants on coated cyanotype paper
+A digital negative and pressed flowers on coated paper
+Plants pressed under glass, ready for exposure
+A cyanotype exposing in the sun on patterned floor tiles
+Looking at the first cyanotype prints on the rooftop
+Cyanotype prints drying in the sun
+A finished cyanotype held up in a Damascene courtyard
