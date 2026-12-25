@@ -11,7 +11,7 @@ Colour film theory and C-41 development.
 
 ### Cyanotype Printing
 
-Sun-printed camera negatives and objects on coated paper, the oldest of the photographic processes. From the earliest printing methods to cyanotype, experimenting with nature and digital negatives.
+Sun-printed negatives and objects on coated paper, the oldest of the photographic processes.
 
 ## ar
 في سبتمبر ٢٠٢٦، أقيمت أولى ورش نادي الصورة في دمشق.

@@ -180,7 +180,7 @@ html.lang-ar .workshops-page { direction: rtl; }
   letter-spacing: .18em; text-transform: uppercase;
   line-height: 1.05;
   margin: 0 0 2rem;
-  text-align: center;
+  text-align: start;
   color: #141413;
 }
 html.lang-ar .ws-title {
@@ -188,6 +188,7 @@ html.lang-ar .ws-title {
   letter-spacing: 0; text-transform: none;
   font-size: clamp(3rem, 7vw, 56px);
   line-height: 1.3;
+  text-align: start;
 }
 /* One black panel holding the intro, cards and carousel */
 .ws-panel {
@@ -261,6 +262,9 @@ html.lang-ar .ws-next {
   border: 1px solid #3A3833; font-size: 1rem; cursor: pointer;
 }
 .ws-panel .car-btn:hover { border-color: #C94F3F; }
+/* In Arabic (RTL) the arrows are mirrored to point in the reading direction */
+html.lang-ar .ws-panel .car-prev,
+html.lang-ar .ws-panel .car-next { transform: scaleX(-1); }
 
 /* Film-strip divider between sections: full-width film edge with a single row
    of perforations close to the edges (holes 15% taller than wide) */
