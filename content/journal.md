@@ -14,7 +14,7 @@ From the Streets
 
 See the selected work
 
-Edition 02 · Open call
+Edition 02 · Coming soon
 
 A new theme and open call every two months — the next one is announced on Instagram.
 
@@ -47,7 +47,7 @@ Shown here as an online exhibition.
 
 شاهد الأعمال المختارة
 
-العدد الثاني · دعوة مفتوحة
+العدد الثاني · قريباً
 
 موضوع جديد ودعوة مفتوحة كل شهرين — تُعلن الدعوة التالية عبر إنستغرام.
 

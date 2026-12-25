@@ -515,7 +515,7 @@ CONTACT_MAIN = '''  <div class="ic-contact ic-contact-en" dir="ltr" lang="en">
       <a class="ic-card ic-card--red" href="#contribute">
         <span class="ic-card-label">Share your skills</span>
         <span class="ic-card-main">Join our community ↓</span>
-        <span class="ic-card-note">Teachers and creatives</span>
+        <span class="ic-card-note">Photographers, facilitators, creatives</span>
       </a>
     </section>
 
@@ -571,7 +571,7 @@ CONTACT_MAIN = '''  <div class="ic-contact ic-contact-en" dir="ltr" lang="en">
       <a class="ic-card ic-card--red" href="#contribute">
         <span class="ic-card-label">شاركنا مهاراتك</span>
         <span class="ic-card-main">انضم إلى مجتمعنا ↓</span>
-        <span class="ic-card-note">معلّمون ومبدعون</span>
+        <span class="ic-card-note">مصوّرون، ميسّرون، مبدعون</span>
       </a>
     </section>
 
@@ -1114,12 +1114,10 @@ def main():
         body_en = " ".join(b for b in b_en if b)
         body_ar = " ".join(b for b in b_ar if b)
         section_parts.append('      <article class="info-card">\n'
-                             '        <span class="info-num">%s</span>\n'
                              '        <h3 class="info-title">%s</h3>\n'
                              '        <p class="info-body">%s</p>\n'
                              '      </article>\n'
-                             % (pair("%02d" % i, ar_num(i)),
-                                pair(h_en, h_ar),
+                             % (pair(h_en, h_ar),
                                 pair(body_en, body_ar)))
     journal_sections = "".join(section_parts)
 
