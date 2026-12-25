@@ -1,0 +1,101 @@
+/* The Image Club · Contact page + contributor form
+   Scoped under .ic-contact so it can't clash with the rest of the site.
+   Works for English (dir="ltr") and Arabic (dir="rtl").
+
+   The site keeps its existing Tally contributor form: each language is its
+   own .ic-contact block, and exactly one shows at a time (html.lang-ar),
+   matching the pattern used by the home-page "What's happening" strip.
+   The form area below the aside hosts the Tally iframe. */
+
+.ic-contact {
+  position: relative;
+  --ink: #141413;
+  --cream: #F2F1EC;
+  --paper: #FAF9F5;
+  --red: #C94F3F;
+  --red-text: #A83E30;
+  --line: #D9D6CC;
+  --field: #BDB9AD;
+  --muted: #4A4843;
+  --soft: #6B6860;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.ic-contact[dir="rtl"] { font-family: "Amiri", serif; font-weight: 400; line-height: 1.8; }
+.ic-contact *, .ic-contact *::before, .ic-contact *::after { box-sizing: border-box; }
+.ic-contact a { color: var(--ink); }
+.ic-contact a:hover { color: var(--red-text); }
+
+/* Language: exactly one contact block visible, driven by html.lang-ar */
+.ic-contact-en { display: block; }
+.ic-contact-ar { display: none; }
+html.lang-ar .ic-contact-en { display: none; }
+html.lang-ar .ic-contact-ar { display: block; }
+
+.ic-serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.ic-contact[dir="rtl"] .ic-serif { font-family: Amiri, serif; font-weight: 700; }
+.ic-kicker { margin: 0; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--red-text); }
+.ic-contact[dir="rtl"] .ic-kicker { letter-spacing: 0; font-size: 24px; }
+.ic-intro { max-width: 1200px; margin: 0 auto; padding: 88px 5% 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 48px 64px; align-items: end; }
+.ic-intro h1 { margin: 14px 0 0; font-size: clamp(48px, 7vw, 76px); line-height: 1; }
+.ic-contact[dir="rtl"] .ic-intro h1 { line-height: 1.25; font-size: clamp(44px, 6vw, 64px); }
+.ic-intro p { margin: 0 0 18px; color: var(--muted); }
+.ic-intro p.ic-lead { font-size: 18px; color: var(--ink); }
+
+/* Three cards */
+.ic-cards { max-width: 1200px; margin: 0 auto; padding: 0 5% 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.ic-card { text-decoration: none; padding: 28px; min-height: 150px; display: flex; flex-direction: column; gap: 10px; }
+.ic-card .ic-card-label { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.ic-contact[dir="rtl"] .ic-card .ic-card-label { letter-spacing: 0; font-size: 18px; }
+.ic-card .ic-card-main { font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+.ic-card .ic-card-note { margin-top: auto; font-size: 17px; }
+.ic-card--dark { background: var(--ink); color: var(--cream) !important; }
+.ic-card--dark .ic-card-label { color: #E58A7C; }
+.ic-card--dark .ic-card-note { color: #CFCBC0; }
+.ic-card--light { background: var(--paper); border: 1px solid var(--line); }
+.ic-card--light .ic-card-label { color: var(--red-text); }
+.ic-card--light .ic-card-note { color: var(--muted); }
+.ic-card--red { background: var(--red); color: #FFFFFF !important; }
+.ic-contact[dir="rtl"] .ic-card--red .ic-card-main { font-family: Amiri, serif; font-weight: 700; }
+
+/* Form section: dark, so the black Tally form blends in (its theme is set in
+   the Tally dashboard; the section is themed to match it). */
+.ic-form-wrap { background: var(--ink); border-top: 1px solid #2E2C28; padding: 96px 5%; }
+.ic-form-grid { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start; }
+.ic-aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px; }
+.ic-aside h2 { margin: 0; font-size: 52px; line-height: 1.02; color: var(--cream); }
+.ic-contact[dir="rtl"] .ic-aside h2 { font-size: 46px; line-height: 1.3; }
+.ic-aside p { margin: 0; color: #CFCBC0; }
+.ic-note { padding: 16px 18px; background: #1D1C1A; color: #CFCBC0; font-size: 14px; }
+.ic-aside .ic-kicker { color: #E58A7C; }
+.ic-steps { list-style: none; margin: 12px 0 0; padding: 0; font-size: 18px; }
+.ic-steps li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid #3A3833; color: var(--cream); }
+.ic-steps li:last-child { border-bottom: 0; }
+.ic-steps span { font-family: "Cormorant Garamond", Georgia, serif; font-size: 26px; color: #E58A7C; width: 34px; flex: none; }
+.ic-contact[dir="rtl"] .ic-steps span { font-family: Amiri, serif; font-size: 30px; }
+
+/* The form area hosts the site's existing Tally embed (kept at the user's
+   request). The Tally form already carries its own (dark) background, so the
+   host gives it no card of its own — just the space it needs. */
+.ic-form { flex: 999 1 560px; min-width: 0; }
+.ic-form iframe[data-tally-src],
+.ic-form iframe.tally-embed {
+  display: block; width: 100%; min-height: 720px; border: 0;
+}
+.ic-form iframe { display: block; width: 100%; border: 0; }
+.ic-form-lang-note { margin: 0; font-size: 15px; color: var(--soft); }
+
+/* Arabic: larger kicker label, as Luma set it on the design */
+.ic-contact[dir="rtl"] .ic-kicker--lg { font-family: Amiri, serif; font-size: 28px; font-weight: 700; }
+
+@media (max-width: 560px) {
+  .ic-intro { padding-top: 56px; }
+  .ic-form-wrap { padding: 64px 5%; }
+  .ic-form iframe[data-tally-src],
+  .ic-form iframe.tally-embed { min-height: 640px; }
+}

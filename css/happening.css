@@ -1,0 +1,64 @@
+/* The Image Club · Home page "What's happening" strip
+   Scoped under .ic-happening so nothing else on the site changes.
+   Works for English (dir="ltr") and Arabic (dir="rtl"). Uses the site's
+   html.lang-ar toggle to show one language at a time. */
+
+/* Language switch: exactly one strip visible, driven by html.lang-ar */
+.happening-en { display: block; }
+.happening-ar { display: none; }
+html.lang-ar .happening-en { display: none; }
+html.lang-ar .happening-ar { display: block; }
+
+.ic-happening {
+  --ink: #141413;
+  --cream: #F2F1EC;
+  --paper: #FAF9F5;
+  --red: #C94F3F;
+  --red-text: #A83E30;
+  --line: #D9D6CC;
+  --muted: #4A4843;
+  --soft: #6B6860;
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif; /* the site's body font */
+  font-size: 18px;
+  line-height: 1.55;
+  padding: 48px 5% 88px;
+}
+.ic-happening[dir="rtl"] { font-family: "Amiri", "Cormorant Garamond", serif; line-height: 1.7; }
+.ic-happening *, .ic-happening *::before, .ic-happening *::after { box-sizing: border-box; }
+
+.ic-h-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+.ic-h-title { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 44px; line-height: 1.05; }
+.ic-happening[dir="rtl"] .ic-h-title { font-family: Amiri, serif; font-weight: 700; font-size: 40px; line-height: 1.3; }
+
+.ic-h-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+
+/* A card is one link */
+.ic-h-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); transition: transform .2s ease; }
+.ic-h-card:hover { transform: translateY(-3px); }
+.ic-h-card:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ic-h-card { transition: none; } .ic-h-card:hover { transform: none; } }
+
+.ic-h-media { aspect-ratio: 4 / 3; overflow: hidden; background: #DCD8CD; }
+.ic-h-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ic-h-body { flex: 1; padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 10px; }
+.ic-h-tag { align-self: flex-start; padding: 4px 11px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; background: var(--ink); color: var(--cream); }
+.ic-happening[dir="rtl"] .ic-h-tag { letter-spacing: 0; font-size: 16px; }
+.ic-h-name { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.1; }
+.ic-happening[dir="rtl"] .ic-h-name { font-family: Amiri, serif; font-weight: 700; font-size: 28px; line-height: 1.35; }
+.ic-h-text { margin: 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.ic-happening[dir="rtl"] .ic-h-text { font-size: 17px; line-height: 1.85; }
+.ic-h-more { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.ic-happening[dir="rtl"] .ic-h-more { font-size: 15px; }
+
+/* "Next" card: red, uses the Diaries visual from the community journal page */
+.ic-h-card--next { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+.ic-h-card--next .ic-h-tag { background: #FFFFFF; color: var(--red-text); }
+.ic-h-card--next .ic-h-text, .ic-h-card--next .ic-h-more { color: #FFFFFF; }
+.ic-h-card--next .ic-h-media { border-bottom: 1px solid rgba(255,255,255,.35); }
+
+/* "Past" card: softer tag */
+.ic-h-card--past .ic-h-tag { background: transparent; color: var(--muted); border: 1px solid var(--line); }
