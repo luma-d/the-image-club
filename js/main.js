@@ -54,13 +54,23 @@ document.getElementById("langBtn")?.addEventListener("click", () => {
   setLang(ar);
 });
 
-/* Workshop photo carousel (scroll direction follows the language) */
+/* Workshop photo carousel (one photo per tap; direction follows the language) */
 const carTrack = document.querySelector(".car-track");
 const carDir = () => (carTrack && getComputedStyle(carTrack).direction === "rtl" ? -1 : 1);
+/* Step exactly one photo (width + gap), whatever the image size — so one tap
+   always lands on the next image even when the photos are wider than the
+   screen (mobile). scroll-snap then settles it into place smoothly. */
+const carStep = () => {
+  if (!carTrack) return 320;
+  const fig = carTrack.querySelector("figure");
+  if (!fig) return carTrack.clientWidth * 0.9;
+  const gap = parseFloat(getComputedStyle(carTrack).gap) || 16;
+  return fig.getBoundingClientRect().width + gap;
+};
 document.querySelector(".car-prev")?.addEventListener("click", () =>
-  carTrack?.scrollBy({ left: -carDir() * carTrack.clientWidth * 0.9, behavior: "smooth" }));
+  carTrack?.scrollBy({ left: -carDir() * carStep(), behavior: "smooth" }));
 document.querySelector(".car-next")?.addEventListener("click", () =>
-  carTrack?.scrollBy({ left: carDir() * carTrack.clientWidth * 0.9, behavior: "smooth" }));
+  carTrack?.scrollBy({ left: carDir() * carStep(), behavior: "smooth" }));
 
 /* Baraa Salih popup modal (shared, opened by [data-curator] triggers) */
 const popup = document.getElementById("curatorPopup");

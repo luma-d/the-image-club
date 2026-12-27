@@ -257,6 +257,14 @@ html.lang-ar .ws-next {
   height: min(55vh, 420px); width: auto; display: block;
   border: 1px solid #3A3833;
 }
+/* On small screens, keep each photo within the visible width so one tap = one
+   clean image (landscape shots stay fully on screen). */
+@media (max-width: 640px) {
+  .ws-panel .car-track img {
+    height: auto; width: min(88vw, 100%); max-height: 60vh;
+    min-height: 0; object-fit: contain;
+  }
+}
 .ws-panel .car-btn {
   width: 42px; height: 36px; background: transparent; color: #f4f2ed;
   border: 1px solid #3A3833; font-size: 1rem; cursor: pointer;
